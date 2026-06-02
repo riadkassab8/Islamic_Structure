@@ -531,4 +531,43 @@ body.light-mode .modal-close:hover {
         width: 100%;
         justify-content: center;
     }
+
+    .modal-content {
+        position: relative;
+        top: 60px;
+        max-width: 95%;
+        margin: 20px auto;
+        max-height: 85vh;
+    }
+
+    .modal-header {
+        padding: 15px 20px;
+    }
+
+    .modal-header h2 {
+        font-size: 1.4rem;
+    }
+
+    .modal-close {
+        width: 30px;
+        height: 30px;
+        font-size: 1rem;
+    }
+
+    .modal-body {
+        padding: 20px;
+        max-height: calc(85vh - 70px);
+    }
+
+    .dhikr-card {
+        padding: 15px;
+    }
+
+    .dhikr-card .arabic {
+        font-size: 1.3rem;
+    }
+
+    .dhikr-card .translation {
+        font-size: 0.95rem;
+    }
 }

@@ -211,7 +211,40 @@
 <body>
     <div class="islamic-background"></div>
 
-    <a href="../index.html" class="back-button">
+    <!-- Mobile Hamburger Menu -->
+    <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="القائمة">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+    </button>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <h2 class="mobile-menu-title">القائمة</h2>
+            <button class="mobile-menu-close" id="mobileMenuClose" aria-label="إغلاق">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+        <nav class="mobile-menu-nav">
+            <a href="../index.html" class="mobile-menu-item" data-page="home">
+                <span class="mobile-menu-icon">🏠</span>
+                <span class="mobile-menu-text">العودة للرئيسية</span>
+            </a>
+            <button class="mobile-menu-item" id="mobileThemeToggle" data-page="theme">
+                <span class="mobile-menu-icon">🌙</span>
+                <span class="mobile-menu-text">الوضع الليلي</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Desktop Controls (Hidden on Mobile) -->
+    <a href="../index.html" class="back-button desktop-only">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M19 12H5M12 19l-7-7 7-7"/>
         </svg>
@@ -655,6 +688,97 @@
         loadSurahs();
         loadJuz();
         loadHizb();
+        initializeMobileMenu();
+
+        // Mobile Menu Functionality
+        function initializeMobileMenu() {
+            const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+            const mobileMenuClose = document.getElementById('mobileMenuClose');
+            const mobileThemeToggle = document.getElementById('mobileThemeToggle');
+
+            // Toggle menu
+            function toggleMenu() {
+                mobileMenuToggle.classList.toggle('active');
+                mobileMenu.classList.toggle('active');
+                mobileMenuOverlay.classList.toggle('active');
+                document.body.classList.toggle('menu-open');
+            }
+
+            // Close menu
+            function closeMenu() {
+                mobileMenuToggle.classList.remove('active');
+                mobileMenu.classList.remove('active');
+                mobileMenuOverlay.classList.remove('active');
+                document.body.classList.remove('menu-open');
+            }
+
+            // Event listeners
+            if (mobileMenuToggle) {
+                mobileMenuToggle.addEventListener('click', toggleMenu);
+            }
+            if (mobileMenuClose) {
+                mobileMenuClose.addEventListener('click', closeMenu);
+            }
+            if (mobileMenuOverlay) {
+                mobileMenuOverlay.addEventListener('click', closeMenu);
+            }
+
+            // ESC key to close
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && mobileMenu && mobileMenu.classList.contains('active')) {
+                    closeMenu();
+                }
+            });
+
+            // Theme toggle in mobile menu
+            if (mobileThemeToggle) {
+                mobileThemeToggle.addEventListener('click', () => {
+                    const existingThemeToggle = document.querySelector('.global-theme-toggle');
+                    if (existingThemeToggle) {
+                        existingThemeToggle.click();
+                    }
+                    
+                    const isLight = document.body.classList.contains('light-mode');
+                    const icon = mobileThemeToggle.querySelector('.mobile-menu-icon');
+                    const text = mobileThemeToggle.querySelector('.mobile-menu-text');
+                    
+                    if (isLight) {
+                        icon.textContent = '☀️';
+                        text.textContent = 'الوضع النهاري';
+                    } else {
+                        icon.textContent = '🌙';
+                        text.textContent = 'الوضع الليلي';
+                    }
+                    
+                    closeMenu();
+                });
+            }
+
+            // Update theme icon based on current theme
+            function updateThemeIcon() {
+                const isLight = document.body.classList.contains('light-mode');
+                if (mobileThemeToggle) {
+                    const icon = mobileThemeToggle.querySelector('.mobile-menu-icon');
+                    const text = mobileThemeToggle.querySelector('.mobile-menu-text');
+                    
+                    if (isLight) {
+                        icon.textContent = '☀️';
+                        text.textContent = 'الوضع النهاري';
+                    } else {
+                        icon.textContent = '🌙';
+                        text.textContent = 'الوضع الليلي';
+                    }
+                }
+            }
+
+            updateThemeIcon();
+
+            // Listen for theme changes
+            const themeObserver = new MutationObserver(updateThemeIcon);
+            themeObserver.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+        }
     </script>
 </body>
 </html>

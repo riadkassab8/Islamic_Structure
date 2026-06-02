@@ -332,6 +332,46 @@
             z-index: 1;
         }
 
+        /* Developer Notice */
+        .developer-notice {
+            background: rgba(201, 168, 76, 0.08);
+            border: 1px solid rgba(201, 168, 76, 0.25);
+            border-radius: 12px;
+            padding: 1rem 1.25rem;
+            margin-top: 1.5rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            text-align: right;
+            position: relative;
+            z-index: 1;
+        }
+
+        .notice-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+            line-height: 1;
+        }
+
+        .notice-content {
+            flex: 1;
+        }
+
+        .notice-title {
+            font-family: Amiri;
+            font-size: 1rem;
+            color: var(--color-gold);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .notice-text {
+            font-family: Cairo;
+            font-size: 0.85rem;
+            color: rgba(201, 168, 76, 0.85);
+            line-height: 1.7;
+        }
+
         .developer-divider {
             display: flex;
             align-items: center;
@@ -524,10 +564,59 @@
                 height: 46px;
                 font-size: 1.2rem;
             }
+
+            .developer-notice {
+                padding: 0.875rem 1rem;
+                margin-top: 1.25rem;
+            }
+
+            .notice-icon {
+                font-size: 1.25rem;
+            }
+
+            .notice-title {
+                font-size: 0.95rem;
+            }
+
+            .notice-text {
+                font-size: 0.8rem;
+            }
         }
     </style>
 </head>
 <body>
+    <!-- Mobile Hamburger Menu -->
+    <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="القائمة">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+    </button>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <h2 class="mobile-menu-title">القائمة</h2>
+            <button class="mobile-menu-close" id="mobileMenuClose" aria-label="إغلاق">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+        <nav class="mobile-menu-nav">
+            <a href="index.html" class="mobile-menu-item active" data-page="home">
+                <span class="mobile-menu-icon">🏠</span>
+                <span class="mobile-menu-text">العودة للرئيسية</span>
+            </a>
+            <button class="mobile-menu-item" id="mobileThemeToggle" data-page="theme">
+                <span class="mobile-menu-icon">🌙</span>
+                <span class="mobile-menu-text">الوضع الليلي</span>
+            </button>
+        </nav>
+    </div>
+
     <!-- Main Loader -->
     <div class="main-loader" id="mainLoader">
         <div class="loader-bg"></div>
@@ -679,7 +768,7 @@
     <!-- Developer Section -->
     <div class="developer-section" id="developerSection">
         <div class="developer-card">
-            <div class="developer-title">✨ تم تطوير هذا الموقع بواسطة</div>
+            <div class="developer-title"> تم تطوير هذا الموقع </div>
             <div class="developer-description">
                 إذا كنت ترغب في الاطلاع على المزيد من المشاريع وأعمال تطوير الويب الحديثة، يمكنك زيارة الملف الشخصي الخاص بالمطور.
             </div>
@@ -688,12 +777,24 @@
                 <span>Profile</span>
                 <span class="developer-btn-external">↗</span>
             </a>
+            
+            <!-- Important Notice -->
+            <div class="developer-notice">
+                <div class="notice-icon">⚠️</div>
+                <div class="notice-content">
+                    <div class="notice-title">ملاحظة مهمة</div>
+                    <div class="notice-text">
+                        هذا الموقع عبارة عن واجهة عرض وتجربة (Frontend Demo) فقط، ولا يقوم حاليًا بحفظ التقدم أو المفضلة أو الإعدادات بشكل دائم. قد يتم فقدان هذه البيانات عند تحديث الصفحة أو إغلاق المتصفح.
+                    </div>
+                </div>
+            </div>
+            
             <div class="developer-subtext">لمزيد من الأعمال والتصاميم الاحترافية</div>
         </div>
     </div>
 
     <!-- Footer -->
-    <footer class="footer">متنساش تدعيلي 🤍</footer>
+    <footer class="footer">متنساش تدعيلي </footer>
 
     <script>
         // Check if this is the first load in this session
@@ -733,12 +834,6 @@
             }
         }
 
-        // Fade out salah bar after 5 seconds
-        setTimeout(() => {
-            document.getElementById('salah-bar').style.opacity = '0';
-            setTimeout(() => document.getElementById('salah-bar').style.display = 'none', 800);
-        }, 5000);
-
         // Developer section fade-up animation on scroll
         const developerSection = document.getElementById('developerSection');
         if (developerSection) {
@@ -754,6 +849,101 @@
             });
             observer.observe(developerSection);
         }
+
+        // Mobile Menu Functionality
+        function initializeMobileMenu() {
+            const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+            const mobileMenuClose = document.getElementById('mobileMenuClose');
+            const mobileThemeToggle = document.getElementById('mobileThemeToggle');
+
+            // Toggle menu
+            function toggleMenu() {
+                mobileMenuToggle.classList.toggle('active');
+                mobileMenu.classList.toggle('active');
+                mobileMenuOverlay.classList.toggle('active');
+                document.body.classList.toggle('menu-open');
+            }
+
+            // Close menu
+            function closeMenu() {
+                mobileMenuToggle.classList.remove('active');
+                mobileMenu.classList.remove('active');
+                mobileMenuOverlay.classList.remove('active');
+                document.body.classList.remove('menu-open');
+            }
+
+            // Event listeners
+            if (mobileMenuToggle) {
+                mobileMenuToggle.addEventListener('click', toggleMenu);
+            }
+            if (mobileMenuClose) {
+                mobileMenuClose.addEventListener('click', closeMenu);
+            }
+            if (mobileMenuOverlay) {
+                mobileMenuOverlay.addEventListener('click', closeMenu);
+            }
+
+            // ESC key to close
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && mobileMenu && mobileMenu.classList.contains('active')) {
+                    closeMenu();
+                }
+            });
+
+            // Theme toggle in mobile menu
+            if (mobileThemeToggle) {
+                mobileThemeToggle.addEventListener('click', () => {
+                    // Trigger the existing theme toggle
+                    const existingThemeToggle = document.querySelector('.global-theme-toggle');
+                    if (existingThemeToggle) {
+                        existingThemeToggle.click();
+                    }
+                    
+                    // Update mobile menu icon
+                    const isLight = document.body.classList.contains('light-mode');
+                    const icon = mobileThemeToggle.querySelector('.mobile-menu-icon');
+                    const text = mobileThemeToggle.querySelector('.mobile-menu-text');
+                    
+                    if (isLight) {
+                        icon.textContent = '☀️';
+                        text.textContent = 'الوضع النهاري';
+                    } else {
+                        icon.textContent = '🌙';
+                        text.textContent = 'الوضع الليلي';
+                    }
+                    
+                    closeMenu();
+                });
+            }
+
+            // Update theme icon based on current theme
+            function updateThemeIcon() {
+                const isLight = document.body.classList.contains('light-mode');
+                if (mobileThemeToggle) {
+                    const icon = mobileThemeToggle.querySelector('.mobile-menu-icon');
+                    const text = mobileThemeToggle.querySelector('.mobile-menu-text');
+                    
+                    if (isLight) {
+                        icon.textContent = '☀️';
+                        text.textContent = 'الوضع النهاري';
+                    } else {
+                        icon.textContent = '🌙';
+                        text.textContent = 'الوضع الليلي';
+                    }
+                }
+            }
+
+            updateThemeIcon();
+
+            // Listen for theme changes
+            const themeObserver = new MutationObserver(updateThemeIcon);
+            themeObserver.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+        }
+
+        // Initialize mobile menu after page load
+        window.addEventListener('load', initializeMobileMenu);
     </script>
     <script src="../js/theme.js"></script>
 </body>
