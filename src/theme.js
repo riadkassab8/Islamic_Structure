@@ -21,9 +21,6 @@ class ThemeManager {
         // Apply saved theme on page load
         this.applyTheme(this.currentTheme, false);
 
-        // Create or update theme toggle button
-        this.createToggleButton();
-
         // Listen for theme changes from other tabs
         window.addEventListener('storage', (e) => {
             if (e.key === this.storageKey) {
@@ -54,9 +51,6 @@ class ThemeManager {
             document.body.classList.remove('light-mode');
         }
 
-        // Update toggle button icon
-        this.updateToggleIcon(theme);
-
         // Re-enable transitions after a short delay
         if (!animate) {
             setTimeout(() => {
@@ -83,10 +77,10 @@ class ThemeManager {
     loadTheme() {
         try {
             const savedTheme = localStorage.getItem(this.storageKey);
-            return savedTheme || this.defaultTheme;
+            return 'dark'; // Always default to dark mode on refresh
         } catch (error) {
             console.error('Error loading theme:', error);
-            return this.defaultTheme;
+            return 'dark';
         }
     }
 
@@ -100,62 +94,6 @@ class ThemeManager {
         } catch (error) {
             console.error('Error saving theme:', error);
         }
-    }
-
-    /**
-     * Create or update theme toggle button
-     */
-    createToggleButton() {
-        // Check if toggle button already exists
-        this.toggleButton = document.querySelector(this.toggleSelector);
-
-        if (!this.toggleButton) {
-            // Create new toggle button
-            this.toggleButton = document.createElement('button');
-            this.toggleButton.className = 'theme-toggle';
-            this.toggleButton.setAttribute('data-tooltip', 'تبديل الوضع');
-            this.toggleButton.setAttribute('aria-label', 'تبديل بين الوضع الداكن والفاتح');
-
-            // Add click event
-            this.toggleButton.addEventListener('click', () => {
-                this.toggleTheme();
-            });
-
-            // Add to document
-            document.body.appendChild(this.toggleButton);
-        }
-
-        // Update icon
-        this.updateToggleIcon(this.currentTheme);
-    }
-
-    /**
-     * Update toggle button icon based on current theme
-     * @param {string} theme - 'dark' or 'light'
-     */
-    updateToggleIcon(theme) {
-        if (!this.toggleButton) return;
-
-        const icon = this.toggleButton.querySelector('.theme-icon');
-        const newIcon = theme === 'dark' ? '🌙' : '☀️';
-
-        if (icon) {
-            // Animate icon change
-            icon.classList.add('switching');
-            setTimeout(() => {
-                icon.textContent = newIcon;
-                icon.classList.remove('switching');
-            }, 150);
-        } else {
-            // Create icon if it doesn't exist
-            const newIconElement = document.createElement('span');
-            newIconElement.className = 'theme-icon';
-            newIconElement.textContent = newIcon;
-            this.toggleButton.appendChild(newIconElement);
-        }
-
-        // Update tooltip
-        this.toggleButton.setAttribute('data-tooltip', theme === 'dark' ? 'الوضع الفاتح' : 'الوضع الداكن');
     }
 
     /**

@@ -14,6 +14,48 @@
     <script src="../src/theme.js"></script>
     <script src="../src/search.js"></script>
     <style>
+        /* ========== GLOBAL RESET ========== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            max-width: 100%;
+        }
+
+        /* ========== ROOT CONTAINER FIX ========== */
+        body, html {
+            width: 100% !important;
+            max-width: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            box-sizing: border-box !important;
+            overflow-x: hidden !important;
+        }
+
+        .quran-reader {
+            width: 100% !important;
+            max-width: 100% !important;
+            margin: 0 !important;
+            padding: 8px !important;
+            box-sizing: border-box !important;
+            overflow-x: hidden !important;
+        }
+
+        .page-container {
+            width: 100% !important;
+            max-width: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            box-sizing: border-box !important;
+            overflow-x: hidden !important;
+        }
+
+        .book {
+            width: 100% !important;
+            max-width: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            box-sizing: border-box !important;
+        }
+
         /* ========== CUSTOM SCROLLBAR ========== */
         .page.single::-webkit-scrollbar,
         .page-content::-webkit-scrollbar {
@@ -79,7 +121,7 @@
 
         .quran-reader {
             padding: 20px;
-            max-width: 1400px;
+            max-width: 100%;
             margin: 0 auto;
             min-height: 100vh;
         }
@@ -154,9 +196,9 @@
             transform-origin: left center;
             transform-style: preserve-3d;
             backface-visibility: hidden;
-            width: 580px;
-            min-width: 580px;
-            max-width: 580px;
+            width: 100%;
+            min-width: 100%;
+            max-width: 100%;
             height: 850px;
             display: flex;
             flex-direction: column;
@@ -173,12 +215,14 @@
             border-left: 1px solid rgba(201, 168, 76, 0.3);
         }
         .page.single {
-            width: 520px;
+            width: calc(100% - 16px) !important;
+            max-width: 100% !important;
+            margin: 0 auto !important;
+            padding: 8px !important;
             min-height: 740px;
             background: var(--page-bg, #1C1C1E);
             border: 2px solid var(--border-color, #C9A84C);
             border-radius: 8px;
-            padding: 40px 35px 50px;
             position: relative;
             box-shadow: 0 20px 60px rgba(0,0,0,0.5);
             overflow-y: auto;
@@ -187,17 +231,25 @@
         }
         .page-content {
             width: 100%;
+            max-width: 100%;
             display: flex;
             flex-direction: column;
             flex: 1;
             overflow-y: auto;
+            overflow-x: hidden;
             gap: 0;
+            word-break: break-word;
+            overflow-wrap: anywhere;
+            text-align: right;
+            padding: 0 16px;
+            box-sizing: border-box;
         }
         .surah-header {
             text-align: center;
             margin-bottom: 30px;
             padding-bottom: 20px;
             border-bottom: 2px solid var(--gold);
+            overflow: visible;
         }
         .surah-header h2 {
             font-family: 'Scheherazade New', serif;
@@ -208,11 +260,19 @@
         }
         .surah-header .bismillah {
             font-family: 'Scheherazade New', serif;
-            font-size: 28px;
+            font-size: clamp(18px, 5vw, 28px);
             color: var(--surah-header-color);
             transition: color 0.4s ease;
+            overflow: visible;
+            white-space: normal;
         }
         .verse {
+            display: block;
+            width: 100%;
+            white-space: normal;
+            word-break: break-word;
+            overflow-wrap: anywhere;
+            text-align: right;
             font-family: 'Scheherazade New', serif;
             font-size: 22px;
             line-height: 2.5;
@@ -245,10 +305,12 @@
             right: 20px;
         }
         .page.single .page-number {
-            position: absolute;
-            bottom: 15px;
-            left: 50%;
-            transform: translateX(-50%);
+            display: block;
+            margin-top: 16px;
+            clear: both;
+            position: static;
+            text-align: center;
+            width: 100%;
             color: var(--border-color, #C9A84C);
             font-family: 'Amiri', serif;
             font-size: 1rem;
@@ -311,32 +373,61 @@
             font-size: 1.2rem;
             margin: 50px 0;
         }
-        .back-link {
-            display: inline-block;
-            margin-bottom: 20px;
-            color: var(--gold);
+        .back-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            background: rgba(10, 10, 10, 0.9);
+            color: #c9a84c;
+            border: 1px solid #c9a84c;
+            border-radius: 8px;
+            font-family: 'Amiri', serif;
+            font-size: 0.9rem;
+            font-weight: 500;
             text-decoration: none;
-            font-size: 1.2rem;
-            transition: color 0.3s ease;
-            z-index: 1000;
-            position: relative;
             cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
         }
-        .back-link:hover {
-            color: #D4AF37;
-            text-decoration: underline;
+
+        .back-button svg {
+            width: 18px;
+            height: 18px;
+            transition: transform 0.3s ease;
+        }
+
+        .back-button:hover {
+            background: #c9a84c;
+            color: #0a0a0a;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(201, 168, 76, 0.3);
+        }
+
+        .back-button:hover svg {
+            transform: translateX(-3px);
+        }
+
+        .back-button:active {
+            transform: translateY(0);
         }
         .sidebar {
             position: fixed;
-            right: -300px;
+            right: -100%;
             top: 0;
-            width: 300px;
+            left: 0;
+            width: 100%;
             height: 100%;
-            background: rgba(10, 10, 10, 0.95);
+            background: rgba(10, 10, 10, 0.98);
             border-left: 2px solid var(--gold);
             transition: right 0.3s ease;
             z-index: 1000;
             overflow-y: auto;
+            overflow-x: visible;
             padding: 20px;
         }
         .sidebar.active {
@@ -368,17 +459,64 @@
         .nav-menu-btn:hover, .nav-menu-btn.active {
             background: rgba(201, 168, 76, 0.3);
             transform: translateY(-2px);
+            border-color: var(--gold);
+            box-shadow: 0 4px 12px rgba(201, 168, 76, 0.2);
         }
 
         .search-panel {
             display: none;
-            max-width: 700px;
+            max-width: 100%;
             margin: 0 auto 20px;
             direction: rtl;
         }
 
         .search-panel.active {
             display: block;
+        }
+
+        .search-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .search-title {
+            color: var(--gold);
+            font-family: 'Amiri', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .search-close-btn {
+            background: transparent;
+            border: none;
+            color: var(--gold);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 5px 10px;
+            transition: color 0.3s ease;
+        }
+
+        .search-close-btn:hover {
+            color: #D4AF37;
+        }
+
+        .search-execute-btn {
+            background: var(--gold);
+            border: none;
+            color: #0a0a0a;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s ease;
+        }
+
+        .search-execute-btn:hover {
+            background: #D4AF37;
         }
 
         .search-input-wrapper {
@@ -498,7 +636,7 @@
             align-items: center;
             gap: 18px;
             padding: 50px 40px;
-            max-width: 560px;
+            max-width: 100%;
             animation: fadeInUp 1s ease forwards;
         }
 
@@ -556,8 +694,8 @@
             background: rgba(201,168,76,0.06);
             border: 1px solid rgba(201,168,76,0.2);
             border-radius: 16px;
-            padding: 20px 28px;
-            max-width: 480px;
+            padding: 20px 20px;
+            max-width: 100%;
             animation: fadeInUp 1s ease 0.6s both;
         }
 
@@ -595,6 +733,29 @@
             color: var(--gold);
             margin-bottom: 20px;
             font-family: 'Amiri', serif;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .sidebar-close-btn {
+            background: rgba(201, 168, 76, 0.2);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            font-size: 1.5rem;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-close-btn:hover {
+            background: rgba(201, 168, 76, 0.4);
+            transform: scale(1.1);
         }
         .sidebar-item {
             padding: 10px;
@@ -657,19 +818,44 @@
         }
 
         @media (max-width: 768px) {
+            /* Mobile fixes */
+            body, html {
+                width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                box-sizing: border-box !important;
+                overflow-x: hidden !important;
+            }
+
+            .quran-reader {
+                width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+                padding: 8px !important;
+                box-sizing: border-box !important;
+                overflow-x: hidden !important;
+            }
+
             .page-container {
-                padding: 10px;
-                margin: 20px 0;
+                padding: 0 !important;
+                margin: 0 !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                overflow-x: hidden !important;
             }
 
             .book {
                 flex-direction: column;
-                margin: 10px auto;
+                margin: 0 !important;
+                width: 100% !important;
+                max-width: 100% !important;
             }
             .page {
-                width: 100%;
+                width: 100% !important;
                 min-height: 500px;
-                margin: 10px 0;
+                margin: 0 !important;
+                max-width: 100% !important;
             }
             .page.left {
                 border-radius: 15px;
@@ -680,10 +866,71 @@
                 border-left: 3px solid var(--gold);
             }
             .page.single {
-                width: 95vw;
-                min-height: 75vh;
-                max-height: 75vh;
-                padding: 20px 15px 35px;
+                width: calc(100% - 16px) !important;
+                max-width: 100% !important;
+                margin: 0 auto !important;
+                padding: 8px !important;
+                padding-bottom: 12px !important;
+                min-height: 65vh;
+                max-height: 65vh;
+                overflow-y: auto;
+                overflow-x: visible !important;
+            }
+
+            .page-content {
+                width: 100% !important;
+                max-width: 100% !important;
+                overflow-x: visible !important;
+                padding: 0 8px !important;
+                box-sizing: border-box !important;
+            }
+
+            .verse {
+                display: block;
+                width: 100%;
+                white-space: normal;
+                word-break: break-word;
+                overflow-wrap: anywhere;
+                text-align: right;
+                overflow-x: visible !important;
+            }
+
+            .page.single .page-number {
+                display: block;
+                margin-top: 16px;
+                clear: both;
+                position: static;
+                text-align: center;
+                width: 100%;
+            }
+
+            .sidebar {
+                position: fixed;
+                right: -100%;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(10, 10, 10, 0.98);
+                border-left: 2px solid var(--gold);
+                transition: right 0.3s ease;
+                z-index: 1000;
+                overflow-y: auto;
+                overflow-x: visible;
+                padding: 20px;
+            }
+            .sidebar.active {
+                right: 0;
+            }
+            .page.single::-webkit-scrollbar {
+                width: 6px;
+            }
+            .page.single::-webkit-scrollbar-thumb {
+                background: rgba(201, 168, 76, 0.4);
+                border-radius: 3px;
+            }
+            .page.single::-webkit-scrollbar-track {
+                background: transparent;
             }
 
             /* Navigation adjustments */
@@ -691,14 +938,41 @@
                 gap: 10px;
                 margin: 20px 0;
                 flex-wrap: wrap;
+                width: 100%;
+                max-width: 100%;
             }
             .nav-btn {
                 padding: 12px 20px;
                 font-size: 0.95rem;
+                flex: 1;
+                min-width: auto;
             }
             .bookmark-btn {
                 padding: 12px 20px;
                 font-size: 1.2rem;
+                min-width: auto;
+            }
+
+            .search-panel {
+                max-width: 100%;
+                margin: 10px 0;
+                padding: 0 10px;
+                width: 100%;
+            }
+
+            .mushaf-loader-content {
+                padding: 50px 20px;
+                max-width: 100%;
+            }
+
+            .daily-fact {
+                padding: 20px 20px;
+                max-width: 100%;
+            }
+
+            .mushaf-loader-divider {
+                width: 80%;
+                max-width: 250px;
             }
 
             /* Page jump section */
@@ -707,6 +981,8 @@
                 align-items: center;
                 gap: 12px;
                 padding: 0 10px;
+                width: 100%;
+                max-width: 100%;
             }
             .page-jump span {
                 font-size: 0.9rem;
@@ -724,10 +1000,14 @@
                 flex-wrap: wrap;
                 justify-content: center;
                 gap: 8px;
+                width: 100%;
+                max-width: 100%;
             }
             .nav-menu-btn {
                 padding: 8px 14px;
                 font-size: 0.85rem;
+                flex: 1;
+                min-width: auto;
             }
 
             /* Search panel */
@@ -735,6 +1015,7 @@
                 max-width: 100%;
                 margin: 10px 0;
                 padding: 0 10px;
+                width: 100%;
             }
             .search-input-wrapper input {
                 font-size: 1rem;
@@ -747,12 +1028,19 @@
                 right: -280px;
             }
 
+            /* Page content */
+            .page-content {
+                padding: 0 8px !important;
+            }
+
             /* Verse text */
             .verse {
                 font-size: 18px;
                 line-height: 2.2;
-                padding: 8px;
+                padding: 8px 0;
                 margin-bottom: 12px;
+                word-break: break-word;
+                overflow-x: visible !important;
             }
             .verse-number {
                 font-size: 16px;
@@ -778,12 +1066,6 @@
                 right: 15px;
             }
 
-            /* Back link */
-            .back-link {
-                font-size: 1rem;
-                margin-bottom: 15px;
-            }
-
             /* Reader header */
             .reader-header h1 {
                 font-size: 1.8rem;
@@ -798,31 +1080,64 @@
 
         @media (max-width: 480px) {
             .page-container {
-                padding: 5px;
-                margin: 10px 0;
+                padding: 0 !important;
+                margin: 0 !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                overflow-x: hidden !important;
             }
 
             .page.single {
-                width: 98vw;
-                min-height: 70vh;
-                max-height: 70vh;
-                padding: 15px 12px 30px;
+                width: calc(100% - 16px) !important;
+                max-width: 100% !important;
+                margin: 0 auto !important;
+                padding: 8px !important;
+                padding-bottom: 12px !important;
+                min-height: 60vh;
+                max-height: 60vh;
+                overflow-y: auto;
+                overflow-x: visible !important;
+            }
+
+            .page-content {
+                padding: 0 8px !important;
+            }
+
+            .verse {
+                overflow-x: visible !important;
+            }
+            .page.single::-webkit-scrollbar {
+                width: 5px;
+            }
+            .page.single::-webkit-scrollbar-thumb {
+                background: rgba(201, 168, 76, 0.4);
+                border-radius: 3px;
+            }
+            .page.single::-webkit-scrollbar-track {
+                background: transparent;
             }
 
             .navigation {
                 gap: 8px;
+                width: 100%;
+                max-width: 100%;
             }
             .nav-btn {
                 padding: 10px 15px;
                 font-size: 0.85rem;
+                flex: 1;
+                min-width: auto;
             }
             .bookmark-btn {
                 padding: 10px 15px;
                 font-size: 1.1rem;
+                min-width: auto;
             }
 
             .page-jump {
                 gap: 10px;
+                width: 100%;
+                max-width: 100%;
             }
             .page-jump input {
                 width: 70px;
@@ -837,12 +1152,21 @@
             .nav-menu-btn {
                 padding: 6px 12px;
                 font-size: 0.8rem;
+                flex: 1;
+                min-width: 90px;
+            }
+
+            /* Page content */
+            .page-content {
+                padding: 0 8px !important;
             }
 
             .verse {
                 font-size: 16px;
                 line-height: 2;
-                padding: 6px;
+                padding: 6px 0;
+                word-break: break-word;
+                overflow-x: visible !important;
             }
             .verse-number {
                 font-size: 14px;
@@ -877,6 +1201,137 @@
             }
             .reader-header a {
                 font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 375px) {
+            .page-container {
+                padding: 0 !important;
+                margin: 0 !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                overflow-x: hidden !important;
+            }
+
+            .page.single {
+                width: calc(100% - 16px) !important;
+                max-width: 100% !important;
+                margin: 0 auto !important;
+                padding: 8px !important;
+                padding-bottom: 12px !important;
+                min-height: 55vh;
+                max-height: 55vh;
+                overflow-y: auto;
+                overflow-x: visible !important;
+            }
+
+            .page-content {
+                padding: 0 8px !important;
+            }
+
+            .verse {
+                overflow-x: visible !important;
+            }
+
+            .nav-btn {
+                padding: 8px 12px;
+                font-size: 0.8rem;
+                min-width: auto;
+                flex: 1;
+            }
+
+            .nav-menu-btn {
+                padding: 6px 10px;
+                font-size: 0.75rem;
+                min-width: auto;
+                flex: 1;
+            }
+
+            /* Page content */
+            .page-content {
+                padding: 0 8px !important;
+            }
+
+            .verse {
+                font-size: 15px;
+                line-height: 1.9;
+                overflow-x: visible !important;
+            }
+
+            .surah-header h2 {
+                font-size: 18px;
+            }
+            .surah-header .bismillah {
+                font-size: 16px;
+            }
+
+            .reader-header h1 {
+                font-size: 1.3rem;
+            }
+        }
+
+        /* ========== DESKTOP RESTORATION (min-width: 769px) ========== */
+        @media (min-width: 769px) {
+            body, html {
+                width: auto !important;
+                max-width: none !important;
+                margin: auto !important;
+                padding: auto !important;
+                box-sizing: border-box !important;
+                overflow-x: hidden !important;
+            }
+
+            .quran-reader {
+                width: auto !important;
+                max-width: 1400px !important;
+                margin: 0 auto !important;
+                padding: 20px !important;
+                box-sizing: border-box !important;
+                overflow-x: hidden !important;
+            }
+
+            .page-container {
+                width: auto !important;
+                max-width: none !important;
+                margin: auto !important;
+                padding: auto !important;
+                box-sizing: border-box !important;
+                overflow-x: hidden !important;
+            }
+
+            .book {
+                width: auto !important;
+                max-width: none !important;
+                margin: auto !important;
+                padding: auto !important;
+                box-sizing: border-box !important;
+            }
+
+            .page {
+                width: 580px !important;
+                min-width: 580px !important;
+                max-width: 580px !important;
+                margin: 0 5px !important;
+            }
+
+            .page.single {
+                width: 520px !important;
+                max-width: 520px !important;
+                margin: 0 auto !important;
+                padding: 40px 35px 62px !important;
+            }
+
+            .verse {
+                display: inline !important;
+                width: auto !important;
+                white-space: normal !important;
+                word-break: normal !important;
+                overflow-wrap: normal !important;
+                text-align: right !important;
+            }
+
+            .mushaf-loader-content {
+                max-width: 560px !important;
             }
         }
     </style>
@@ -920,10 +1375,15 @@
     </div>
 
     <div class="islamic-background"></div>
-    
+
+    <a href="../index.html" class="back-button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+        <span>العودة للرئيسية</span>
+    </a>
+
     <div class="quran-reader">
-        <a href="../index.html" class="back-link">← العودة للرئيسية</a>
-        
         <div class="reader-header">
             <h1>المصحف الإلكتروني</h1>
             <p class="subtitle">اقرأ القرآن الكريم بتجربة سلسة ومريحة</p>
@@ -938,8 +1398,13 @@
             </div>
             <div class="search-panel" id="searchPanel">
                 <div class="search-container">
+                    <div class="search-header">
+                        <span class="search-title">بحث في القرآن</span>
+                        <button class="search-close-btn" onclick="toggleSearch()">×</button>
+                    </div>
                     <div class="search-input-wrapper">
                         <input type="text" id="quranSearchInput" class="search-input" placeholder="ابحث في القرآن الكريم... (Ctrl + K)">
+                        <button class="search-execute-btn" onclick="executeSearch()">🔍</button>
                     </div>
                     <div id="quranSearchResults" class="search-results"></div>
                 </div>
@@ -970,12 +1435,18 @@
     </div>
 
     <div class="sidebar" id="sidebar">
-        <h3>السور</h3>
+        <h3>
+            السور
+            <button class="sidebar-close-btn" onclick="closeSidebars()">×</button>
+        </h3>
         <div id="surahList"></div>
     </div>
 
     <div class="sidebar" id="juzSidebar">
-        <h3>الأجزاء</h3>
+        <h3>
+            الأجزاء
+            <button class="sidebar-close-btn" onclick="closeSidebars()">×</button>
+        </h3>
         <div id="juzList"></div>
     </div>
 
@@ -1148,7 +1619,7 @@
                             });
                         });
                     });
-                    document.getElementById('searchResults').innerHTML = '<div class="search-status">اكتب للبحث في القرآن الكريم</div>';
+                    document.getElementById('quranSearchResults').innerHTML = '<div class="search-status">اكتب للبحث في القرآن الكريم</div>';
                 }
             } catch (e) {
                 document.getElementById('searchResults').innerHTML = '<div class="search-status">حدث خطأ في تحميل البيانات</div>';
@@ -1158,6 +1629,8 @@
         function toggleSearch() {
             const panel = document.getElementById('searchPanel');
             const btn = document.getElementById('searchBtn');
+            const surahBtn = document.getElementById('surahBtn');
+            const juzBtn = document.getElementById('juzBtn');
             const isOpen = panel.classList.contains('active');
             panel.classList.toggle('active', !isOpen);
             btn.classList.toggle('active', !isOpen);
@@ -1165,10 +1638,24 @@
             // إغلاق القوائم الجانبية
             document.getElementById('sidebar').classList.remove('active');
             document.getElementById('juzSidebar').classList.remove('active');
+            surahBtn.classList.remove('active');
+            juzBtn.classList.remove('active');
 
             if (!isOpen) {
                 loadAllAyahsForSearch();
-                document.getElementById('searchInput').focus();
+                document.getElementById('quranSearchInput').focus();
+            }
+        }
+
+        function executeSearch() {
+            const input = document.getElementById('quranSearchInput');
+            const query = input.value.trim();
+            console.log('Execute search called with query:', query);
+            if (query.length >= 2) {
+                searchQuran(query);
+            } else {
+                const results = document.getElementById('quranSearchResults');
+                results.innerHTML = '<div class="search-status">اكتب كلمة للبحث (حرفان على الأقل)</div>';
             }
         }
 
@@ -1239,6 +1726,22 @@
             loadJuzList();
             loadBookmark();
             loadPages(currentPage);
+
+            // Add event listeners for search
+            const searchInput = document.getElementById('quranSearchInput');
+            const searchPanel = document.getElementById('searchPanel');
+
+            // Execute search on Enter key
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    executeSearch();
+                }
+            });
+
+            // Prevent panel collapse when clicking inside
+            searchPanel.addEventListener('click', function(e) {
+                e.stopPropagation();
+            });
         };
 
         // Load surah list
@@ -1266,10 +1769,7 @@
                         </div>
                     `;
                     item.onclick = () => {
-                        // Use the surah's page number from API data
-                        const pageNum = surah.number === 1 ? 1 : surah.number;
-                        currentPage = pageNum;
-                        loadPages(currentPage);
+                        goToSurah(surah.number);
                         document.getElementById('sidebar').classList.remove('active');
                         document.getElementById('juzSidebar').classList.remove('active');
                         document.getElementById('surahBtn').classList.remove('active');
@@ -1453,16 +1953,22 @@
 
         // Go to surah
         function goToSurah(surahNum) {
-            // Simplified - in real app, use accurate surah-to-page mapping
+            // Accurate surah-to-page mapping
             const pageMap = {
-                1: 1, 2: 2, 3: 50, 4: 77, 5: 106, 6: 127, 7: 151, 8: 177, 9: 187,
-                10: 206, 11: 221, 12: 235, 13: 249, 14: 255, 15: 262, 16: 267, 17: 287, 18: 293, 19: 302,
-                20: 312, 21: 321, 22: 332, 23: 342, 24: 350, 25: 357, 26: 366, 27: 377, 28: 385, 29: 396,
-                30: 407, 31: 415, 32: 418, 33: 427, 34: 434, 35: 449, 36: 459, 37: 467, 38: 477, 39: 485,
-                40: 496, 41: 508, 42: 520, 43: 527, 44: 533, 45: 540, 46: 547, 47: 558, 48: 567, 49: 574,
-                50: 582, 51: 593, 52: 604
+                1:1, 2:2, 3:50, 4:77, 5:106, 6:128, 7:151, 8:177, 9:187, 10:208,
+                11:221, 12:235, 13:249, 14:255, 15:262, 16:267, 17:282, 18:293, 19:305, 20:312,
+                21:322, 22:332, 23:342, 24:350, 25:359, 26:367, 27:377, 28:385, 29:396, 30:404,
+                31:411, 32:415, 33:418, 34:428, 35:434, 36:440, 37:446, 38:453, 39:458, 40:467,
+                41:477, 42:483, 43:489, 44:496, 45:499, 46:502, 47:507, 48:511, 49:515, 50:518,
+                51:520, 52:523, 53:526, 54:528, 55:531, 56:534, 57:537, 58:542, 59:545, 60:549,
+                61:551, 62:553, 63:554, 64:556, 65:558, 66:560, 67:562, 68:564, 69:566, 70:568,
+                71:570, 72:572, 73:574, 74:575, 75:577, 76:578, 77:580, 78:582, 79:583, 80:585,
+                81:586, 82:587, 83:587, 84:589, 85:590, 86:591, 87:591, 88:592, 89:593, 90:594,
+                91:595, 92:595, 93:596, 94:596, 95:597, 96:597, 97:598, 98:598, 99:599, 100:599,
+                101:600, 102:600, 103:601, 104:601, 105:601, 106:602, 107:602, 108:602, 109:603, 110:603,
+                111:603, 112:604, 113:604, 114:604
             };
-            
+
             const pageNum = pageMap[surahNum] || 1;
             currentPage = pageNum;
             loadPages(currentPage);
@@ -1504,12 +2010,26 @@
             }
         }
 
-        // إغلاق عند الضغط بره القائمة
-        document.addEventListener('click', function(e) {
+        function closeSidebars() {
             const surahSidebar = document.getElementById('sidebar');
             const juzSidebar = document.getElementById('juzSidebar');
             const surahBtn = document.getElementById('surahBtn');
             const juzBtn = document.getElementById('juzBtn');
+
+            surahSidebar.classList.remove('active');
+            juzSidebar.classList.remove('active');
+            surahBtn.classList.remove('active');
+            juzBtn.classList.remove('active');
+        }
+
+        // إغلاق عند الضغط بره القائمة
+        document.addEventListener('click', function(e) {
+            const surahSidebar = document.getElementById('sidebar');
+            const juzSidebar = document.getElementById('juzSidebar');
+            const searchPanel = document.getElementById('searchPanel');
+            const surahBtn = document.getElementById('surahBtn');
+            const juzBtn = document.getElementById('juzBtn');
+            const searchBtn = document.getElementById('searchBtn');
 
             if (!surahSidebar.contains(e.target) && !surahBtn.contains(e.target)) {
                 surahSidebar.classList.remove('active');
@@ -1518,6 +2038,10 @@
             if (!juzSidebar.contains(e.target) && !juzBtn.contains(e.target)) {
                 juzSidebar.classList.remove('active');
                 juzBtn.classList.remove('active');
+            }
+            if (!searchPanel.contains(e.target) && !searchBtn.contains(e.target)) {
+                searchPanel.classList.remove('active');
+                searchBtn.classList.remove('active');
             }
         });
 
