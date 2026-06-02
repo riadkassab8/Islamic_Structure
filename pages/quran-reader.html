@@ -131,9 +131,36 @@
         }
         .reader-header h1 {
             font-size: 2.5rem;
-            color: var(--gold);
+            color: var(--text-primary);
             margin-bottom: 15px;
             font-family: 'Amiri', serif;
+        }
+        .surah-list-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 12px 28px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+        .surah-list-btn:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--gold);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+        .surah-list-btn::before {
+            content: '📖';
+            font-size: 1.2rem;
         }
         .page-jump {
             display: flex;
@@ -1420,7 +1447,7 @@
         <div class="reader-header">
             <h1>المصحف الإلكتروني</h1>
             <p class="subtitle">اقرأ القرآن الكريم بتجربة سلسة ومريحة</p>
-            <a href="quran.html" style="color: var(--gold); text-decoration: underline; font-size: 1.1rem;">عرض السور والتفاصيل</a>
+            <a href="quran.html" class="surah-list-btn">عرض السور والتفاصيل</a>
         </div>
 
         <div class="page-jump">
