@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التقويم الهجري</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .calendar-container {
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            min-height: 100vh;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+        .back-link:hover {
+            color: #D4AF37;
+            text-decoration: underline;
+        }
+        .calendar-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .calendar-header h1 {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-family: 'Amiri', serif;
+        }
+        .current-hijri {
+            background: linear-gradient(135deg, rgba(26, 92, 42, 0.4) 0%, rgba(201, 168, 76, 0.3) 100%);
+            border: 3px solid var(--gold);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .current-hijri h2 {
+            color: var(--gold);
+            font-size: 2rem;
+            margin-bottom: 15px;
+            font-family: 'Amiri', serif;
+        }
+        .current-hijri .date {
+            font-size: 2.5rem;
+            color: var(--gold);
+            font-family: 'Amiri', serif;
+        }
+        .calendars-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        .calendar-box {
+            background: rgba(26, 92, 42, 0.1);
+            border: 2px solid var(--gold);
+            border-radius: 15px;
+            padding: 20px;
+        }
+        .calendar-box h3 {
+            color: var(--gold);
+            text-align: center;
+            margin-bottom: 20px;
+            font-family: 'Amiri', serif;
+        }
+        .calendar-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .calendar-navigation button {
+            background: rgba(201, 168, 76, 0.2);
+            border: 2px solid var(--gold);
+            border-radius: 10px;
+            padding: 10px 20px;
+            color: var(--gold);
+            cursor: pointer;
+            font-family: 'Amiri', serif;
+            transition: all 0.3s ease;
+        }
+        .calendar-navigation button:hover {
+            background: rgba(201, 168, 76, 0.4);
+        }
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+        }
+        .calendar-day {
+            padding: 10px;
+            text-align: center;
+            border-radius: 5px;
+            color: var(--gold);
+            font-family: 'Amiri', serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .calendar-day:hover {
+            background: rgba(201, 168, 76, 0.2);
+        }
+        .calendar-day.header {
+            font-weight: bold;
+            background: rgba(201, 168, 76, 0.1);
+        }
+        .calendar-day.today {
+            background: rgba(201, 168, 76, 0.4);
+            border: 2px solid var(--gold);
+        }
+        .calendar-day.event {
+            background: rgba(255, 215, 0, 0.2);
+            border: 2px solid #FFD700;
+        }
+        .calendar-day.empty {
+            cursor: default;
+        }
+        .calendar-day.empty:hover {
+            background: transparent;
+        }
+        .conversion-tool {
+            background: rgba(26, 92, 42, 0.1);
+            border: 2px solid var(--gold);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        .conversion-tool h3 {
+            color: var(--gold);
+            margin-bottom: 20px;
+            font-family: 'Amiri', serif;
+        }
+        .conversion-form {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: flex-end;
+        }
+        .conversion-form .form-group {
+            flex: 1;
+            min-width: 150px;
+        }
+        .conversion-form label {
+            display: block;
+            color: var(--gold);
+            margin-bottom: 5px;
+            font-family: 'Amiri', serif;
+        }
+        .conversion-form input, .conversion-form select {
+            background: rgba(26, 92, 42, 0.2);
+            border: 2px solid var(--gold);
+            border-radius: 10px;
+            padding: 10px 15px;
+            color: var(--gold);
+            font-family: 'Amiri', serif;
+            width: 100%;
+        }
+        .conversion-form button {
+            background: rgba(201, 168, 76, 0.2);
+            border: 2px solid var(--gold);
+            border-radius: 10px;
+            padding: 10px 20px;
+            color: var(--gold);
+            cursor: pointer;
+            font-family: 'Amiri', serif;
+            transition: all 0.3s ease;
+        }
+        .conversion-form button:hover {
+            background: rgba(201, 168, 76, 0.4);
+        }
+        .conversion-result {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(201, 168, 76, 0.1);
+            border-radius: 10px;
+            color: var(--gold);
+            font-family: 'Amiri', serif;
+            text-align: center;
+        }
+        .events-section {
+            background: rgba(26, 92, 42, 0.1);
+            border: 2px solid var(--gold);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        .events-section h3 {
+            color: var(--gold);
+            margin-bottom: 20px;
+            font-family: 'Amiri', serif;
+        }
+        .event-item {
+            padding: 15px;
+            background: rgba(201, 168, 76, 0.1);
+            border-radius: 10px;
+            margin-bottom: 10px;
+            color: var(--gold);
+            font-family: 'Amiri', serif;
+        }
+        .event-item .date {
+            font-weight: bold;
+            color: #FFD700;
+        }
+        @media (max-width: 768px) {
+            .calendars-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .conversion-form {
+                flex-direction: column;
+            }
+            .conversion-form .form-group {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="islamic-background"></div>
+    
+    <div class="calendar-container">
+        <a href="../index.html" class="back-link">← العودة للرئيسية</a>
+        
+        <div class="calendar-header">
+            <h1>التقويم الهجري</h1>
+            <p class="subtitle">التقويم الإسلامي الشامل</p>
+        </div>
+
+        <div class="current-hijri">
+            <h2>التاريخ الهجري اليوم</h2>
+            <div class="date" id="currentHijriDate">--</div>
+        </div>
+
+        <div class="calendars-wrapper">
+            <div class="calendar-box">
+                <h3>التقويم الهجري</h3>
+                <div class="calendar-navigation">
+                    <button onclick="prevHijriMonth()">← السابق</button>
+                    <span id="hijriMonthYear" style="color: var(--gold); font-family: 'Amiri', serif;">--</span>
+                    <button onclick="nextHijriMonth()">التالي →</button>
+                </div>
+                <div class="calendar-grid" id="hijriGrid">
+                    <!-- Hijri calendar will be rendered here -->
+                </div>
+            </div>
+
+            <div class="calendar-box">
+                <h3>التقويم الميلادي</h3>
+                <div class="calendar-navigation">
+                    <button onclick="prevGregorianMonth()">← السابق</button>
+                    <span id="gregorianMonthYear" style="color: var(--gold); font-family: 'Amiri', serif;">--</span>
+                    <button onclick="nextGregorianMonth()">التالي →</button>
+                </div>
+                <div class="calendar-grid" id="gregorianGrid">
+                    <!-- Gregorian calendar will be rendered here -->
+                </div>
+            </div>
+        </div>
+
+        <div class="conversion-tool">
+            <h3>تحويل التاريخ</h3>
+            <div class="conversion-form">
+                <div class="form-group">
+                    <label>نوع التحويل</label>
+                    <select id="conversionType">
+                        <option value="g2h">ميلادي إلى هجري</option>
+                        <option value="h2g">هجري إلى ميلادي</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>اليوم</label>
+                    <input type="number" id="dayInput" min="1" max="31" placeholder="1-31">
+                </div>
+                <div class="form-group">
+                    <label>الشهر</label>
+                    <input type="number" id="monthInput" min="1" max="12" placeholder="1-12">
+                </div>
+                <div class="form-group">
+                    <label>السنة</label>
+                    <input type="number" id="yearInput" placeholder="السنة">
+                </div>
+                <button onclick="convertDate()">تحويل</button>
+            </div>
+            <div class="conversion-result" id="conversionResult"></div>
+        </div>
+
+        <div class="events-section">
+            <h3>المناسبات الإسلامية</h3>
+            <div id="eventsList">
+                <!-- Events will be rendered here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Hijri month names
+        const hijriMonths = [
+            'محرم', 'صفر', 'ربيع الأول', 'ربيع الآخر',
+            'جمادى الأولى', 'جمادى الآخرة', 'رجب', 'شعبان',
+            'رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة'
+        ];
+
+        // Gregorian month names
+        const gregorianMonths = [
+            'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+            'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'
+        ];
+
+        // Islamic events
+        const islamicEvents = [
+            { hijriMonth: 1, hijriDay: 1, name: 'رأس السنة الهجرية' },
+            { hijriMonth: 1, hijriDay: 10, name: 'عاشوراء' },
+            { hijriMonth: 3, hijriDay: 12, name: 'المولد النبوي' },
+            { hijriMonth: 7, hijriDay: 1, name: 'أول رجب' },
+            { hijriMonth: 7, hijriDay: 27, name: 'الإسراء والمعراج' },
+            { hijriMonth: 8, hijriDay: 15, name: 'النصف من شعبان' },
+            { hijriMonth: 9, hijriDay: 1, name: 'أول رمضان' },
+            { hijriMonth: 9, hijriDay: 27, name: 'ليلة القدر المرجحة' },
+            { hijriMonth: 10, hijriDay: 1, name: 'عيد الفطر' },
+            { hijriMonth: 12, hijriDay: 1, name: 'أول ذي الحجة' },
+            { hijriMonth: 12, hijriDay: 10, name: 'عيد الأضحى' }
+        ];
+
+        let currentHijriDate = { year: 1445, month: 1, day: 1 };
+        let currentGregorianDate = new Date();
+
+        // Initialize
+        window.onload = function() {
+            updateCurrentHijriDate();
+            renderHijriCalendar();
+            renderGregorianCalendar();
+            renderEvents();
+        };
+
+        // Update current Hijri date
+        function updateCurrentHijriDate() {
+            const today = new Date();
+            const hijri = gregorianToHijri(today.getFullYear(), today.getMonth() + 1, today.getDate());
+            currentHijriDate = hijri;
+            
+            const monthName = hijriMonths[hijri.month - 1];
+            document.getElementById('currentHijriDate').textContent = `${hijri.day} ${monthName} ${hijri.year} هـ`;
+        }
+
+        // Gregorian to Hijri conversion (simplified algorithm)
+        function gregorianToHijri(year, month, day) {
+            const jd = gregorianToJulianDay(year, month, day);
+            return julianDayToHijri(jd);
+        }
+
+        // Hijri to Gregorian conversion (simplified algorithm)
+        function hijriToGregorian(year, month, day) {
+            const jd = hijriToJulianDay(year, month, day);
+            return julianDayToGregorian(jd);
+        }
+
+        // Gregorian to Julian Day
+        function gregorianToJulianDay(year, month, day) {
+            if (month <= 2) {
+                year -= 1;
+                month += 12;
+            }
+            const a = Math.floor(year / 100);
+            const b = 2 - a + Math.floor(a / 4);
+            return Math.floor(365.25 * (year + 4716)) + Math.floor(30.6001 * (month + 1)) + day + b - 1524.5;
+        }
+
+        // Julian Day to Hijri
+        function julianDayToHijri(jd) {
+            jd = Math.floor(jd) + 0.5;
+            const daysSinceEpoch = jd - 1948320.5;
+            const cycles = Math.floor(daysSinceEpoch / 10631);
+            const dayInCycle = daysSinceEpoch % 10631;
+            
+            let year, month, day;
+            
+            if (dayInCycle < 5244) {
+                year = cycles * 30 + Math.floor(dayInCycle / 354);
+                const daysInYear = dayInCycle % 354;
+                month = Math.floor(daysInYear / 29.5) + 1;
+                day = daysInYear % 29.5 + 1;
+            } else {
+                year = cycles * 30 + 14 + Math.floor((dayInCycle - 5244) / 355);
+                const daysInYear = (dayInCycle - 5244) % 355;
+                month = Math.floor(daysInYear / 29.5) + 1;
+                day = daysInYear % 29.5 + 1;
+            }
+            
+            return { year: year + 1, month: month, day: Math.floor(day) };
+        }
+
+        // Hijri to Julian Day
+        function hijriToJulianDay(year, month, day) {
+            const cycles = Math.floor((year - 1) / 30);
+            const remainingYears = (year - 1) % 30;
+            const days = cycles * 10631 + remainingYears * 354 + Math.floor((3 + 11 * remainingYears) / 30) + day - 1;
+            
+            let monthDays = 0;
+            for (let i = 1; i < month; i++) {
+                monthDays += 29 + (i % 2 === 0 && i <= 6 ? 0 : 1);
+            }
+            
+            return 1948320.5 + days + monthDays;
+        }
+
+        // Julian Day to Gregorian
+        function julianDayToGregorian(jd) {
+            jd = jd + 0.5;
+            const Z = Math.floor(jd);
+            const F = jd - Z;
+            
+            let A;
+            if (Z < 2299161) {
+                A = Z;
+            } else {
+                const alpha = Math.floor((Z - 1867216.25) / 36524.25);
+                A = Z + 1 + alpha - Math.floor(alpha / 4);
+            }
+            
+            const B = A + 1524;
+            const C = Math.floor((B - 122.1) / 365.25);
+            const D = Math.floor(365.25 * C);
+            const E = Math.floor((B - D) / 30.6001);
+            
+            const day = B - D - Math.floor(30.6001 * E) + F;
+            const month = E < 14 ? E - 1 : E - 13;
+            const year = month > 2 ? C - 4716 : C - 4715;
+            
+            return new Date(year, month - 1, Math.floor(day));
+        }
+
+        // Render Hijri calendar
+        function renderHijriCalendar() {
+            const grid = document.getElementById('hijriGrid');
+            const monthName = hijriMonths[currentHijriDate.month - 1];
+            document.getElementById('hijriMonthYear').textContent = `${monthName} ${currentHijriDate.year}`;
+            
+            grid.innerHTML = '';
+            
+            // Add day headers
+            const days = ['سبت', 'أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة'];
+            days.forEach(day => {
+                const dayEl = document.createElement('div');
+                dayEl.className = 'calendar-day header';
+                dayEl.textContent = day;
+                grid.appendChild(dayEl);
+            });
+            
+            // Calculate first day of month
+            const firstDay = new Date(hijriToGregorian(currentHijriDate.year, currentHijriDate.month, 1));
+            const startDay = firstDay.getDay();
+            
+            // Add empty cells for days before first day
+            for (let i = 0; i < startDay; i++) {
+                const emptyEl = document.createElement('div');
+                emptyEl.className = 'calendar-day empty';
+                grid.appendChild(emptyEl);
+            }
+            
+            // Add days
+            const daysInMonth = 29 + (currentHijriDate.month % 2 === 1 ? 1 : 0);
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dayEl = document.createElement('div');
+                dayEl.className = 'calendar-day';
+                dayEl.textContent = day;
+                
+                // Check if today
+                const today = new Date();
+                const todayHijri = gregorianToHijri(today.getFullYear(), today.getMonth() + 1, today.getDate());
+                if (day === todayHijri.day && 
+                    currentHijriDate.month === todayHijri.month && 
+                    currentHijriDate.year === todayHijri.year) {
+                    dayEl.classList.add('today');
+                }
+                
+                // Check if event
+                const event = islamicEvents.find(e => e.hijriMonth === currentHijriDate.month && e.hijriDay === day);
+                if (event) {
+                    dayEl.classList.add('event');
+                    dayEl.title = event.name;
+                }
+                
+                grid.appendChild(dayEl);
+            }
+        }
+
+        // Render Gregorian calendar
+        function renderGregorianCalendar() {
+            const grid = document.getElementById('gregorianGrid');
+            const monthName = gregorianMonths[currentGregorianDate.getMonth()];
+            document.getElementById('gregorianMonthYear').textContent = `${monthName} ${currentGregorianDate.getFullYear()}`;
+            
+            grid.innerHTML = '';
+            
+            // Add day headers
+            const days = ['سبت', 'أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة'];
+            days.forEach(day => {
+                const dayEl = document.createElement('div');
+                dayEl.className = 'calendar-day header';
+                dayEl.textContent = day;
+                grid.appendChild(dayEl);
+            });
+            
+            // Calculate first day of month
+            const firstDay = new Date(currentGregorianDate.getFullYear(), currentGregorianDate.getMonth(), 1);
+            const startDay = firstDay.getDay();
+            
+            // Add empty cells for days before first day
+            for (let i = 0; i < startDay; i++) {
+                const emptyEl = document.createElement('div');
+                emptyEl.className = 'calendar-day empty';
+                grid.appendChild(emptyEl);
+            }
+            
+            // Add days
+            const daysInMonth = new Date(currentGregorianDate.getFullYear(), currentGregorianDate.getMonth() + 1, 0).getDate();
+            const today = new Date();
+            
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dayEl = document.createElement('div');
+                dayEl.className = 'calendar-day';
+                dayEl.textContent = day;
+                
+                // Check if today
+                if (day === today.getDate() && 
+                    currentGregorianDate.getMonth() === today.getMonth() && 
+                    currentGregorianDate.getFullYear() === today.getFullYear()) {
+                    dayEl.classList.add('today');
+                }
+                
+                // Check if event (convert to Hijri)
+                const hijri = gregorianToHijri(currentGregorianDate.getFullYear(), currentGregorianDate.getMonth() + 1, day);
+                const event = islamicEvents.find(e => e.hijriMonth === hijri.month && e.hijriDay === hijri.day);
+                if (event) {
+                    dayEl.classList.add('event');
+                    dayEl.title = event.name;
+                }
+                
+                grid.appendChild(dayEl);
+            }
+        }
+
+        // Navigation functions
+        function prevHijriMonth() {
+            currentHijriDate.month--;
+            if (currentHijriDate.month < 1) {
+                currentHijriDate.month = 12;
+                currentHijriDate.year--;
+            }
+            renderHijriCalendar();
+        }
+
+        function nextHijriMonth() {
+            currentHijriDate.month++;
+            if (currentHijriDate.month > 12) {
+                currentHijriDate.month = 1;
+                currentHijriDate.year++;
+            }
+            renderHijriCalendar();
+        }
+
+        function prevGregorianMonth() {
+            currentGregorianDate.setMonth(currentGregorianDate.getMonth() - 1);
+            renderGregorianCalendar();
+        }
+
+        function nextGregorianMonth() {
+            currentGregorianDate.setMonth(currentGregorianDate.getMonth() + 1);
+            renderGregorianCalendar();
+        }
+
+        // Convert date
+        function convertDate() {
+            const type = document.getElementById('conversionType').value;
+            const day = parseInt(document.getElementById('dayInput').value);
+            const month = parseInt(document.getElementById('monthInput').value);
+            const year = parseInt(document.getElementById('yearInput').value);
+            
+            if (!day || !month || !year) {
+                document.getElementById('conversionResult').textContent = 'الرجاء إدخال جميع الحقول';
+                return;
+            }
+            
+            let result;
+            if (type === 'g2h') {
+                const hijri = gregorianToHijri(year, month, day);
+                const monthName = hijriMonths[hijri.month - 1];
+                result = `${day}/${month}/${year} م = ${hijri.day} ${monthName} ${hijri.year} هـ`;
+            } else {
+                const gregorian = hijriToGregorian(year, month, day);
+                const monthName = gregorianMonths[gregorian.getMonth()];
+                result = `${day}/${month}/${year} هـ = ${gregorian.getDate()} ${monthName} ${gregorian.getFullYear()} م`;
+            }
+            
+            document.getElementById('conversionResult').textContent = result;
+        }
+
+        // Render events
+        function renderEvents() {
+            const list = document.getElementById('eventsList');
+            list.innerHTML = '';
+            
+            islamicEvents.forEach(event => {
+                const item = document.createElement('div');
+                item.className = 'event-item';
+                const monthName = hijriMonths[event.hijriMonth - 1];
+                item.innerHTML = `<span class="date">${event.hijriDay} ${monthName}</span> - ${event.name}`;
+                list.appendChild(item);
+            });
+        }
+    </script>
+</body>
+</html>

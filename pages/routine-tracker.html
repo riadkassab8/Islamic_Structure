@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متتبع الروتين اليومي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .routine-container {
+            padding: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+            min-height: 100vh;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+        .back-link:hover {
+            color: #D4AF37;
+            text-decoration: underline;
+        }
+        .routine-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .routine-header h1 {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-family: 'Amiri', serif;
+        }
+        .date-selector {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .date-selector input {
+            background: rgba(26, 92, 42, 0.2);
+            border: 2px solid var(--gold);
+            border-radius: 10px;
+            padding: 12px 20px;
+            color: var(--gold);
+            font-size: 1.1rem;
+            font-family: 'Amiri', serif;
+        }
+        .stats-bar {
+            background: rgba(26, 92, 42, 0.2);
+            border: 2px solid var(--gold);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .stats-bar h3 {
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-family: 'Amiri', serif;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+        .stat-item {
+            background: rgba(201, 168, 76, 0.1);
+            border: 1px solid var(--gold);
+            border-radius: 10px;
+            padding: 15px;
+        }
+        .stat-item .number {
+            font-size: 2rem;
+            color: var(--gold);
+            font-weight: bold;
+            font-family: 'Amiri', serif;
+        }
+        .stat-item .label {
+            color: rgba(201, 168, 76, 0.8);
+            font-family: 'Amiri', serif;
+        }
+        .routine-section {
+            background: linear-gradient(135deg, rgba(26, 92, 42, 0.2) 0%, rgba(201, 168, 76, 0.1) 100%);
+            border: 2px solid var(--gold);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+        .routine-section h3 {
+            color: var(--gold);
+            margin-bottom: 20px;
+            font-family: 'Amiri', serif;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .routine-section .task-list {
+            display: grid;
+            gap: 15px;
+        }
+        .task-item {
+            background: rgba(201, 168, 76, 0.05);
+            border: 1px solid var(--gold);
+            border-radius: 10px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .task-item:hover {
+            background: rgba(201, 168, 76, 0.1);
+        }
+        .task-item.completed {
+            border-color: #4CAF50;
+            background: rgba(76, 175, 80, 0.1);
+        }
+        .task-item .checkbox {
+            width: 30px;
+            height: 30px;
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .task-item.completed .checkbox {
+            background: #4CAF50;
+            border-color: #4CAF50;
+        }
+        .task-item .checkbox::after {
+            content: '✓';
+            color: white;
+            font-size: 1.2rem;
+            display: none;
+        }
+        .task-item.completed .checkbox::after {
+            display: block;
+        }
+        .task-item .task-name {
+            flex: 1;
+            color: var(--gold);
+            font-family: 'Amiri', serif;
+            font-size: 1.1rem;
+        }
+        .task-item .task-icon {
+            font-size: 1.5rem;
+        }
+        .add-task-form {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+        }
+        .add-task-form input {
+            flex: 1;
+            background: rgba(26, 92, 42, 0.2);
+            border: 2px solid var(--gold);
+            border-radius: 10px;
+            padding: 10px 15px;
+            color: var(--gold);
+            font-family: 'Amiri', serif;
+        }
+        .add-task-form button {
+            background: rgba(201, 168, 76, 0.2);
+            border: 2px solid var(--gold);
+            border-radius: 10px;
+            padding: 10px 20px;
+            color: var(--gold);
+            cursor: pointer;
+            font-family: 'Amiri', serif;
+            transition: all 0.3s ease;
+        }
+        .add-task-form button:hover {
+            background: rgba(201, 168, 76, 0.4);
+        }
+        .streak-display {
+            text-align: center;
+            background: linear-gradient(135deg, rgba(26, 92, 42, 0.3) 0%, rgba(201, 168, 76, 0.2) 100%);
+            border: 3px solid var(--gold);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+        .streak-display h3 {
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-family: 'Amiri', serif;
+        }
+        .streak-display .streak-number {
+            font-size: 3rem;
+            color: var(--gold);
+            font-weight: bold;
+            font-family: 'Amiri', serif;
+        }
+        .streak-display .streak-text {
+            color: rgba(201, 168, 76, 0.8);
+            font-family: 'Amiri', serif;
+            margin-top: 10px;
+        }
+        .reset-btn {
+            background: rgba(255, 107, 107, 0.2);
+            border: 2px solid #ff6b6b;
+            border-radius: 10px;
+            padding: 10px 20px;
+            color: #ff6b6b;
+            cursor: pointer;
+            font-family: 'Amiri', serif;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+        .reset-btn:hover {
+            background: rgba(255, 107, 107, 0.4);
+        }
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="islamic-background"></div>
+    
+    <div class="routine-container">
+        <a href="../index.html" class="back-link">← العودة للرئيسية</a>
+        
+        <div class="routine-header">
+            <h1>متتبع الروتين اليومي</h1>
+            <p class="subtitle">تابع عباداتك اليومية واجعلها عادة</p>
+        </div>
+
+        <div class="date-selector">
+            <input type="date" id="dateInput" onchange="loadDate()">
+        </div>
+
+        <div class="streak-display">
+            <h3>أيام متتالية</h3>
+            <div class="streak-number" id="streakNumber">0</div>
+            <div class="streak-text">أيام متتالية من الالتزام</div>
+        </div>
+
+        <div class="stats-bar">
+            <h3>إحصائيات اليوم</h3>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="number" id="totalTasks">0</div>
+                    <div class="label">إجمالي المهام</div>
+                </div>
+                <div class="stat-item">
+                    <div class="number" id="completedTasks">0</div>
+                    <div class="label">مكتملة</div>
+                </div>
+                <div class="stat-item">
+                    <div class="number" id="completionRate">0%</div>
+                    <div class="label">نسبة الإنجاز</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="routine-section">
+            <h3>🕌 الصلوات</h3>
+            <div class="task-list" id="prayerTasks">
+                <!-- Prayer tasks will be dynamically added -->
+            </div>
+        </div>
+
+        <div class="routine-section">
+            <h3>📖 القرآن</h3>
+            <div class="task-list" id="quranTasks">
+                <!-- Quran tasks will be dynamically added -->
+            </div>
+            <div class="add-task-form">
+                <input type="text" id="quranTaskInput" placeholder="أضف مهمة قرآنية...">
+                <button onclick="addCustomTask('quran')">إضافة</button>
+            </div>
+        </div>
+
+        <div class="routine-section">
+            <h3>🤲 الأذكار</h3>
+            <div class="task-list" id="dhikrTasks">
+                <!-- Dhikr tasks will be dynamically added -->
+            </div>
+            <div class="add-task-form">
+                <input type="text" id="dhikrTaskInput" placeholder="أضف ذكراً...">
+                <button onclick="addCustomTask('dhikr')">إضافة</button>
+            </div>
+        </div>
+
+        <div class="routine-section">
+            <h3>🌙 الليل</h3>
+            <div class="task-list" id="nightTasks">
+                <!-- Night tasks will be dynamically added -->
+            </div>
+            <div class="add-task-form">
+                <input type="text" id="nightTaskInput" placeholder="أضف مهمة ليلية...">
+                <button onclick="addCustomTask('night')">إضافة</button>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px;">
+            <button class="reset-btn" onclick="resetToday()">إعادة تعيين اليوم</button>
+        </div>
+    </div>
+
+    <script>
+        // Default tasks
+        const defaultTasks = {
+            prayer: [
+                { id: 'fajr', name: 'صلاة الفجر', icon: '🌅' },
+                { id: 'dhuhr', name: 'صلاة الظهر', icon: '☀️' },
+                { id: 'asr', name: 'صلاة العصر', icon: '🌤️' },
+                { id: 'maghrib', name: 'صلاة المغرب', icon: '🌅' },
+                { id: 'isha', name: 'صلاة العشاء', icon: '🌙' }
+            ],
+            quran: [
+                { id: 'quran-read', name: 'قراءة القرآن', icon: '📖' },
+                { id: 'quran-memorize', name: 'حفظ القرآن', icon: '🧠' }
+            ],
+            dhikr: [
+                { id: 'morning-dhikr', name: 'أذكار الصباح', icon: '🌄' },
+                { id: 'evening-dhikr', name: 'أذكار المساء', icon: '🌆' },
+                { id: 'tasbih', name: 'السبحة', icon: '🤲' }
+            ],
+            night: [
+                { id: 'witr', name: 'صلاة الوتر', icon: '🌙' },
+                { id: 'night-quran', name: 'قراءة ليلية', icon: '📚' }
+            ]
+        };
+
+        let currentDate = new Date().toISOString().split('T')[0];
+        let customTasks = JSON.parse(localStorage.getItem('customTasks')) || {};
+        let completedTasks = JSON.parse(localStorage.getItem('completedTasks')) || {};
+        let streak = parseInt(localStorage.getItem('streak')) || 0;
+
+        // Initialize
+        window.onload = function() {
+            document.getElementById('dateInput').value = currentDate;
+            loadDate();
+            updateStreak();
+        };
+
+        // Load date
+        function loadDate() {
+            currentDate = document.getElementById('dateInput').value;
+            renderTasks();
+            updateStats();
+        }
+
+        // Render tasks
+        function renderTasks() {
+            renderTaskSection('prayerTasks', defaultTasks.prayer, 'prayer');
+            renderTaskSection('quranTasks', [...defaultTasks.quran, ...(customTasks[currentDate]?.quran || [])], 'quran');
+            renderTaskSection('dhikrTasks', [...defaultTasks.dhikr, ...(customTasks[currentDate]?.dhikr || [])], 'dhikr');
+            renderTaskSection('nightTasks', [...defaultTasks.night, ...(customTasks[currentDate]?.night || [])], 'night');
+        }
+
+        // Render task section
+        function renderTaskSection(containerId, tasks, type) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+            
+            tasks.forEach(task => {
+                const taskItem = document.createElement('div');
+                taskItem.className = 'task-item';
+                if (isTaskCompleted(task.id, type)) {
+                    taskItem.classList.add('completed');
+                }
+                
+                taskItem.innerHTML = `
+                    <div class="checkbox"></div>
+                    <div class="task-icon">${task.icon}</div>
+                    <div class="task-name">${task.name}</div>
+                `;
+                
+                taskItem.onclick = () => toggleTask(task.id, type);
+                container.appendChild(taskItem);
+            });
+        }
+
+        // Check if task is completed
+        function isTaskCompleted(taskId, type) {
+            return completedTasks[currentDate]?.[type]?.includes(taskId) || false;
+        }
+
+        // Toggle task
+        function toggleTask(taskId, type) {
+            if (!completedTasks[currentDate]) {
+                completedTasks[currentDate] = {};
+            }
+            if (!completedTasks[currentDate][type]) {
+                completedTasks[currentDate][type] = [];
+            }
+            
+            const index = completedTasks[currentDate][type].indexOf(taskId);
+            if (index > -1) {
+                completedTasks[currentDate][type].splice(index, 1);
+            } else {
+                completedTasks[currentDate][type].push(taskId);
+            }
+            
+            localStorage.setItem('completedTasks', JSON.stringify(completedTasks));
+            renderTasks();
+            updateStats();
+            updateStreak();
+        }
+
+        // Add custom task
+        function addCustomTask(type) {
+            const inputId = type + 'TaskInput';
+            const input = document.getElementById(inputId);
+            const taskName = input.value.trim();
+            
+            if (!taskName) return;
+            
+            if (!customTasks[currentDate]) {
+                customTasks[currentDate] = {};
+            }
+            if (!customTasks[currentDate][type]) {
+                customTasks[currentDate][type] = [];
+            }
+            
+            customTasks[currentDate][type].push({
+                id: 'custom-' + Date.now(),
+                name: taskName,
+                icon: '✨'
+            });
+            
+            localStorage.setItem('customTasks', JSON.stringify(customTasks));
+            input.value = '';
+            renderTasks();
+        }
+
+        // Update stats
+        function updateStats() {
+            const allTasks = [...defaultTasks.prayer, ...defaultTasks.quran, ...defaultTasks.dhikr, ...defaultTasks.night];
+            const customTasksForDate = customTasks[currentDate] || {};
+            const allCustomTasks = [...(customTasksForDate.quran || []), ...(customTasksForDate.dhikr || []), ...(customTasksForDate.night || [])];
+            
+            const total = allTasks.length + allCustomTasks.length;
+            let completed = 0;
+            
+            allTasks.forEach(task => {
+                const type = getTaskType(task.id);
+                if (isTaskCompleted(task.id, type)) completed++;
+            });
+            
+            allCustomTasks.forEach(task => {
+                const type = getTaskType(task.id);
+                if (isTaskCompleted(task.id, type)) completed++;
+            });
+            
+            document.getElementById('totalTasks').textContent = total;
+            document.getElementById('completedTasks').textContent = completed;
+            document.getElementById('completionRate').textContent = total > 0 ? Math.round((completed / total) * 100) + '%' : '0%';
+        }
+
+        // Get task type
+        function getTaskType(taskId) {
+            if (defaultTasks.prayer.find(t => t.id === taskId)) return 'prayer';
+            if (defaultTasks.quran.find(t => t.id === taskId)) return 'quran';
+            if (defaultTasks.dhikr.find(t => t.id === taskId)) return 'dhikr';
+            if (defaultTasks.night.find(t => t.id === taskId)) return 'night';
+            return 'quran'; // Default for custom tasks
+        }
+
+        // Update streak
+        function updateStreak() {
+            const today = new Date().toISOString().split('T')[0];
+            const todayTasks = completedTasks[today];
+            
+            if (!todayTasks) {
+                // Check if streak should be reset
+                const yesterday = new Date();
+                yesterday.setDate(yesterday.getDate() - 1);
+                const yesterdayStr = yesterday.toISOString().split('T')[0];
+                
+                if (!completedTasks[yesterdayStr]) {
+                    streak = 0;
+                    localStorage.setItem('streak', streak);
+                }
+            } else {
+                // Calculate completion rate
+                const allTasks = [...defaultTasks.prayer, ...defaultTasks.quran, ...defaultTasks.dhikr, ...defaultTasks.night];
+                let completed = 0;
+                
+                allTasks.forEach(task => {
+                    const type = getTaskType(task.id);
+                    if (isTaskCompleted(task.id, type)) completed++;
+                });
+                
+                const completionRate = allTasks.length > 0 ? completed / allTasks.length : 0;
+                
+                if (completionRate >= 0.5) {
+                    // Increment streak if it's a new day
+                    const lastStreakDate = localStorage.getItem('lastStreakDate');
+                    if (lastStreakDate !== today) {
+                        streak++;
+                        localStorage.setItem('streak', streak);
+                        localStorage.setItem('lastStreakDate', today);
+                    }
+                }
+            }
+            
+            document.getElementById('streakNumber').textContent = streak;
+        }
+
+        // Reset today
+        function resetToday() {
+            if (confirm('هل أنت متأكد من إعادة تعيين مهام اليوم؟')) {
+                delete completedTasks[currentDate];
+                localStorage.setItem('completedTasks', JSON.stringify(completedTasks));
+                renderTasks();
+                updateStats();
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>القرآن الكريم</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .quran-section {
+            padding: 60px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .quran-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .quran-header h1 {
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+        .navigation-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        .nav-tab {
+            background: rgba(26, 92, 42, 0.2);
+            border: 2px solid var(--gold);
+            border-radius: 10px;
+            padding: 15px 30px;
+            color: var(--gold);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+        .nav-tab:hover, .nav-tab.active {
+            background: rgba(201, 168, 76, 0.3);
+            transform: translateY(-3px);
+        }
+        .quran-verse {
+            background: rgba(26, 92, 42, 0.2);
+            border: 2px solid var(--gold);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .quran-verse .arabic {
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+            line-height: 2;
+        }
+        .quran-verse .translation {
+            font-size: 1.2rem;
+            color: rgba(201, 168, 76, 0.8);
+        }
+        .surah-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+        .surah-card {
+            background: rgba(26, 92, 42, 0.1);
+            border: 2px solid var(--gold);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .surah-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(201, 168, 76, 0.3);
+        }
+        .surah-card h3 {
+            color: var(--gold);
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        .surah-card p {
+            color: rgba(201, 168, 76, 0.7);
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 30px;
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+            z-index: 1000;
+            position: relative;
+            cursor: pointer;
+        }
+        .back-link:hover {
+            color: #D4AF37;
+            text-decoration: underline;
+        }
+        .juz-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 40px;
+        }
+        .juz-card {
+            background: rgba(26, 92, 42, 0.1);
+            border: 2px solid var(--gold);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .juz-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(201, 168, 76, 0.3);
+        }
+        .juz-card h3 {
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+        .juz-card p {
+            color: rgba(201, 168, 76, 0.7);
+        }
+        .search-box {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            padding: 15px 20px;
+            background: rgba(26, 92, 42, 0.2);
+            border: 2px solid var(--gold);
+            border-radius: 10px;
+            color: var(--gold);
+            font-size: 1.1rem;
+            font-family: 'Amiri', serif;
+        }
+        .search-box::placeholder {
+            color: rgba(201, 168, 76, 0.5);
+        }
+        .bookmark-btn {
+            background: rgba(201, 168, 76, 0.2);
+            border: 2px solid var(--gold);
+            border-radius: 8px;
+            padding: 8px 15px;
+            color: var(--gold);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+        .bookmark-btn:hover {
+            background: rgba(201, 168, 76, 0.4);
+        }
+        .bookmark-btn.active {
+            background: var(--gold);
+            color: rgba(26, 92, 42, 1);
+        }
+        .favorites-section {
+            display: none;
+            margin-top: 40px;
+        }
+        .favorites-section.active {
+            display: block;
+        }
+        .surah-details {
+            display: none;
+            background: rgba(26, 92, 42, 0.15);
+            border: 2px solid var(--gold);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+        .surah-details.active {
+            display: block;
+        }
+        .surah-details h2 {
+            color: var(--gold);
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .surah-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .info-item {
+            background: rgba(201, 168, 76, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .info-item h4 {
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+        .info-item p {
+            color: rgba(201, 168, 76, 0.7);
+        }
+    </style>
+</head>
+<body>
+    <div class="islamic-background"></div>
+    
+    <div class="quran-section">
+        <a href="../index.html" class="back-link">← العودة للرئيسية</a>
+        
+        <div class="quran-header">
+            <h1>القرآن الكريم</h1>
+            <p class="subtitle">كلام الله المعجز، نور وهداية للبشرية</p>
+        </div>
+
+        <div class="navigation-tabs">
+            <div class="nav-tab active" onclick="showSection('surahs')">السور</div>
+            <div class="nav-tab" onclick="showSection('juz')">الأجزاء</div>
+            <div class="nav-tab" onclick="showSection('hizb')">الأحزاب</div>
+            <div class="nav-tab" onclick="showSection('favorites')">المفضلة</div>
+            <div class="nav-tab" onclick="showSection('search')">البحث</div>
+        </div>
+
+        <input type="text" class="search-box" placeholder="ابحث عن سورة أو آية..." id="searchInput">
+
+        <div id="surahs-section">
+            <h2 style="color: var(--gold); text-align: center; margin: 30px 0;">سور القرآن الكريم (114 سورة)</h2>
+            
+            <div class="surah-grid" id="surahGrid">
+                <!-- Surahs will be loaded dynamically -->
+            </div>
+        </div>
+
+        <div id="juz-section" style="display: none;">
+            <h2 style="color: var(--gold); text-align: center; margin: 30px 0;">أجزاء القرآن الكريم (30 جزء)</h2>
+            
+            <div class="juz-grid" id="juzGrid">
+                <!-- Juz will be loaded dynamically -->
+            </div>
+        </div>
+
+        <div id="hizb-section" style="display: none;">
+            <h2 style="color: var(--gold); text-align: center; margin: 30px 0;">أحزاب القرآن الكريم (60 حزب)</h2>
+            
+            <div class="juz-grid" id="hizbGrid">
+                <!-- Hizb will be loaded dynamically -->
+            </div>
+        </div>
+
+        <div id="search-section" style="display: none;">
+            <h2 style="color: var(--gold); text-align: center; margin: 30px 0;">نتائج البحث</h2>
+            <div id="searchResults"></div>
+        </div>
+
+        <div id="favorites-section" class="favorites-section">
+            <h2 style="color: var(--gold); text-align: center; margin: 30px 0;">السور المفضلة</h2>
+            <div class="surah-grid" id="favoritesGrid"></div>
+        </div>
+
+        <div class="surah-details" id="surahDetails">
+            <!-- Surah details will be shown here -->
+        </div>
+
+        <div class="quran-verse" style="margin-top: 50px;">
+            <h2 style="color: var(--gold); text-align: center; margin-bottom: 20px;">فضل تلاوة القرآن</h2>
+            <p class="arabic">﴿إِنَّ الَّذِينَ يَتْلُونَ كِتَابَ اللَّهِ وَأَقَامُوا الصَّلَاةَ وَأَنفَقُوا مِمَّا رَزَقْنَاهُمْ سِرًّا وَعَلَانِيَةً يَرْجُونَ تِجَارَةً لَّن تَبُورَ﴾</p>
+            <p class="translation">سورة فاطر - الآية 29</p>
+        </div>
+
+        <div style="margin-top: 50px; text-align: center;">
+            <p style="color: rgba(201, 168, 76, 0.7);">
+                المصادر: <a href="https://quran.com" target="_blank" style="color: var(--gold);">Quran.com</a> | 
+                <a href="https://tanzil.net" target="_blank" style="color: var(--gold);">Tanzil</a> |
+                <a href="https://api.alquran.cloud" target="_blank" style="color: var(--gold);">Al Quran Cloud API</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Surah data with complete information
+        const surahs = [
+            { number: 1, name: "الفاتحة", englishName: "Al-Fatiha", verses: 7, type: "مكية", place: 1 },
+            { number: 2, name: "البقرة", englishName: "Al-Baqarah", verses: 286, type: "مدنية", place: 87 },
+            { number: 3, name: "آل عمران", englishName: "Aal-Imran", verses: 200, type: "مدنية", place: 50 },
+            { number: 4, name: "النساء", englishName: "An-Nisa", verses: 176, type: "مدنية", place: 92 },
+            { number: 5, name: "المائدة", englishName: "Al-Ma'idah", verses: 120, type: "مدنية", place: 112 },
+            { number: 6, name: "الأنعام", englishName: "Al-An'am", verses: 165, type: "مكية", place: 55 },
+            { number: 7, name: "الأعراف", englishName: "Al-A'raf", verses: 206, type: "مكية", place: 39 },
+            { number: 8, name: "الأنفال", englishName: "Al-Anfal", verses: 75, type: "مدنية", place: 88 },
+            { number: 9, name: "التوبة", englishName: "At-Tawbah", verses: 129, type: "مدنية", place: 113 },
+            { number: 10, name: "يونس", englishName: "Yunus", verses: 109, type: "مكية", place: 51 },
+            { number: 11, name: "هود", englishName: "Hud", verses: 123, type: "مكية", place: 52 },
+            { number: 12, name: "يوسف", englishName: "Yusuf", verses: 111, type: "مكية", place: 53 },
+            { number: 13, name: "الرعد", englishName: "Ar-Ra'd", verses: 43, type: "مدنية", place: 96 },
+            { number: 14, name: "إبراهيم", englishName: "Ibrahim", verses: 52, type: "مكية", place: 72 },
+            { number: 15, name: "الحجر", englishName: "Al-Hijr", verses: 99, type: "مكية", place: 54 },
+            { number: 16, name: "النحل", englishName: "An-Nahl", verses: 128, type: "مكية", place: 70 },
+            { number: 17, name: "الإسراء", englishName: "Al-Isra", verses: 111, type: "مكية", place: 50 },
+            { number: 18, name: "الكهف", englishName: "Al-Kahf", verses: 110, type: "مكية", place: 58 },
+            { number: 19, name: "مريم", englishName: "Maryam", verses: 98, type: "مكية", place: 44 },
+            { number: 20, name: "طه", englishName: "Ta-Ha", verses: 135, type: "مكية", place: 45 },
+            { number: 21, name: "الأنبياء", englishName: "Al-Anbiya", verses: 112, type: "مكية", place: 73 },
+            { number: 22, name: "الحج", englishName: "Al-Hajj", verses: 78, type: "مدنية", place: 103 },
+            { number: 23, name: "المؤمنون", englishName: "Al-Mu'minun", verses: 118, type: "مكية", place: 74 },
+            { number: 24, name: "النور", englishName: "An-Nur", verses: 64, type: "مدنية", place: 102 },
+            { number: 25, name: "الفرقان", englishName: "Al-Furqan", verses: 77, type: "مكية", place: 42 },
+            { number: 26, name: "الشعراء", englishName: "Ash-Shu'ara", verses: 227, type: "مكية", place: 47 },
+            { number: 27, name: "النمل", englishName: "An-Naml", verses: 93, type: "مكية", place: 48 },
+            { number: 28, name: "القصص", englishName: "Al-Qasas", verses: 88, type: "مكية", place: 49 },
+            { number: 29, name: "العنكبوت", englishName: "Al-Ankabut", verses: 69, type: "مكية", place: 85 },
+            { number: 30, name: "الروم", englishName: "Ar-Rum", verses: 60, type: "مكية", place: 84 },
+            { number: 31, name: "لقمان", englishName: "Luqman", verses: 34, type: "مكية", place: 57 },
+            { number: 32, name: "السجدة", englishName: "As-Sajdah", verses: 30, type: "مكية", place: 75 },
+            { number: 33, name: "الأحزاب", englishName: "Al-Ahzab", verses: 73, type: "مدنية", place: 90 },
+            { number: 34, name: "سبأ", englishName: "Saba", verses: 54, type: "مكية", place: 58 },
+            { number: 35, name: "فاطر", englishName: "Fatir", verses: 45, type: "مكية", place: 43 },
+            { number: 36, name: "يس", englishName: "Ya-Sin", verses: 83, type: "مكية", place: 41 },
+            { number: 37, name: "الصافات", englishName: "As-Saffat", verses: 182, type: "مكية", place: 56 },
+            { number: 38, name: "ص", englishName: "Sad", verses: 88, type: "مكية", place: 38 },
+            { number: 39, name: "الزمر", englishName: "Az-Zumar", verses: 75, type: "مكية", place: 59 },
+            { number: 40, name: "غافر", englishName: "Ghafir", verses: 85, type: "مكية", place: 60 },
+            { number: 41, name: "فصلت", englishName: "Fussilat", verses: 54, type: "مكية", place: 61 },
+            { number: 42, name: "الشورى", englishName: "Ash-Shura", verses: 53, type: "مكية", place: 62 },
+            { number: 43, name: "الزخرف", englishName: "Az-Zukhruf", verses: 89, type: "مكية", place: 63 },
+            { number: 44, name: "الدخان", englishName: "Ad-Dukhan", verses: 59, type: "مكية", place: 64 },
+            { number: 45, name: "الجاثية", englishName: "Al-Jathiyah", verses: 37, type: "مكية", place: 65 },
+            { number: 46, name: "الأحقاف", englishName: "Al-Ahqaf", verses: 35, type: "مكية", place: 66 },
+            { number: 47, name: "محمد", englishName: "Muhammad", verses: 38, type: "مدنية", place: 95 },
+            { number: 48, name: "الفتح", englishName: "Al-Fath", verses: 29, type: "مدنية", place: 111 },
+            { number: 49, name: "الحجرات", englishName: "Al-Hujurat", verses: 18, type: "مدنية", place: 106 },
+            { number: 50, name: "ق", englishName: "Qaf", verses: 45, type: "مكية", place: 34 },
+            { number: 51, name: "الذاريات", englishName: "Adh-Dhariyat", verses: 60, type: "مكية", place: 67 },
+            { number: 52, name: "الطور", englishName: "At-Tur", verses: 49, type: "مكية", place: 67 },
+            { number: 53, name: "النجم", englishName: "An-Najm", verses: 62, type: "مكية", place: 23 },
+            { number: 54, name: "القمر", englishName: "Al-Qamar", verses: 55, type: "مكية", place: 37 },
+            { number: 55, name: "الرحمن", englishName: "Ar-Rahman", verses: 78, type: "مدنية", place: 97 },
+            { number: 56, name: "الواقعة", englishName: "Al-Waqi'ah", verses: 96, type: "مكية", place: 46 },
+            { number: 57, name: "الحديد", englishName: "Al-Hadid", verses: 29, type: "مدنية", place: 94 },
+            { number: 58, name: "المجادلة", englishName: "Al-Mujadila", verses: 22, type: "مدنية", place: 105 },
+            { number: 59, name: "الحشر", englishName: "Al-Hashr", verses: 24, type: "مدنية", place: 101 },
+            { number: 60, name: "الممتحنة", englishName: "Al-Mumtahanah", verses: 13, type: "مدنية", place: 91 },
+            { number: 61, name: "الصف", englishName: "As-Saff", verses: 14, type: "مدنية", place: 109 },
+            { number: 62, name: "الجمعة", englishName: "Al-Jumu'ah", verses: 11, type: "مدنية", place: 110 },
+            { number: 63, name: "المنافقون", englishName: "Al-Munafiqun", verses: 11, type: "مدنية", place: 104 },
+            { number: 64, name: "التغابن", englishName: "At-Taghabun", verses: 18, type: "مدنية", place: 108 },
+            { number: 65, name: "الطلاق", englishName: "At-Talaq", verses: 12, type: "مدنية", place: 99 },
+            { number: 66, name: "التحريم", englishName: "At-Tahrim", verses: 12, type: "مدنية", place: 107 },
+            { number: 67, name: "الملك", englishName: "Al-Mulk", verses: 30, type: "مكية", place: 77 },
+            { number: 68, name: "القلم", englishName: "Al-Qalam", verses: 52, type: "مكية", place: 2 },
+            { number: 69, name: "الحاقة", englishName: "Al-Haqqah", verses: 52, type: "مكية", place: 78 },
+            { number: 70, name: "المعارج", englishName: "Al-Ma'arij", verses: 44, type: "مكية", place: 79 },
+            { number: 71, name: "نوح", englishName: "Nuh", verses: 28, type: "مكية", place: 71 },
+            { number: 72, name: "الجن", englishName: "Al-Jinn", verses: 28, type: "مكية", place: 40 },
+            { number: 73, name: "المزمل", englishName: "Al-Muzzammil", verses: 20, type: "مكية", place: 3 },
+            { number: 74, name: "المدثر", englishName: "Al-Muddathir", verses: 56, type: "مكية", place: 4 },
+            { number: 75, name: "القيامة", englishName: "Al-Qiyamah", verses: 40, type: "مكية", place: 31 },
+            { number: 76, name: "الإنسان", englishName: "Al-Insan", verses: 31, type: "مدنية", place: 98 },
+            { number: 77, name: "المرسلات", englishName: "Al-Mursalat", verses: 50, type: "مكية", place: 33 },
+            { number: 78, name: "النبأ", englishName: "An-Naba", verses: 40, type: "مكية", place: 80 },
+            { number: 79, name: "النازعات", englishName: "An-Nazi'at", verses: 46, type: "مكية", place: 81 },
+            { number: 80, name: "عبس", englishName: "Abasa", verses: 42, type: "مكية", place: 24 },
+            { number: 81, name: "التكوير", englishName: "At-Takwir", verses: 29, type: "مكية", place: 7 },
+            { number: 82, name: "الانفطار", englishName: "Al-Infitar", verses: 19, type: "مكية", place: 82 },
+            { number: 83, name: "المطففين", englishName: "Al-Mutaffifin", verses: 36, type: "مكية", place: 86 },
+            { number: 84, name: "الانشقاق", englishName: "Al-Inshiqaq", verses: 25, type: "مكية", place: 83 },
+            { number: 85, name: "البروج", englishName: "Al-Buruj", verses: 22, type: "مكية", place: 27 },
+            { number: 86, name: "الطارق", englishName: "At-Tariq", verses: 17, type: "مكية", place: 36 },
+            { number: 87, name: "الأعلى", englishName: "Al-A'la", verses: 19, type: "مكية", place: 8 },
+            { number: 88, name: "الغاشية", englishName: "Al-Ghashiyah", verses: 26, type: "مكية", place: 10 },
+            { number: 89, name: "الفجر", englishName: "Al-Fajr", verses: 30, type: "مكية", place: 10 },
+            { number: 90, name: "البلد", englishName: "Al-Balad", verses: 20, type: "مكية", place: 35 },
+            { number: 91, name: "الشمس", englishName: "Ash-Shams", verses: 15, type: "مكية", place: 26 },
+            { number: 92, name: "الليل", englishName: "Al-Layl", verses: 21, type: "مكية", place: 9 },
+            { number: 93, name: "الضحى", englishName: "Ad-Duha", verses: 11, type: "مكية", place: 11 },
+            { number: 94, name: "الشرح", englishName: "Ash-Sharh", verses: 8, type: "مكية", place: 12 },
+            { number: 95, name: "التين", englishName: "At-Tin", verses: 8, type: "مكية", place: 28 },
+            { number: 96, name: "العلق", englishName: "Al-Alaq", verses: 19, type: "مكية", place: 1 },
+            { number: 97, name: "القدر", englishName: "Al-Qadr", verses: 5, type: "مكية", place: 25 },
+            { number: 98, name: "البينة", englishName: "Al-Bayyinah", verses: 8, type: "مدنية", place: 100 },
+            { number: 99, name: "الزلزلة", englishName: "Az-Zalzalah", verses: 8, type: "مدنية", place: 93 },
+            { number: 100, name: "العاديات", englishName: "Al-Adiyat", verses: 11, type: "مكية", place: 14 },
+            { number: 101, name: "القارعة", englishName: "Al-Qari'ah", verses: 11, type: "مكية", place: 30 },
+            { number: 102, name: "التكاثر", englishName: "At-Takathur", verses: 8, type: "مكية", place: 16 },
+            { number: 103, name: "العصر", englishName: "Al-Asr", verses: 3, type: "مكية", place: 13 },
+            { number: 104, name: "الهمزة", englishName: "Al-Humazah", verses: 9, type: "مكية", place: 32 },
+            { number: 105, name: "الفيل", englishName: "Al-Fil", verses: 5, type: "مكية", place: 19 },
+            { number: 106, name: "قريش", englishName: "Quraysh", verses: 4, type: "مكية", place: 29 },
+            { number: 107, name: "الماعون", englishName: "Al-Ma'un", verses: 7, type: "مكية", place: 17 },
+            { number: 108, name: "الكوثر", englishName: "Al-Kawthar", verses: 3, type: "مكية", place: 15 },
+            { number: 109, name: "الكافرون", englishName: "Al-Kafirun", verses: 6, type: "مكية", place: 18 },
+            { number: 110, name: "النصر", englishName: "An-Nasr", verses: 3, type: "مدنية", place: 114 },
+            { number: 111, name: "المسد", englishName: "Al-Masad", verses: 5, type: "مكية", place: 22 },
+            { number: 112, name: "الإخلاص", englishName: "Al-Ikhlas", verses: 4, type: "مكية", place: 22 },
+            { number: 113, name: "الفلق", englishName: "Al-Falaq", verses: 5, type: "مكية", place: 20 },
+            { number: 114, name: "الناس", englishName: "An-Nas", verses: 6, type: "مكية", place: 21 }
+        ];
+
+        // Load surahs
+        function loadSurahs() {
+            const grid = document.getElementById('surahGrid');
+            grid.innerHTML = '';
+
+            surahs.forEach(surah => {
+                const card = document.createElement('div');
+                card.className = 'surah-card';
+                const isBookmarked = isSurahBookmarked(surah.number);
+                card.innerHTML = `
+                    <h3>${surah.number}. ${surah.name}</h3>
+                    <p>${surah.englishName}</p>
+                    <p>${surah.verses} آية - ${surah.type}</p>
+                    <button class="bookmark-btn ${isBookmarked ? 'active' : ''}" onclick="event.stopPropagation(); toggleBookmark(${surah.number})">
+                        ${isBookmarked ? '❤️ محفوظ' : '🤍 حفظ'}
+                    </button>
+                `;
+                card.onclick = () => openSurahInReader(surah);
+                grid.appendChild(card);
+            });
+        }
+
+        // Load Juz
+        function loadJuz() {
+            const grid = document.getElementById('juzGrid');
+            grid.innerHTML = '';
+            
+            for (let i = 1; i <= 30; i++) {
+                const card = document.createElement('div');
+                card.className = 'juz-card';
+                card.innerHTML = `
+                    <h3>الجزء ${i}</h3>
+                    <p>${getJuzSurahs(i)}</p>
+                `;
+                grid.appendChild(card);
+            }
+        }
+
+        // Load Hizb
+        function loadHizb() {
+            const grid = document.getElementById('hizbGrid');
+            grid.innerHTML = '';
+            
+            for (let i = 1; i <= 60; i++) {
+                const card = document.createElement('div');
+                card.className = 'juz-card';
+                card.innerHTML = `
+                    <h3>الحزب ${i}</h3>
+                    <p>الجزء ${Math.ceil(i/2)}</p>
+                `;
+                grid.appendChild(card);
+            }
+        }
+
+        // Get surahs for a juz
+        function getJuzSurahs(juz) {
+            const juzSurahs = {
+                1: "الفاتحة - البقرة",
+                2: "البقرة",
+                3: "البقرة - آل عمران",
+                4: "آل عمران",
+                5: "آل عمران - النساء",
+                6: "النساء - المائدة",
+                7: "المائدة - الأنعام",
+                8: "الأنعام - الأعراف",
+                9: "الأعراف - الأنفال",
+                10: "الأنفال - التوبة",
+                11: "التوبة - يونس",
+                12: "يونس - هود",
+                13: "هود - يوسف",
+                14: "يوسف - الرعد",
+                15: "الرعد - إبراهيم",
+                16: "إبراهيم - الحجر",
+                17: "الحجر - النحل",
+                18: "النحل - الإسراء",
+                19: "الإسراء - الكهف",
+                20: "الكهف - مريم",
+                21: "مريم - طه",
+                22: "طه - الأنبياء",
+                23: "الأنبياء - الحج",
+                24: "الحج - المؤمنون",
+                25: "المؤمنون - النور",
+                26: "النور - الفرقان",
+                27: "الفرقان - الشعراء",
+                28: "الشعراء - النمل",
+                29: "النمل - القصص",
+                30: "القصص - العنكبوت"
+            };
+            return juzSurahs[juz] || "سور متعددة";
+        }
+
+        // Show section
+        function showSection(section) {
+            document.querySelectorAll('.nav-tab').forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            document.getElementById('surahs-section').style.display = section === 'surahs' ? 'block' : 'none';
+            document.getElementById('juz-section').style.display = section === 'juz' ? 'block' : 'none';
+            document.getElementById('hizb-section').style.display = section === 'hizb' ? 'block' : 'none';
+            document.getElementById('search-section').style.display = section === 'search' ? 'block' : 'none';
+            
+            const favoritesSection = document.getElementById('favorites-section');
+            if (section === 'favorites') {
+                favoritesSection.classList.add('active');
+                loadFavorites();
+            } else {
+                favoritesSection.classList.remove('active');
+            }
+        }
+
+        // Open surah in quran-reader
+        function openSurahInReader(surah) {
+            // Navigate to quran-reader with surah number
+            window.location.href = `quran-reader.html?surah=${surah.number}`;
+        }
+
+        // Show surah details
+        function showSurahDetails(surah) {
+            const details = document.getElementById('surahDetails');
+            const isBookmarked = isSurahBookmarked(surah.number);
+            details.innerHTML = `
+                <h2>${surah.number}. ${surah.name} (${surah.englishName})</h2>
+                <div class="surah-info">
+                    <div class="info-item">
+                        <h4>عدد الآيات</h4>
+                        <p>${surah.verses}</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>النوع</h4>
+                        <p>${surah.type}</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>ترتيب النزول</h4>
+                        <p>${surah.place}</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>الجزء</h4>
+                        <p>${getSurahJuz(surah.number)}</p>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 20px;">
+                    <button class="bookmark-btn ${isBookmarked ? 'active' : ''}" onclick="toggleBookmark(${surah.number}); showSurahDetails(surah);">
+                        ${isBookmarked ? '❤️ محفوظ' : '🤍 حفظ'}
+                    </button>
+                </div>
+                <div style="text-align: center; margin-top: 20px;">
+                    <a href="https://quran.com/${surah.number}" target="_blank" style="color: var(--gold); text-decoration: underline;">اقرأ السورة كاملة على Quran.com</a>
+                </div>
+            `;
+            details.classList.add('active');
+        }
+
+        // Check if surah is bookmarked
+        function isSurahBookmarked(surahNumber) {
+            const bookmarks = JSON.parse(localStorage.getItem('quranBookmarks') || '[]');
+            return bookmarks.includes(surahNumber);
+        }
+
+        // Toggle bookmark
+        function toggleBookmark(surahNumber) {
+            let bookmarks = JSON.parse(localStorage.getItem('quranBookmarks') || '[]');
+            
+            if (bookmarks.includes(surahNumber)) {
+                bookmarks = bookmarks.filter(num => num !== surahNumber);
+            } else {
+                bookmarks.push(surahNumber);
+            }
+            
+            localStorage.setItem('quranBookmarks', JSON.stringify(bookmarks));
+            loadSurahs(); // Refresh to update button states
+        }
+
+        // Load favorites
+        function loadFavorites() {
+            const grid = document.getElementById('favoritesGrid');
+            grid.innerHTML = '';
+
+            const bookmarks = JSON.parse(localStorage.getItem('quranBookmarks') || '[]');
+
+            if (bookmarks.length === 0) {
+                grid.innerHTML = '<p style="text-align: center; color: rgba(201, 168, 76, 0.7);">لا توجد سور محفوظة بعد</p>';
+                return;
+            }
+
+            bookmarks.forEach(surahNumber => {
+                const surah = surahs.find(s => s.number === surahNumber);
+                if (surah) {
+                    const card = document.createElement('div');
+                    card.className = 'surah-card';
+                    card.innerHTML = `
+                        <h3>${surah.number}. ${surah.name}</h3>
+                        <p>${surah.englishName}</p>
+                        <p>${surah.verses} آية - ${surah.type}</p>
+                        <button class="bookmark-btn active" onclick="event.stopPropagation(); toggleBookmark(${surah.number}); loadFavorites();">
+                            ❤️ إزالة
+                        </button>
+                    `;
+                    card.onclick = () => openSurahInReader(surah);
+                    grid.appendChild(card);
+                }
+            });
+        }
+
+        // Get juz for surah
+        function getSurahJuz(surahNumber) {
+            if (surahNumber <= 5) return 1;
+            if (surahNumber <= 7) return surahNumber - 4;
+            if (surahNumber === 8) return 3;
+            if (surahNumber === 9) return 10;
+            if (surahNumber <= 20) return Math.ceil((surahNumber - 8) / 2) + 10;
+            return Math.ceil((surahNumber - 20) / 3) + 15;
+        }
+
+        // Search functionality
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const query = e.target.value.toLowerCase();
+            const results = document.getElementById('searchResults');
+            
+            if (query.length < 2) {
+                results.innerHTML = '';
+                return;
+            }
+            
+            const filtered = surahs.filter(s => 
+                s.name.includes(query) || 
+                s.englishName.toLowerCase().includes(query) ||
+                s.number.toString() === query
+            );
+            
+            results.innerHTML = '';
+            filtered.forEach(surah => {
+                const card = document.createElement('div');
+                card.className = 'surah-card';
+                card.style.display = 'inline-block';
+                card.style.width = '200px';
+                card.innerHTML = `
+                    <h3>${surah.number}. ${surah.name}</h3>
+                    <p>${surah.englishName}</p>
+                    <p>${surah.verses} آية - ${surah.type}</p>
+                `;
+                card.onclick = () => openSurahInReader(surah);
+                results.appendChild(card);
+            });
+        });
+
+        // Initialize
+        loadSurahs();
+        loadJuz();
+        loadHizb();
+    </script>
+</body>
+</html>

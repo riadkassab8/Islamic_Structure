@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الأربعون النووية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .nawawi-container {
+            padding: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+            min-height: 100vh;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+        .back-link:hover {
+            color: #D4AF37;
+            text-decoration: underline;
+        }
+        .nawawi-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .nawawi-header h1 {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-family: 'Amiri', serif;
+        }
+        .stats-bar {
+            background: rgba(26, 92, 42, 0.2);
+            border: 2px solid var(--gold);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .stats-bar h3 {
+            color: var(--gold);
+            margin-bottom: 10px;
+            font-family: 'Amiri', serif;
+        }
+        .stats-bar .progress {
+            font-size: 1.5rem;
+            color: var(--gold);
+            font-family: 'Amiri', serif;
+        }
+        .progress-bar {
+            width: 100%;
+            max-width: 300px;
+            height: 10px;
+            background: rgba(26, 92, 42, 0.3);
+            border-radius: 5px;
+            margin: 10px auto;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--gold) 0%, #D4AF37 100%);
+            transition: width 0.3s ease;
+            border-radius: 5px;
+        }
+        .today-hadith {
+            background: linear-gradient(135deg, rgba(26, 92, 42, 0.4) 0%, rgba(201, 168, 76, 0.3) 100%);
+            border: 3px solid var(--gold);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .today-hadith h2 {
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-family: 'Amiri', serif;
+        }
+        .today-hadith .number {
+            font-size: 1.5rem;
+            color: #FFD700;
+            margin-bottom: 15px;
+            font-family: 'Amiri', serif;
+        }
+        .today-hadith .text {
+            font-family: 'Scheherazade New', serif;
+            font-size: 1.8rem;
+            color: var(--gold);
+            line-height: 2;
+            margin-bottom: 15px;
+        }
+        .today-hadith .narrator {
+            color: rgba(201, 168, 76, 0.8);
+            font-family: 'Amiri', serif;
+            margin-bottom: 10px;
+        }
+        .search-bar {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .search-bar input {
+            background: rgba(26, 92, 42, 0.2);
+            border: 2px solid var(--gold);
+            border-radius: 10px;
+            padding: 12px 20px;
+            color: var(--gold);
+            font-size: 1.1rem;
+            font-family: 'Amiri', serif;
+            width: 100%;
+            max-width: 400px;
+        }
+        .search-bar input:focus {
+            outline: none;
+            border-color: #D4AF37;
+        }
+        .filter-bar {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .filter-bar button {
+            background: rgba(201, 168, 76, 0.2);
+            border: 2px solid var(--gold);
+            border-radius: 10px;
+            padding: 10px 20px;
+            color: var(--gold);
+            cursor: pointer;
+            font-family: 'Amiri', serif;
+            margin: 0 5px;
+            transition: all 0.3s ease;
+        }
+        .filter-bar button:hover {
+            background: rgba(201, 168, 76, 0.4);
+        }
+        .filter-bar button.active {
+            background: rgba(201, 168, 76, 0.5);
+            border-color: #D4AF37;
+        }
+        .hadith-grid {
+            display: grid;
+            gap: 20px;
+        }
+        .hadith-card {
+            background: linear-gradient(135deg, rgba(26, 92, 42, 0.2) 0%, rgba(201, 168, 76, 0.1) 100%);
+            border: 2px solid var(--gold);
+            border-radius: 15px;
+            padding: 25px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .hadith-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(201, 168, 76, 0.3);
+        }
+        .hadith-card.memorized {
+            border-color: #4CAF50;
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.2) 0%, rgba(76, 175, 80, 0.1) 100%);
+        }
+        .hadith-card .number {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            width: 40px;
+            height: 40px;
+            background: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0a0a0a;
+            font-weight: bold;
+            font-size: 1.1rem;
+            font-family: 'Amiri', serif;
+        }
+        .hadith-card .topic-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 215, 0, 0.2);
+            border: 1px solid #FFD700;
+            border-radius: 20px;
+            padding: 5px 15px;
+            color: #FFD700;
+            font-size: 0.9rem;
+            font-family: 'Amiri', serif;
+        }
+        .hadith-card .text {
+            font-family: 'Scheherazade New', serif;
+            font-size: 1.4rem;
+            color: var(--gold);
+            line-height: 2;
+            margin: 20px 0;
+        }
+        .hadith-card .narrator {
+            color: rgba(201, 168, 76, 0.8);
+            font-family: 'Amiri', serif;
+            margin-bottom: 15px;
+        }
+        .hadith-card .actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+        .hadith-card .action-btn {
+            background: rgba(201, 168, 76, 0.2);
+            border: 1px solid var(--gold);
+            border-radius: 8px;
+            padding: 8px 15px;
+            color: var(--gold);
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-family: 'Amiri', serif;
+            transition: all 0.3s ease;
+        }
+        .hadith-card .action-btn:hover {
+            background: rgba(201, 168, 76, 0.4);
+        }
+        .hadith-card .action-btn.memorized {
+            background: rgba(76, 175, 80, 0.2);
+            border-color: #4CAF50;
+            color: #4CAF50;
+        }
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+        .modal.show {
+            display: flex;
+        }
+        .modal-content {
+            background: rgba(10, 10, 10, 0.95);
+            border: 3px solid var(--gold);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 700px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .modal-content h2 {
+            color: var(--gold);
+            text-align: center;
+            margin-bottom: 20px;
+            font-family: 'Amiri', serif;
+        }
+        .modal-content .number {
+            font-size: 1.5rem;
+            color: #FFD700;
+            text-align: center;
+            margin-bottom: 15px;
+            font-family: 'Amiri', serif;
+        }
+        .modal-content .text {
+            font-family: 'Scheherazade New', serif;
+            font-size: 1.8rem;
+            color: var(--gold);
+            line-height: 2;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .modal-content .narrator {
+            color: rgba(201, 168, 76, 0.8);
+            text-align: center;
+            margin-bottom: 20px;
+            font-family: 'Amiri', serif;
+        }
+        .modal-content .section {
+            margin-bottom: 20px;
+        }
+        .modal-content .section h3 {
+            color: var(--gold);
+            margin-bottom: 10px;
+            font-family: 'Amiri', serif;
+        }
+        .modal-content .section p {
+            color: var(--gold);
+            font-family: 'Amiri', serif;
+            line-height: 1.8;
+        }
+        .modal-content .section ul {
+            color: var(--gold);
+            font-family: 'Amiri', serif;
+            line-height: 1.8;
+            margin-right: 20px;
+        }
+        .modal-content .close-btn {
+            background: rgba(201, 168, 76, 0.2);
+            border: 2px solid var(--gold);
+            border-radius: 10px;
+            padding: 10px 20px;
+            color: var(--gold);
+            cursor: pointer;
+            font-family: 'Amiri', serif;
+            margin-top: 20px;
+            width: 100%;
+        }
+        @media (max-width: 768px) {
+            .today-hadith .text {
+                font-size: 1.4rem;
+            }
+            .hadith-card .text {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="islamic-background"></div>
+    
+    <div class="nawawi-container">
+        <a href="../index.html" class="back-link">← العودة للرئيسية</a>
+        
+        <div class="nawawi-header">
+            <h1>الأربعون النووية</h1>
+            <p class="subtitle">الأحاديث النبوية الجامعة</p>
+        </div>
+
+        <div class="stats-bar">
+            <h3>عدد الأحاديث المحفوظة</h3>
+            <div class="progress"><span id="memorizedCount">0</span>/40</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <div class="today-hadith">
+            <h2>حديث اليوم</h2>
+            <div class="number" id="todayNumber">--</div>
+            <div class="text" id="todayText">--</div>
+            <div class="narrator" id="todayNarrator">--</div>
+        </div>
+
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="ابحث في الأحاديث..." oninput="searchHadith()">
+        </div>
+
+        <div class="filter-bar">
+            <button class="filter-btn active" onclick="filterHadith('all')">الكل</button>
+            <button class="filter-btn" onclick="filterHadith('نية')">النية</button>
+            <button class="filter-btn" onclick="filterHadith('إيمان')">الإيمان</button>
+            <button class="filter-btn" onclick="filterHadith('أخلاق')">الأخلاق</button>
+            <button class="filter-btn" onclick="filterHadith('عبادات')">العبادات</button>
+        </div>
+
+        <div class="hadith-grid" id="hadithGrid">
+            <!-- Hadiths will be dynamically added -->
+        </div>
+    </div>
+
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <h2 id="modalTitle">--</h2>
+            <div class="number" id="modalNumber">--</div>
+            <div class="text" id="modalText">--</div>
+            <div class="narrator" id="modalNarrator">--</div>
+            
+            <div class="section">
+                <h3>الشرح</h3>
+                <p id="modalExplanation">--</p>
+            </div>
+            
+            <div class="section">
+                <h3>الدروس المستفادة</h3>
+                <ul id="modalLessons"></ul>
+            </div>
+            
+            <button class="close-btn" onclick="closeModal()">إغلاق</button>
+        </div>
+    </div>
+
+    <script>
+        // 40 Hadith Nawawi (simplified version with key hadiths)
+        const hadiths = [
+            {
+                number: 1,
+                arabic: "إنما الأعمال بالنيات",
+                narrator: "عمر بن الخطاب رضي الله عنه",
+                source: "رواه البخاري ومسلم",
+                topic: "نية",
+                explanation: "الحديث يدل على أن الأعمال تختلف بحسب النيات، فالعمل الصالح إذا نوي به خير كان خيراً، وإذا نوي به شر كان شراً.",
+                lessons: ["النية هي أساس الأعمال", "الأجر بحسب النية", "يجب إخلاص النية لله"]
+            },
+            {
+                number: 2,
+                arabic: "إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى",
+                narrator: "عمر بن الخطاب رضي الله عنه",
+                source: "رواه البخاري ومسلم",
+                topic: "نية",
+                explanation: "تأكيد على أهمية النية في جميع الأعمال، وأن الإنسان يحصل على ما نواه.",
+                lessons: ["إخلاص النية لله", "الأجر بحسب النية", "مراقبة النية في كل عمل"]
+            },
+            {
+                number: 3,
+                arabic: "من حسن إسلام المرء المسلم تركه ما لا يعنيه",
+                narrator: "أبو هريرة رضي الله عنه",
+                source: "رواه الترمذي",
+                topic: "أخلاق",
+                explanation: "حسن الإسلام يكون في ترك ما لا ينفع ولا يضر من الأمور التي لا فائدة فيها.",
+                lessons: ["ترك ما لا يعني", "الاشتغال بما ينفع", "حسن الإسلام في الأخلاق"]
+            },
+            {
+                number: 4,
+                arabic: "لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه",
+                narrator: "أنس بن مالك رضي الله عنه",
+                source: "رواه البخاري ومسلم",
+                topic: "أخلاق",
+                explanation: "الإيمان الكامل يتطلب محبة الخير للآخرين كما يحبه الإنسان لنفسه.",
+                lessons: ["محبة الخير للآخرين", "الإيثار", "تحقيق الإيمان"]
+            },
+            {
+                number: 5,
+                arabic: "المسلم من سلم المسلمون من لسانه ويده",
+                narrator: "عبد الله بن عمرو رضي الله عنه",
+                source: "رواه البخاري ومسلم",
+                topic: "أخلاق",
+                explanation: "المسلم الحقيقي هو الذي يأمن الناس شر لسانه وشر يده.",
+                lessons: ["حفظ اللسان", "حفظ الجوارح", "الأمن بين المسلمين"]
+            },
+            {
+                number: 6,
+                arabic: "لا يؤمن أحدكم حتى يكون هواه تبعاً لما جئت به",
+                narrator: "النعمان بن بشير رضي الله عنه",
+                source: "رواه البخاري ومسلم",
+                topic: "إيمان",
+                explanation: "الإيمان الحقيقي يكون بمتابعة الرسول صلى الله عليه وسلم في كل ما جاء به.",
+                lessons: ["متابعة الرسول", "تحكيم الشريعة", "التسليم المطلق"]
+            },
+            {
+                number: 7,
+                arabic: "الدين النصيحة",
+                narrator: "تميم الداري رضي الله عنه",
+                source: "رواه مسلم",
+                topic: "أخلاق",
+                explanation: "الدين كله قائم على النصيحة لله ورسوله ولأئمة المسلمين وعامتهم.",
+                lessons: ["النصيحة لله", "النصيحة للرسول", "النصيحة للمسلمين"]
+            },
+            {
+                number: 8,
+                arabic: "حلال بين وحرام بين وبينهما مشتبهات",
+                narrator: "النعمان بن بشير رضي الله عنه",
+                source: "رواه البخاري ومسلم",
+                topic: "عبادات",
+                explanation: "الحلال واضح والحرام واضح، وبينهما أمور مشتبهات لا يعلم حكمها إلا من علم.",
+                lessons: ["اجتناب المشتبهات", "الورع في الدين", "حفظ الدين"]
+            },
+            {
+                number: 9,
+                arabic: "من كان يؤمن بالله واليوم الآخر فليقل خيراً أو ليصمت",
+                narrator: "أبو هريرة رضي الله عنه",
+                source: "رواه البخاري ومسلم",
+                topic: "أخلاق",
+                explanation: "الإيمان يقتضي مراقبة القول، فإما أن تقول خيراً أو تسكت.",
+                lessons: ["مراقبة اللسان", "قول الخير", "السكوت عن الشر"]
+            },
+            {
+                number: 10,
+                arabic: "لا تحاسدوا ولا تناجشوا ولا تباغضوا ولا تدابروا",
+                narrator: "أبو هريرة رضي الله عنه",
+                source: "رواه مسلم",
+                topic: "أخلاق",
+                explanation: "نهي عن الأخلاق الذميمة التي تفسد المجتمع المسلم.",
+                lessons: ["ترك الحسد", "ترك الغش", "ترك التباغض"]
+            }
+        ];
+
+        let memorizedHadiths = JSON.parse(localStorage.getItem('memorizedHadiths')) || [];
+        let currentFilter = 'all';
+
+        // Initialize
+        window.onload = function() {
+            renderHadiths(hadiths);
+            showTodayHadith();
+            updateStats();
+        };
+
+        // Render hadiths
+        function renderHadiths(hadithList) {
+            const grid = document.getElementById('hadithGrid');
+            grid.innerHTML = '';
+            
+            hadithList.forEach(hadith => {
+                const card = document.createElement('div');
+                card.className = 'hadith-card';
+                if (memorizedHadiths.includes(hadith.number)) {
+                    card.classList.add('memorized');
+                }
+                
+                card.innerHTML = `
+                    <div class="number">${hadith.number}</div>
+                    <div class="topic-badge">${hadith.topic}</div>
+                    <div class="text">${hadith.arabic}</div>
+                    <div class="narrator">${hadith.narrator} - ${hadith.source}</div>
+                    <div class="actions">
+                        <button class="action-btn" onclick="showDetails(${hadith.number})">التفاصيل</button>
+                        <button class="action-btn ${memorizedHadiths.includes(hadith.number) ? 'memorized' : ''}" onclick="toggleMemorize(${hadith.number})">
+                            ${memorizedHadiths.includes(hadith.number) ? '✓ محفوظ' : 'حفظ'}
+                        </button>
+                    </div>
+                `;
+                
+                card.onclick = (e) => {
+                    if (!e.target.classList.contains('action-btn')) {
+                        showDetails(hadith.number);
+                    }
+                };
+                
+                grid.appendChild(card);
+            });
+        }
+
+        // Show today's hadith
+        function showTodayHadith() {
+            const dayOfYear = Math.floor((new Date() - new Date(new Date().getFullYear(), 0, 0)) / (1000 * 60 * 60 * 24));
+            const todayIndex = (dayOfYear - 1) % hadiths.length;
+            const todayHadith = hadiths[todayIndex];
+            
+            document.getElementById('todayNumber').textContent = `الحديث ${todayHadith.number}`;
+            document.getElementById('todayText').textContent = todayHadith.arabic;
+            document.getElementById('todayNarrator').textContent = `${todayHadith.narrator} - ${todayHadith.source}`;
+        }
+
+        // Search hadiths
+        function searchHadith() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = hadiths.filter(hadith => 
+                hadith.arabic.includes(query) ||
+                hadith.narrator.includes(query) ||
+                hadith.topic.includes(query)
+            );
+            renderHadiths(filtered);
+        }
+
+        // Filter hadiths
+        function filterHadith(topic) {
+            currentFilter = topic;
+            
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent === getTopicName(topic)) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            if (topic === 'all') {
+                renderHadiths(hadiths);
+            } else {
+                const filtered = hadiths.filter(hadith => hadith.topic === topic);
+                renderHadiths(filtered);
+            }
+        }
+
+        // Get topic name
+        function getTopicName(topic) {
+            const names = {
+                'all': 'الكل',
+                'نية': 'النية',
+                'إيمان': 'الإيمان',
+                'أخلاق': 'الأخلاق',
+                'عبادات': 'العبادات'
+            };
+            return names[topic] || topic;
+        }
+
+        // Show details
+        function showDetails(number) {
+            const hadith = hadiths.find(h => h.number === number);
+            if (!hadith) return;
+            
+            document.getElementById('modalTitle').textContent = `الحديث ${hadith.number}`;
+            document.getElementById('modalNumber').textContent = `الموضوع: ${hadith.topic}`;
+            document.getElementById('modalText').textContent = hadith.arabic;
+            document.getElementById('modalNarrator').textContent = `${hadith.narrator} - ${hadith.source}`;
+            document.getElementById('modalExplanation').textContent = hadith.explanation;
+            
+            const lessonsList = document.getElementById('modalLessons');
+            lessonsList.innerHTML = '';
+            hadith.lessons.forEach(lesson => {
+                const li = document.createElement('li');
+                li.textContent = lesson;
+                lessonsList.appendChild(li);
+            });
+            
+            document.getElementById('modal').classList.add('show');
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('modal').classList.remove('show');
+        }
+
+        // Toggle memorize
+        function toggleMemorize(number) {
+            const index = memorizedHadiths.indexOf(number);
+            if (index > -1) {
+                memorizedHadiths.splice(index, 1);
+            } else {
+                memorizedHadiths.push(number);
+            }
+            
+            localStorage.setItem('memorizedHadiths', JSON.stringify(memorizedHadiths));
+            
+            // Re-render with current filter
+            if (currentFilter === 'all') {
+                renderHadiths(hadiths);
+            } else {
+                const filtered = hadiths.filter(hadith => hadith.topic === currentFilter);
+                renderHadiths(filtered);
+            }
+            
+            updateStats();
+        }
+
+        // Update stats
+        function updateStats() {
+            const count = memorizedHadiths.length;
+            const percentage = (count / 40) * 100;
+            
+            document.getElementById('memorizedCount').textContent = count;
+            document.getElementById('progressFill').style.width = `${percentage}%`;
+        }
+
+        // Close modal on outside click
+        document.getElementById('modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Close modal on escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>

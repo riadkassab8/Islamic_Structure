@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صفة الصلاة الكاملة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .prayer-guide-container {
+            padding: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+            min-height: 100vh;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+        .back-link:hover {
+            color: #D4AF37;
+            text-decoration: underline;
+        }
+        .prayer-guide-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .prayer-guide-header h1 {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-family: 'Amiri', serif;
+        }
+        .mode-selector {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        .mode-btn {
+            background: rgba(201, 168, 76, 0.2);
+            border: 2px solid var(--gold);
+            border-radius: 10px;
+            padding: 12px 25px;
+            color: var(--gold);
+            cursor: pointer;
+            font-family: 'Amiri', serif;
+            transition: all 0.3s ease;
+        }
+        .mode-btn:hover {
+            background: rgba(201, 168, 76, 0.4);
+        }
+        .mode-btn.active {
+            background: rgba(201, 168, 76, 0.5);
+            border-color: #D4AF37;
+        }
+        .prayer-selector {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .prayer-selector select {
+            background: rgba(26, 92, 42, 0.2);
+            border: 2px solid var(--gold);
+            border-radius: 10px;
+            padding: 12px 20px;
+            color: var(--gold);
+            font-size: 1.1rem;
+            font-family: 'Amiri', serif;
+            width: 100%;
+            max-width: 300px;
+        }
+        .guided-mode {
+            display: none;
+        }
+        .guided-mode.active {
+            display: block;
+        }
+        .quick-mode {
+            display: none;
+        }
+        .quick-mode.active {
+            display: block;
+        }
+        .progress-indicator {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--gold);
+            font-family: 'Amiri', serif;
+            font-size: 1.2rem;
+        }
+        .step-card {
+            background: linear-gradient(135deg, rgba(26, 92, 42, 0.2) 0%, rgba(201, 168, 76, 0.1) 100%);
+            border: 2px solid var(--gold);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+        }
+        .step-card h3 {
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-family: 'Amiri', serif;
+            font-size: 1.5rem;
+        }
+        .step-card .illustration {
+            text-align: center;
+            margin-bottom: 20px;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .step-card .illustration svg {
+            width: 100px;
+            height: 100px;
+            fill: var(--gold);
+        }
+        .step-card .description {
+            color: var(--gold);
+            font-family: 'Amiri', serif;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        .step-card .dhikr {
+            background: rgba(201, 168, 76, 0.1);
+            border: 1px solid var(--gold);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .step-card .dhikr h4 {
+            color: #FFD700;
+            margin-bottom: 10px;
+            font-family: 'Amiri', serif;
+        }
+        .step-card .dhikr .arabic {
+            font-family: 'Scheherazade New', serif;
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+            line-height: 2;
+        }
+        .step-card .dhikr .transliteration {
+            color: rgba(201, 168, 76, 0.8);
+            font-family: 'Amiri', serif;
+            margin-bottom: 5px;
+        }
+        .step-card .dhikr .translation {
+            color: rgba(201, 168, 76, 0.7);
+            font-family: 'Amiri', serif;
+        }
+        .step-card .mistakes {
+            background: rgba(255, 107, 107, 0.1);
+            border: 1px solid #ff6b6b;
+            border-radius: 10px;
+            padding: 15px;
+        }
+        .step-card .mistakes h4 {
+            color: #ff6b6b;
+            margin-bottom: 10px;
+            font-family: 'Amiri', serif;
+        }
+        .step-card .mistakes ul {
+            color: rgba(255, 107, 107, 0.8);
+            font-family: 'Amiri', serif;
+            margin-right: 20px;
+        }
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        .nav-btn {
+            background: rgba(201, 168, 76, 0.2);
+            border: 2px solid var(--gold);
+            border-radius: 10px;
+            padding: 15px 30px;
+            color: var(--gold);
+            cursor: pointer;
+            font-family: 'Amiri', serif;
+            transition: all 0.3s ease;
+        }
+        .nav-btn:hover {
+            background: rgba(201, 168, 76, 0.4);
+        }
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .quick-section {
+            background: linear-gradient(135deg, rgba(26, 92, 42, 0.2) 0%, rgba(201, 168, 76, 0.1) 100%);
+            border: 2px solid var(--gold);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+        .quick-section h3 {
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-family: 'Amiri', serif;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .quick-section h3::after {
+            content: '+';
+            font-size: 1.5rem;
+        }
+        .quick-section.open h3::after {
+            content: '-';
+        }
+        .quick-section .content {
+            display: none;
+            margin-top: 20px;
+        }
+        .quick-section.open .content {
+            display: block;
+        }
+        .quick-section .step-item {
+            margin-bottom: 15px;
+            padding: 15px;
+            background: rgba(201, 168, 76, 0.05);
+            border-radius: 10px;
+        }
+        .quick-section .step-item h4 {
+            color: var(--gold);
+            margin-bottom: 10px;
+            font-family: 'Amiri', serif;
+        }
+        .quick-section .step-item p {
+            color: var(--gold);
+            font-family: 'Amiri', serif;
+            line-height: 1.8;
+        }
+        @media (max-width: 768px) {
+            .mode-selector {
+                flex-direction: column;
+            }
+            .mode-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="islamic-background"></div>
+    
+    <div class="prayer-guide-container">
+        <a href="../index.html" class="back-link">← العودة للرئيسية</a>
+        
+        <div class="prayer-guide-header">
+            <h1>صفة الصلاة الكاملة</h1>
+            <p class="subtitle">تعلم كيفية الصلاة بشكل صحيح</p>
+        </div>
+
+        <div class="mode-selector">
+            <button class="mode-btn active" onclick="setMode('guided')">التعلم التدريجي</button>
+            <button class="mode-btn" onclick="setMode('quick')">المرجع السريع</button>
+        </div>
+
+        <div class="prayer-selector">
+            <select id="prayerSelect" onchange="changePrayer()">
+                <option value="fajr">الفجر (2 ركعات)</option>
+                <option value="dhuhr">الظهر (4 ركعات)</option>
+                <option value="asr">العصر (4 ركعات)</option>
+                <option value="maghrib">المغرب (3 ركعات)</option>
+                <option value="isha">العشاء (4 ركعات)</option>
+            </select>
+        </div>
+
+        <!-- Guided Mode -->
+        <div class="guided-mode active" id="guidedMode">
+            <div class="progress-indicator">
+                الخطوة <span id="currentStep">1</span> من <span id="totalSteps">13</span>
+            </div>
+
+            <div id="stepContent">
+                <!-- Step content will be dynamically added -->
+            </div>
+
+            <div class="navigation-buttons">
+                <button class="nav-btn" id="prevBtn" onclick="prevStep()" disabled>← السابق</button>
+                <button class="nav-btn" id="nextBtn" onclick="nextStep()">التالي →</button>
+            </div>
+        </div>
+
+        <!-- Quick Mode -->
+        <div class="quick-mode" id="quickMode">
+            <div id="quickContent">
+                <!-- Quick reference content will be dynamically added -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const prayerSteps = {
+            fajr: [
+                {
+                    step: 1,
+                    title: 'الوضوء',
+                    description: 'توضأ وضوءاً كاملاً كما أمر الله ورسوله',
+                    illustration: 'wudu',
+                    dhikr: null,
+                    mistakes: ['ترك بعض أعضاء الوضوء', 'عدم الترتيب', 'عدم الموالاة']
+                },
+                {
+                    step: 2,
+                    title: 'النية',
+                    description: 'استحضر في قلبك نية صلاة الفجر',
+                    illustration: 'niyyah',
+                    dhikr: null,
+                    mistakes: ['عدم استحضار النية']
+                },
+                {
+                    step: 3,
+                    title: 'تكبيرة الإحرام',
+                    description: 'ارفع يديك إلى حذو منكتيك وقل: الله أكبر',
+                    illustration: 'takbeer',
+                    dhikr: { arabic: 'الله أكبر', transliteration: 'Allahu Akbar', translation: 'God is the Greatest' },
+                    mistakes: ['عدم رفع اليدين', 'عدم الجهر بالتكبير']
+                },
+                {
+                    step: 4,
+                    title: 'الاستفتاح',
+                    description: 'اقرأ دعاء الاستفتاح',
+                    illustration: 'istiftah',
+                    dhikr: { arabic: 'سبحانك اللهم وبحمدك وتبارك اسمك وتعالى جدك ولا إله غيرك', transliteration: 'Subhanak Allahumma wa bihamdika wa tabarakasmuka wa ta\'ala jadduka wa la ilaha ghayruk', translation: 'Glory be to You, O Allah, and praise be to You. Blessed is Your name and exalted is Your majesty. There is no god but You.' },
+                    mistakes: []
+                },
+                {
+                    step: 5,
+                    title: 'قراءة الفاتحة',
+                    description: 'اقرأ سورة الفاتحة',
+                    illustration: 'fatiha',
+                    dhikr: { arabic: 'بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ. الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ. الرَّحْمَنِ الرَّحِيمِ. مَالِكِ يَوْمِ الدِّينِ. إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ. اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ. صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ', transliteration: 'Bismillah ir-Rahman ir-Rahim...', translation: 'In the name of Allah, the Most Gracious, the Most Merciful...' },
+                    mistakes: ['عدم قراءة الفاتحة', 'عدم الترتيل']
+                },
+                {
+                    step: 6,
+                    title: 'الركوع',
+                    description: 'اركع وقل: سبحان ربي العظيم',
+                    illustration: 'rukoo',
+                    dhikr: { arabic: 'سُبْحَانَ رَبِّيَ الْعَظِيمِ', transliteration: 'Subhana Rabbiyal Adheem', translation: 'Glory be to my Lord, the Almighty' },
+                    mistakes: ['عدم الطمأنينة في الركوع', 'ترك الذكر']
+                },
+                {
+                    step: 7,
+                    title: 'الرفع من الركوع',
+                    description: 'ارفع من الركوع وقل: سمع الله لمن حمده، ربنا لك الحمد',
+                    illustration: 'standing',
+                    dhikr: { arabic: 'سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ، رَبَّنَا لَكَ الْحَمْدُ', transliteration: 'Sami\'allahu liman hamidah, Rabbana lakal hamd', translation: 'Allah hears those who praise Him, our Lord to You be praise' },
+                    mistakes: ['ترك الذكر']
+                },
+                {
+                    step: 8,
+                    title: 'السجود',
+                    description: 'اسجد وقل: سبحان ربي الأعلى',
+                    illustration: 'sujood',
+                    dhikr: { arabic: 'سُبْحَانَ رَبِّيَ الْأَعْلَى', transliteration: 'Subhana Rabbiyal A\'la', translation: 'Glory be to my Lord, the Most High' },
+                    mistakes: ['عدم الطمأنينة في السجود', 'ترك الذكر']
+                },
+                {
+                    step: 9,
+                    title: 'الجلسة بين السجدتين',
+                    description: 'اجلس بين السجدتين وقل: رب اغفر لي',
+                    illustration: 'sitting',
+                    dhikr: { arabic: 'رَبِّ اغْفِرْ لِي', transliteration: 'Rabbi ighfir li', translation: 'My Lord, forgive me' },
+                    mistakes: ['ترك الجلسة', 'ترك الذكر']
+                },
+                {
+                    step: 10,
+                    title: 'السجود الثاني',
+                    description: 'اسجد مرة أخرى وقل: سبحان ربي الأعلى',
+                    illustration: 'sujood',
+                    dhikr: { arabic: 'سُبْحَانَ رَبِّيَ الْأَعْلَى', transliteration: 'Subhana Rabbiyal A\'la', translation: 'Glory be to my Lord, the Most High' },
+                    mistakes: ['عدم الطمأنينة', 'ترك الذكر']
+                },
+                {
+                    step: 11,
+                    title: 'القيام للركعة الثانية',
+                    description: 'قم للركعة الثانية',
+                    illustration: 'standing',
+                    dhikr: null,
+                    mistakes: []
+                },
+                {
+                    step: 12,
+                    title: 'التشهد',
+                    description: 'في الجلوس الأخير اقرأ التشهد',
+                    illustration: 'tashahhud',
+                    dhikr: { arabic: 'التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ، السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ، السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ', transliteration: 'At-tahiyyatu lillahi was-salawatu wat-tayyibat...', translation: 'All compliments, prayers and good words are due to Allah...' },
+                    mistakes: ['ترك التشهد', 'عدم قراءته كاملاً']
+                },
+                {
+                    step: 13,
+                    title: 'التسليم',
+                    description: 'سلم عن يمينك وعن شمالك',
+                    illustration: 'salam',
+                    dhikr: { arabic: 'السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ', transliteration: 'Assalamu alaikum wa rahmatullah', translation: 'Peace be upon you and Allah\'s mercy' },
+                    mistakes: ['التسليم بوجه واحد فقط']
+                }
+            ]
+        };
+
+        let currentStep = 1;
+        let currentPrayer = 'fajr';
+        let currentMode = 'guided';
+
+        // Initialize
+        window.onload = function() {
+            renderStep();
+            renderQuickMode();
+        };
+
+        // Set mode
+        function setMode(mode) {
+            currentMode = mode;
+            
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            document.getElementById('guidedMode').classList.remove('active');
+            document.getElementById('quickMode').classList.remove('active');
+            
+            if (mode === 'guided') {
+                document.getElementById('guidedMode').classList.add('active');
+            } else {
+                document.getElementById('quickMode').classList.add('active');
+            }
+        }
+
+        // Change prayer
+        function changePrayer() {
+            currentPrayer = document.getElementById('prayerSelect').value;
+            currentStep = 1;
+            renderStep();
+            renderQuickMode();
+        }
+
+        // Render step
+        function renderStep() {
+            const steps = prayerSteps[currentPrayer];
+            const step = steps[currentStep - 1];
+            
+            document.getElementById('currentStep').textContent = currentStep;
+            document.getElementById('totalSteps').textContent = steps.length;
+            
+            let illustrationSVG = getIllustrationSVG(step.illustration);
+            
+            let dhikrHTML = '';
+            if (step.dhikr) {
+                dhikrHTML = `
+                    <div class="dhikr">
+                        <h4>الذكر</h4>
+                        <div class="arabic">${step.dhikr.arabic}</div>
+                        <div class="transliteration">${step.dhikr.transliteration}</div>
+                        <div class="translation">${step.dhikr.translation}</div>
+                    </div>
+                `;
+            }
+            
+            let mistakesHTML = '';
+            if (step.mistakes.length > 0) {
+                mistakesHTML = `
+                    <div class="mistakes">
+                        <h4>⚠️ أخطاء شائعة</h4>
+                        <ul>
+                            ${step.mistakes.map(m => `<li>${m}</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+            }
+            
+            document.getElementById('stepContent').innerHTML = `
+                <div class="step-card">
+                    <h3>الخطوة ${step.step}: ${step.title}</h3>
+                    <div class="illustration">${illustrationSVG}</div>
+                    <div class="description">${step.description}</div>
+                    ${dhikrHTML}
+                    ${mistakesHTML}
+                </div>
+            `;
+            
+            // Update navigation buttons
+            document.getElementById('prevBtn').disabled = currentStep === 1;
+            document.getElementById('nextBtn').textContent = currentStep === steps.length ? 'الانتهاء' : 'التالي →';
+        }
+
+        // Get illustration SVG
+        function getIllustrationSVG(type) {
+            const svgs = {
+                wudu: '<svg viewBox="0 0 100 100"><circle cx="50" cy="30" r="20" fill="none" stroke="currentColor" stroke-width="2"/><line x1="50" y1="50" x2="50" y2="90" stroke="currentColor" stroke-width="2"/><line x1="30" y1="60" x2="70" y2="60" stroke="currentColor" stroke-width="2"/></svg>',
+                niyyah: '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="2"/><path d="M50 20 L50 80 M20 50 L80 50" stroke="currentColor" stroke-width="2"/></svg>',
+                takbeer: '<svg viewBox="0 0 100 100"><line x1="50" y1="20" x2="50" y2="80" stroke="currentColor" stroke-width="2"/><line x1="30" y1="40" x2="70" y2="40" stroke="currentColor" stroke-width="2"/><line x1="30" y1="60" x2="70" y2="60" stroke="currentColor" stroke-width="2"/></svg>',
+                istiftah: '<svg viewBox="0 0 100 100"><rect x="20" y="30" width="60" height="40" fill="none" stroke="currentColor" stroke-width="2"/><line x1="20" y1="50" x2="80" y2="50" stroke="currentColor" stroke-width="2"/></svg>',
+                fatiha: '<svg viewBox="0 0 100 100"><rect x="20" y="20" width="60" height="60" fill="none" stroke="currentColor" stroke-width="2"/><line x1="20" y1="35" x2="80" y2="35" stroke="currentColor" stroke-width="2"/><line x1="20" y1="50" x2="80" y2="50" stroke="currentColor" stroke-width="2"/><line x1="20" y1="65" x2="80" y2="65" stroke="currentColor" stroke-width="2"/></svg>',
+                rukoo: '<svg viewBox="0 0 100 100"><path d="M30 30 Q50 50 70 30" fill="none" stroke="currentColor" stroke-width="2"/><line x1="50" y1="50" x2="50" y2="80" stroke="currentColor" stroke-width="2"/></svg>',
+                standing: '<svg viewBox="0 0 100 100"><line x1="50" y1="20" x2="50" y2="80" stroke="currentColor" stroke-width="2"/><line x1="30" y1="40" x2="70" y2="40" stroke="currentColor" stroke-width="2"/><line x1="30" y1="60" x2="70" y2="60" stroke="currentColor" stroke-width="2"/></svg>',
+                sujood: '<svg viewBox="0 0 100 100"><ellipse cx="50" cy="70" rx="30" ry="10" fill="none" stroke="currentColor" stroke-width="2"/><line x1="50" y1="60" x2="50" y2="30" stroke="currentColor" stroke-width="2"/><line x1="30" y1="30" x2="70" y2="30" stroke="currentColor" stroke-width="2"/></svg>',
+                sitting: '<svg viewBox="0 0 100 100"><ellipse cx="50" cy="70" rx="25" ry="8" fill="none" stroke="currentColor" stroke-width="2"/><line x1="50" y1="62" x2="50" y2="35" stroke="currentColor" stroke-width="2"/><line x1="30" y1="35" x2="70" y2="35" stroke="currentColor" stroke-width="2"/></svg>',
+                tashahhud: '<svg viewBox="0 0 100 100"><rect x="20" y="25" width="60" height="50" fill="none" stroke="currentColor" stroke-width="2"/><line x1="20" y1="40" x2="80" y2="40" stroke="currentColor" stroke-width="2"/><line x1="20" y1="55" x2="80" y2="55" stroke="currentColor" stroke-width="2"/></svg>',
+                salam: '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="2"/><path d="M30 50 L70 50 M50 30 L50 70" stroke="currentColor" stroke-width="2"/></svg>'
+            };
+            
+            return svgs[type] || svgs['standing'];
+        }
+
+        // Next step
+        function nextStep() {
+            const steps = prayerSteps[currentPrayer];
+            if (currentStep < steps.length) {
+                currentStep++;
+                renderStep();
+            } else {
+                // Reset to beginning
+                currentStep = 1;
+                renderStep();
+            }
+        }
+
+        // Previous step
+        function prevStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                renderStep();
+            }
+        }
+
+        // Render quick mode
+        function renderQuickMode() {
+            const steps = prayerSteps[currentPrayer];
+            const content = document.getElementById('quickContent');
+            
+            content.innerHTML = steps.map((step, index) => `
+                <div class="quick-section" onclick="toggleSection(this)">
+                    <h3>الخطوة ${step.step}: ${step.title}</h3>
+                    <div class="content">
+                        <div class="step-item">
+                            <h4>الشرح</h4>
+                            <p>${step.description}</p>
+                        </div>
+                        ${step.dhikr ? `
+                        <div class="step-item">
+                            <h4>الذكر</h4>
+                            <p class="arabic">${step.dhikr.arabic}</p>
+                            <p>${step.dhikr.transliteration}</p>
+                            <p>${step.dhikr.translation}</p>
+                        </div>
+                        ` : ''}
+                        ${step.mistakes.length > 0 ? `
+                        <div class="step-item">
+                            <h4>أخطاء شائعة</h4>
+                            <ul>
+                                ${step.mistakes.map(m => `<li>${m}</li>`).join('')}
+                            </ul>
+                        </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Toggle section
+        function toggleSection(element) {
+            element.classList.toggle('open');
+        }
+    </script>
+</body>
+</html>

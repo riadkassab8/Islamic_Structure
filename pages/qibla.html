@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اتجاه القبلة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        .qibla-container {
+            padding: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+            min-height: 100vh;
+            text-align: center;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+        .back-link:hover {
+            color: #D4AF37;
+            text-decoration: underline;
+        }
+        .qibla-header {
+            margin-bottom: 30px;
+        }
+        .qibla-header h1 {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-family: 'Amiri', serif;
+        }
+        .compass-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 0 auto 30px;
+        }
+        .compass {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(26, 92, 42, 0.3) 0%, rgba(201, 168, 76, 0.2) 100%);
+            border: 4px solid var(--gold);
+            box-shadow: 0 0 30px rgba(201, 168, 76, 0.3);
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+        .compass-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 2px solid rgba(201, 168, 76, 0.5);
+            top: 0;
+            left: 0;
+        }
+        .compass-needle {
+            position: absolute;
+            width: 4px;
+            height: 120px;
+            background: linear-gradient(to top, #ff6b6b 0%, var(--gold) 50%, #1a5c2a 100%);
+            left: 50%;
+            top: 50%;
+            transform: translateX(-50%) translateY(-50%);
+            transform-origin: bottom center;
+            border-radius: 2px;
+            transition: transform 0.3s ease;
+        }
+        .kaaba-icon {
+            position: absolute;
+            font-size: 24px;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .compass-directions {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+        .direction {
+            position: absolute;
+            color: var(--gold);
+            font-size: 1.2rem;
+            font-weight: bold;
+            font-family: 'Amiri', serif;
+        }
+        .direction.north {
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .direction.south {
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .direction.east {
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        .direction.west {
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        .info-section {
+            background: rgba(26, 92, 42, 0.1);
+            border: 2px solid var(--gold);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        .info-section h3 {
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-family: 'Amiri', serif;
+        }
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+            color: var(--gold);
+            font-family: 'Amiri', serif;
+        }
+        .info-item:last-child {
+            border-bottom: none;
+        }
+        .loading {
+            text-align: center;
+            color: var(--gold);
+            font-size: 1.5rem;
+            margin: 50px 0;
+            font-family: 'Amiri', serif;
+        }
+        .error {
+            text-align: center;
+            color: #ff6b6b;
+            font-size: 1.2rem;
+            margin: 50px 0;
+            font-family: 'Amiri', serif;
+        }
+        .manual-input {
+            margin-top: 20px;
+        }
+        .manual-input input {
+            background: rgba(26, 92, 42, 0.2);
+            border: 2px solid var(--gold);
+            border-radius: 10px;
+            padding: 10px 20px;
+            color: var(--gold);
+            font-size: 1rem;
+            font-family: 'Amiri', serif;
+            width: 100%;
+            max-width: 200px;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .manual-input button {
+            background: rgba(201, 168, 76, 0.2);
+            border: 2px solid var(--gold);
+            border-radius: 10px;
+            padding: 10px 20px;
+            color: var(--gold);
+            cursor: pointer;
+            font-family: 'Amiri', serif;
+        }
+        .static-direction {
+            background: rgba(26, 92, 42, 0.1);
+            border: 2px solid var(--gold);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            display: none;
+        }
+        .static-direction.show {
+            display: block;
+        }
+        .static-direction h3 {
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-family: 'Amiri', serif;
+        }
+        .static-direction p {
+            color: var(--gold);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            font-family: 'Amiri', serif;
+        }
+        .recalibrate-btn {
+            background: rgba(201, 168, 76, 0.2);
+            border: 2px solid var(--gold);
+            border-radius: 10px;
+            padding: 10px 20px;
+            color: var(--gold);
+            cursor: pointer;
+            font-family: 'Amiri', serif;
+            margin-top: 15px;
+        }
+        @media (max-width: 768px) {
+            .compass-container {
+                width: 250px;
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="islamic-background"></div>
+    
+    <div class="qibla-container">
+        <a href="../index.html" class="back-link">← العودة للرئيسية</a>
+        
+        <div class="qibla-header">
+            <h1>اتجاه القبلة</h1>
+            <p class="subtitle">حدد اتجاه الكعبة المشرفة</p>
+        </div>
+
+        <div id="loading" class="loading">جاري تحديد موقعك...</div>
+        <div id="error" class="error" style="display: none;"></div>
+
+        <div id="compassSection" style="display: none;">
+            <div class="compass-container">
+                <div class="compass" id="compass">
+                    <div class="compass-ring"></div>
+                    <div class="compass-directions">
+                        <div class="direction north">ش</div>
+                        <div class="direction south">ج</div>
+                        <div class="direction east">ش.ش</div>
+                        <div class="direction west">ش.غ</div>
+                    </div>
+                    <div class="compass-needle" id="compassNeedle">
+                        <div class="kaaba-icon">🕋</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h3>معلومات الموقع</h3>
+                <div class="info-item">
+                    <span>اتجاه القبلة:</span>
+                    <span id="qiblaDirection">--</span>
+                </div>
+                <div class="info-item">
+                    <span>المسافة إلى مكة:</span>
+                    <span id="distanceToMecca">--</span>
+                </div>
+                <div class="info-item">
+                    <span>الموقع الحالي:</span>
+                    <span id="currentLocation">--</span>
+                </div>
+                <div class="info-item">
+                    <span>آخر تحديث:</span>
+                    <span id="lastUpdate">--</span>
+                </div>
+                <button class="recalibrate-btn" onclick="recalibrate()">إعادة المعايرة</button>
+            </div>
+
+            <div class="static-direction" id="staticDirection">
+                <h3>الاتجاه الثابت</h3>
+                <p id="staticDirectionText">اتجه نحو -- درجة من الشمال</p>
+            </div>
+        </div>
+
+        <div id="manualInput" class="manual-input" style="display: none;">
+            <h3 style="color: var(--gold); margin-bottom: 15px; font-family: 'Amiri', serif;">إدخال الموقع يدوياً</h3>
+            <input type="text" id="cityInput" placeholder="اسم المدينة (مثال: القاهرة)">
+            <button onclick="calculateFromCity()">احسب الاتجاه</button>
+        </div>
+    </div>
+
+    <script>
+        // Kaaba coordinates
+        const KAABA_LAT = 21.4225;
+        const KAABA_LNG = 39.8262;
+        
+        let userLat = null;
+        let userLng = null;
+        let qiblaBearing = null;
+        let compassHeading = null;
+
+        // Initialize
+        window.onload = function() {
+            getLocation();
+        };
+
+        // Get user location
+        function getLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        userLat = position.coords.latitude;
+                        userLng = position.coords.longitude;
+                        
+                        calculateQibla();
+                        getCityName();
+                        
+                        // Try to get compass heading
+                        if (window.DeviceOrientationEvent) {
+                            window.addEventListener('deviceorientation', handleOrientation);
+                        } else {
+                            showStaticDirection();
+                        }
+                        
+                        document.getElementById('loading').style.display = 'none';
+                        document.getElementById('compassSection').style.display = 'block';
+                    },
+                    (error) => {
+                        console.error('Geolocation error:', error);
+                        showError('لم نتمكن من تحديد موقعك تلقائياً. يرجى إدخال المدينة يدوياً.');
+                        document.getElementById('loading').style.display = 'none';
+                        document.getElementById('manualInput').style.display = 'block';
+                    }
+                );
+            } else {
+                showError('المتصفح لا يدعم تحديد الموقع الجغرافي');
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('manualInput').style.display = 'block';
+            }
+        }
+
+        // Calculate Qibla direction
+        function calculateQibla() {
+            if (userLat === null || userLng === null) return;
+            
+            // Convert to radians
+            const φ1 = userLat * Math.PI / 180;
+            const φ2 = KAABA_LAT * Math.PI / 180;
+            const Δλ = (KAABA_LNG - userLng) * Math.PI / 180;
+            
+            // Calculate bearing using Great Circle formula
+            const θ = Math.atan2(
+                Math.sin(Δλ) * Math.cos(φ2),
+                Math.cos(φ1) * Math.sin(φ2) - Math.sin(φ1) * Math.cos(φ2) * Math.cos(Δλ)
+            );
+            
+            qiblaBearing = (θ * 180 / Math.PI + 360) % 360;
+            
+            // Calculate distance to Mecca (Haversine formula)
+            const R = 6371; // Earth's radius in km
+            const dLat = (KAABA_LAT - userLat) * Math.PI / 180;
+            const dLon = (KAABA_LNG - userLng) * Math.PI / 180;
+            const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+                      Math.cos(φ1) * Math.cos(φ2) *
+                      Math.sin(dLon/2) * Math.sin(dLon/2);
+            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+            const distance = R * c;
+            
+            // Update display
+            document.getElementById('qiblaDirection').textContent = `${qiblaBearing.toFixed(1)}°`;
+            document.getElementById('distanceToMecca').textContent = `${distance.toFixed(0)} كم`;
+            document.getElementById('currentLocation').textContent = `${userLat.toFixed(4)}, ${userLng.toFixed(4)}`;
+            document.getElementById('lastUpdate').textContent = new Date().toLocaleTimeString('ar-EG');
+            
+            updateCompass();
+        }
+
+        // Handle device orientation
+        function handleOrientation(event) {
+            if (event.alpha !== null) {
+                compassHeading = event.alpha;
+                updateCompass();
+            }
+        }
+
+        // Update compass
+        function updateCompass() {
+            if (qiblaBearing === null) return;
+            
+            const needle = document.getElementById('compassNeedle');
+            
+            if (compassHeading !== null) {
+                // Rotate needle to point to Qibla
+                const rotation = qiblaBearing - compassHeading;
+                needle.style.transform = `translateX(-50%) translateY(-50%) rotate(${rotation}deg)`;
+            } else {
+                showStaticDirection();
+            }
+        }
+
+        // Show static direction
+        function showStaticDirection() {
+            if (qiblaBearing === null) return;
+            
+            const staticDirection = document.getElementById('staticDirection');
+            const staticDirectionText = document.getElementById('staticDirectionText');
+            
+            staticDirection.classList.add('show');
+            staticDirectionText.textContent = `اتجه نحو ${qiblaBearing.toFixed(1)} درجة من الشمال`;
+        }
+
+        // Get city name using reverse geocoding
+        async function getCityName() {
+            try {
+                const response = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${userLat}&longitude=${userLng}&localityLanguage=ar`);
+                const data = await response.json();
+                
+                if (data.city) {
+                    document.getElementById('currentLocation').textContent = data.city;
+                }
+            } catch (error) {
+                console.error('Reverse geocoding error:', error);
+            }
+        }
+
+        // Calculate from city
+        async function calculateFromCity() {
+            const city = document.getElementById('cityInput').value.trim();
+            if (!city) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'الرجاء إدخال اسم المدينة',
+                    background: '#0f180f',
+                    color: '#d4c5a0',
+                    confirmButtonColor: '#c9a84c'
+                });
+                return;
+            }
+
+            try {
+                // Use a geocoding API to get coordinates
+                const response = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(city)}&accept-language=ar`);
+                const data = await response.json();
+
+                if (data.length > 0) {
+                    userLat = parseFloat(data[0].lat);
+                    userLng = parseFloat(data[0].lon);
+
+                    calculateQibla();
+
+                    document.getElementById('manualInput').style.display = 'none';
+                    document.getElementById('compassSection').style.display = 'block';
+                    document.getElementById('error').style.display = 'none';
+
+                    // Try to get compass heading
+                    if (window.DeviceOrientationEvent) {
+                        window.addEventListener('deviceorientation', handleOrientation);
+                    } else {
+                        showStaticDirection();
+                    }
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'لم نتمكن من العثور على المدينة. يرجى المحاولة مرة أخرى.',
+                        background: '#0f180f',
+                        color: '#d4c5a0',
+                        confirmButtonColor: '#c9a84c'
+                    });
+                }
+            } catch (error) {
+                console.error('Geocoding error:', error);
+                Swal.fire({
+                    icon: 'error',
+                    title: 'حدث خطأ في البحث عن المدينة. يرجى المحاولة مرة أخرى.',
+                    background: '#0f180f',
+                    color: '#d4c5a0',
+                    confirmButtonColor: '#c9a84c'
+                });
+            }
+        }
+
+        // Recalibrate
+        function recalibrate() {
+            getLocation();
+        }
+
+        // Show error
+        function showError(message) {
+            document.getElementById('error').textContent = message;
+            document.getElementById('error').style.display = 'block';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الأذكار</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/theme.css">
+    <link rel="stylesheet" href="../css/azkar.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../src/theme.js"></script>
+    <script src="../src/search.js"></script>
+    <script src="../src/azkar-manager.js"></script>
+
+</head>
+<body>
+    <div class="islamic-background"></div>
+    
+    <div class="azkar-section">
+        <a href="../index.html" class="back-link">← العودة للرئيسية</a>
+        
+        <button class="favorites-toggle" onclick="toggleFavoritesModal()" title="المفضلة">
+            <span class="favorites-icon">❤️</span>
+            <span class="favorites-count" id="favoritesCount">0</span>
+        </button>
+        
+        <div class="azkar-header">
+            <h1>الأذكار</h1>
+            <p class="subtitle">ذكر الله يطمئن القلوب ويُنير الطريق</p>
+        </div>
+
+        <div class="search-container">
+            <div class="search-input-wrapper">
+                <input type="text" id="azkarSearchInput" class="search-input" placeholder="ابحث في الأذكار... (Ctrl + K)">
+            </div>
+            <div id="azkarSearchResults" class="search-results"></div>
+        </div>
+
+        <div id="azkarCategories" class="azkar-categories">
+            <div class="loading">جاري تحميل الأذكار...</div>
+        </div>
+
+        <div id="favoritesSection" class="favorites-section" style="display: none;">
+            <h2>المفضلة</h2>
+            <div id="favoritesContent"></div>
+        </div>
+
+        <div style="margin-top: 50px; text-align: center;">
+            <p style="color: var(--text-secondary);">
+                المصادر: <a href="https://hisnmuslim.com" target="_blank" style="color: var(--gold);">حصن المسلم</a> | 
+                <a href="https://islamqa.info" target="_blank" style="color: var(--gold);">IslamQA</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Favorites Modal -->
+    <div id="favoritesModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>المفضلة</h2>
+                <button class="modal-close" onclick="toggleFavoritesModal()">✕</button>
+            </div>
+            <div class="modal-body" id="favoritesModalContent">
+                <div class="favorites-empty-modal">
+                    <div class="favorites-empty-icon">🤍</div>
+                    <p>لا توجد أذكار في المفضلة</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script>
+        // Initialize Azkar Manager
+        const azkarManager = new AzkarManager();
+
+        // Load Azkar data from JSON
+        let azkarData = null;
+
+        async function loadAzkarData() {
+            try {
+                const response = await fetch('../data/azkar.json');
+                const data = await response.json();
+                azkarData = data;
+                renderCategories();
+                initializeSearch();
+                updateFavoritesSection();
+            } catch (error) {
+                console.error('Error loading Azkar data:', error);
+                document.getElementById('azkarCategories').innerHTML = '<div class="error">حدث خطأ في تحميل الأذكار</div>';
+            }
+        }
+
+        // Render categories
+        function renderCategories() {
+            const container = document.getElementById('azkarCategories');
+            container.innerHTML = '';
+
+            azkarData.categories.forEach(category => {
+                const categoryElement = document.createElement('div');
+                categoryElement.className = 'azkar-category';
+                categoryElement.id = `category-${category.id}`;
+
+                const isExpanded = azkarManager.isCategoryExpanded(category.id);
+
+                categoryElement.innerHTML = `
+                    <div class="category-header" onclick="toggleCategory('${category.id}')">
+                        <div>
+                            <h2>${category.name}</h2>
+                            <div class="category-description">${category.description}</div>
+                        </div>
+                        <span class="category-toggle ${isExpanded ? 'expanded' : ''}">▼</span>
+                    </div>
+                    <div class="category-content ${isExpanded ? 'expanded' : ''}" id="content-${category.id}">
+                        ${category.azkar.map(dhikr => renderDhikrCard(dhikr)).join('')}
+                    </div>
+                `;
+
+                container.appendChild(categoryElement);
+            });
+
+            // Scroll to last opened category
+            if (azkarManager.state.lastCategory) {
+                const lastCategory = document.getElementById(`category-${azkarManager.state.lastCategory}`);
+                if (lastCategory) {
+                    lastCategory.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+        }
+
+        // Render dhikr card
+        function renderDhikrCard(dhikr) {
+            const isFavorite = azkarManager.isFavorite(dhikr.id);
+            const currentCount = azkarManager.getCounter(dhikr.id);
+            const isCompleted = currentCount >= dhikr.count;
+
+            return `
+                <div class="dhikr-card ${isFavorite ? 'favorite' : ''}" id="dhikr-${dhikr.id}">
+                    <div class="arabic">${dhikr.arabic}</div>
+                    <div class="translation">${dhikr.translation}</div>
+                    ${dhikr.source ? `<div class="source">المصدر: ${dhikr.source}</div>` : ''}
+                    ${dhikr.virtue ? `<div class="virtue">الفضل: ${dhikr.virtue}</div>` : ''}
+                    
+                    <div class="dhikr-actions">
+                        <div class="dhikr-buttons">
+                            <button class="dhikr-btn favorite-btn ${isFavorite ? 'active' : ''}" onclick="toggleFavorite('${dhikr.id}')" title="إضافة للمفضلة">
+                                ${isFavorite ? '❤️' : '🤍'}
+                            </button>
+                            <button class="dhikr-btn" onclick="copyDhikr('${dhikr.id}')" title="نسخ">
+                                📋
+                            </button>
+                            <button class="dhikr-btn" onclick="shareDhikr('${dhikr.id}')" title="مشاركة">
+                                📤
+                            </button>
+                        </div>
+                        <div class="dhikr-counter">
+                            <button class="counter-btn" onclick="incrementCounter('${dhikr.id}', ${dhikr.count})">+</button>
+                            <span class="counter-display ${isCompleted ? 'completed' : ''}" id="counter-${dhikr.id}">${currentCount}</span>
+                            <span class="counter-display">/ ${dhikr.count}</span>
+                            <span class="counter-reset" onclick="resetCounter('${dhikr.id}')">إعادة</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Toggle category
+        function toggleCategory(categoryId) {
+            const isExpanded = azkarManager.toggleCategory(categoryId);
+            const content = document.getElementById(`content-${categoryId}`);
+            const toggle = document.querySelector(`#category-${categoryId} .category-toggle`);
+            
+            if (isExpanded) {
+                content.classList.add('expanded');
+                toggle.classList.add('expanded');
+                azkarManager.saveLastCategory(categoryId);
+            } else {
+                content.classList.remove('expanded');
+                toggle.classList.remove('expanded');
+            }
+        }
+
+        // Toggle favorite
+        function toggleFavorite(dhikrId) {
+            const isFavorite = azkarManager.toggleFavorite(dhikrId);
+            const card = document.getElementById(`dhikr-${dhikrId}`);
+            const btn = card.querySelector('.favorite-btn');
+
+            if (isFavorite) {
+                card.classList.add('favorite');
+                btn.classList.add('active');
+                btn.innerHTML = '❤️';
+                Swal.fire({
+                    icon: 'success',
+                    title: 'تمت الإضافة للمفضلة',
+                    toast: true,
+                    position: 'top-end',
+                    showConfirmButton: false,
+                    timer: 2000,
+                    timerProgressBar: true,
+                    background: '#0f180f',
+                    color: '#d4c5a0'
+                });
+            } else {
+                card.classList.remove('favorite');
+                btn.classList.remove('active');
+                btn.innerHTML = '🤍';
+                Swal.fire({
+                    icon: 'success',
+                    title: 'تمت الإزالة من المفضلة',
+                    toast: true,
+                    position: 'top-end',
+                    showConfirmButton: false,
+                    timer: 2000,
+                    timerProgressBar: true,
+                    background: '#0f180f',
+                    color: '#d4c5a0'
+                });
+            }
+
+            updateFavoritesSection();
+        }
+
+        // Increment counter
+        function incrementCounter(dhikrId, maxCount) {
+            const newCount = azkarManager.incrementCounter(dhikrId, maxCount);
+            const counterDisplay = document.getElementById(`counter-${dhikrId}`);
+            counterDisplay.textContent = newCount;
+
+            if (newCount >= maxCount) {
+                counterDisplay.classList.add('completed');
+                Swal.fire({
+                    icon: 'success',
+                    title: 'أتممت العد!',
+                    toast: true,
+                    position: 'top-end',
+                    showConfirmButton: false,
+                    timer: 2000,
+                    timerProgressBar: true,
+                    background: '#0f180f',
+                    color: '#d4c5a0'
+                });
+            }
+        }
+
+        // Reset counter
+        function resetCounter(dhikrId) {
+            azkarManager.resetCounter(dhikrId);
+            const counterDisplay = document.getElementById(`counter-${dhikrId}`);
+            counterDisplay.textContent = '0';
+            counterDisplay.classList.remove('completed');
+            Swal.fire({
+                icon: 'success',
+                title: 'تم إعادة العداد',
+                toast: true,
+                position: 'top-end',
+                showConfirmButton: false,
+                timer: 2000,
+                timerProgressBar: true,
+                background: '#0f180f',
+                color: '#d4c5a0'
+            });
+        }
+
+        // Copy dhikr
+        function copyDhikr(dhikrId) {
+            const dhikr = findDhikrById(dhikrId);
+            if (dhikr) {
+                navigator.clipboard.writeText(dhikr.arabic).then(() => {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'تم نسخ الذكر',
+                        toast: true,
+                        position: 'top-end',
+                        showConfirmButton: false,
+                        timer: 2000,
+                        timerProgressBar: true,
+                        background: '#0f180f',
+                        color: '#d4c5a0'
+                    });
+                });
+            }
+        }
+
+        // Share dhikr
+        function shareDhikr(dhikrId) {
+            const dhikr = findDhikrById(dhikrId);
+            if (dhikr) {
+                if (navigator.share) {
+                    navigator.share({
+                        title: dhikr.arabic,
+                        text: `${dhikr.arabic}\n\n${dhikr.translation}`,
+                    });
+                } else {
+                    copyDhikr(dhikrId);
+                }
+            }
+        }
+
+        // Find dhikr by ID
+        function findDhikrById(dhikrId) {
+            for (const category of azkarData.categories) {
+                const dhikr = category.azkar.find(d => d.id === dhikrId);
+                if (dhikr) return dhikr;
+            }
+            return null;
+        }
+
+        // Update favorites section
+        function updateFavoritesSection() {
+            const favorites = azkarManager.getFavorites();
+            const section = document.getElementById('favoritesSection');
+            const content = document.getElementById('favoritesContent');
+            
+            // Update favorites count
+            document.getElementById('favoritesCount').textContent = favorites.length;
+            
+            if (favorites.length > 0) {
+                section.style.display = 'block';
+                content.innerHTML = favorites.map(dhikrId => {
+                    const dhikr = findDhikrById(dhikrId);
+                    if (dhikr) {
+                        return renderDhikrCard(dhikr);
+                    }
+                    return '';
+                }).join('');
+            } else {
+                section.style.display = 'none';
+            }
+            
+            // Update modal content
+            updateFavoritesModal();
+        }
+
+        // Toggle favorites modal
+        function toggleFavoritesModal() {
+            const modal = document.getElementById('favoritesModal');
+            modal.classList.toggle('show');
+            
+            if (modal.classList.contains('show')) {
+                updateFavoritesModal();
+            }
+        }
+
+        // Update favorites modal content
+        function updateFavoritesModal() {
+            const favorites = azkarManager.getFavorites();
+            const modalContent = document.getElementById('favoritesModalContent');
+            
+            if (favorites.length > 0) {
+                modalContent.innerHTML = favorites.map(dhikrId => {
+                    const dhikr = findDhikrById(dhikrId);
+                    if (dhikr) {
+                        return renderDhikrCard(dhikr);
+                    }
+                    return '';
+                }).join('');
+            } else {
+                modalContent.innerHTML = `
+                    <div class="favorites-empty-modal">
+                        <div class="favorites-empty-icon">🤍</div>
+                        <p>لا توجد أذكار في المفضلة</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Initialize search
+        function initializeSearch() {
+            // Flatten all dhikr data for search
+            const allDhikr = [];
+            azkarData.categories.forEach(category => {
+                category.azkar.forEach(dhikr => {
+                    allDhikr.push({
+                        ...dhikr,
+                        categoryName: category.name
+                    });
+                });
+            });
+
+            const azkarSearch = new UniversalSearch({
+                searchInput: document.getElementById('azkarSearchInput'),
+                searchResults: document.getElementById('azkarSearchResults'),
+                data: allDhikr,
+                searchFields: ['categoryName', 'arabic', 'translation', 'virtue', 'source'],
+                resultTemplate: (item, query) => `
+                    <div class="search-result-content">
+                        <div class="search-result-field" style="font-weight: bold; color: var(--gold);">${item.categoryName}</div>
+                        <div class="search-result-field" style="font-size: 1.2rem; font-family: 'Scheherazade New', serif;">${item.arabic}</div>
+                        <div class="search-result-field" style="font-size: 0.95rem; color: var(--text-secondary);">${item.translation}</div>
+                    </div>
+                `,
+                onResultClick: (item) => {
+                    // Get category ID
+                    const categoryId = item.id.split('_')[0];
+                    
+                    // Hide all categories
+                    const allCategories = document.querySelectorAll('.azkar-category');
+                    allCategories.forEach(category => {
+                        category.style.display = 'none';
+                    });
+                    
+                    // Show only the matching category
+                    const matchingCategory = document.getElementById(`category-${categoryId}`);
+                    if (matchingCategory) {
+                        matchingCategory.style.display = 'block';
+                        
+                        // Collapse content (show only header)
+                        const content = document.getElementById(`content-${categoryId}`);
+                        const toggle = document.querySelector(`#category-${categoryId} .category-toggle`);
+                        content.classList.remove('expanded');
+                        toggle.classList.remove('expanded');
+                        
+                        // Make category header transparent background
+                        const header = matchingCategory.querySelector('.category-header');
+                        header.style.background = 'transparent';
+                        header.style.border = 'none';
+                        
+                        // Scroll to category
+                        matchingCategory.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                    
+                    // Hide search results
+                    azkarSearch.closeSearch();
+                    document.getElementById('azkarSearchInput').value = '';
+                }
+            });
+
+            // Add input listener to reset categories when search is cleared
+            document.getElementById('azkarSearchInput').addEventListener('input', function() {
+                if (this.value === '') {
+                    // Show all categories
+                    const allCategories = document.querySelectorAll('.azkar-category');
+                    allCategories.forEach(category => {
+                        category.style.display = 'block';
+                        
+                        // Reset header styles
+                        const header = category.querySelector('.category-header');
+                        header.style.background = '';
+                        header.style.border = '';
+                    });
+                }
+            });
+        }
+
+        // Load on page load
+        window.onload = function() {
+            loadAzkarData();
+        };
+    </script>
+</body>
+</html>

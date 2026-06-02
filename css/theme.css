@@ -1,0 +1,146 @@
+/* ========== GLOBAL THEME VARIABLES ========== */
+:root {
+    /* Dark Theme (Default) */
+    --bg-primary: #060A06;
+    --bg-secondary: rgba(26, 92, 42, 0.2);
+    --bg-card: rgba(26, 92, 42, 0.1);
+    --text-primary: #C9A84C;
+    --text-secondary: rgba(201, 168, 76, 0.7);
+    --text-body: rgba(201, 168, 76, 0.85);
+    --border-color: #C9A84C;
+    --border-subtle: rgba(201, 168, 76, 0.3);
+    --gold: #C9A84C;
+    
+    /* Quran-specific Dark Theme */
+    --page-bg: #1C1C1E;
+    --surah-header-color: #C9A84C;
+    --text-color: #C9A84C;
+    --verse-hover: rgba(201, 168, 76, 0.15);
+    --page-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+/* Light Theme */
+body.light-mode {
+    --bg-primary: #F8F3E8;
+    --bg-secondary: rgba(139, 105, 20, 0.08);
+    --bg-card: rgba(139, 105, 20, 0.06);
+    --text-primary: #5C3D0A;
+    --text-secondary: rgba(92, 61, 10, 0.7);
+    --text-body: rgba(92, 61, 10, 0.85);
+    --border-color: #B8903C;
+    --border-subtle: rgba(139, 105, 20, 0.3);
+    --gold: #B8903C;
+    
+    /* Quran-specific Light Theme (Mushaf Design) */
+    --page-bg: #FFFDF7;
+    --surah-header-color: #8A651F;
+    --text-color: #2B1E08;
+    --verse-hover: rgba(184, 144, 60, 0.15);
+    --page-shadow: 0 25px 80px rgba(43, 30, 8, 0.15), 0 10px 30px rgba(43, 30, 8, 0.1);
+}
+
+/* ========== SMOOTH THEME TRANSITIONS ========== */
+body,
+* {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Prevent transitions on initial load */
+body.no-transition,
+body.no-transition * {
+    transition: none !important;
+}
+
+/* ========== THEME TOGGLE BUTTON ========== */
+.theme-toggle {
+    position: fixed;
+    top: 35px;
+    left: 40px;
+    z-index: 9999;
+    background: var(--bg-card);
+    border: 2px solid var(--border-color);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.theme-toggle:hover {
+    background: var(--bg-secondary);
+    transform: scale(1.1);
+}
+
+.theme-toggle:active {
+    transform: scale(0.95);
+}
+
+.theme-toggle .theme-icon {
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.theme-toggle .theme-icon.switching {
+    animation: iconSwitch 0.3s ease;
+}
+
+@keyframes iconSwitch {
+    0% {
+        transform: rotate(0deg) scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: rotate(180deg) scale(0.5);
+        opacity: 0;
+    }
+    51% {
+        transform: rotate(180deg) scale(0.5);
+        opacity: 0;
+    }
+    100% {
+        transform: rotate(360deg) scale(1);
+        opacity: 1;
+    }
+}
+
+/* ========== THEME TOOLTIP ========== */
+.theme-toggle::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: -35px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--bg-card);
+    color: var(--text-primary);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-family: 'Amiri', serif;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    border: 1px solid var(--border-color);
+    pointer-events: none;
+}
+
+.theme-toggle:hover::after {
+    opacity: 1;
+    visibility: visible;
+    bottom: -40px;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+    .theme-toggle {
+        top: 15px;
+        left: 15px;
+        width: 45px;
+        height: 45px;
+        font-size: 1.3rem;
+    }
+}

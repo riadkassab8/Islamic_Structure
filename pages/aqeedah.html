@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>العقيدة الإسلامية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .aqeedah-container {
+            padding: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+            min-height: 100vh;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+        .back-link:hover {
+            color: #D4AF37;
+            text-decoration: underline;
+        }
+        .aqeedah-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .aqeedah-header h1 {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-family: 'Amiri', serif;
+        }
+        .aqeedah-section {
+            background: linear-gradient(135deg, rgba(26, 92, 42, 0.2) 0%, rgba(201, 168, 76, 0.1) 100%);
+            border: 2px solid var(--gold);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        .aqeedah-section h2 {
+            color: var(--gold);
+            margin-bottom: 20px;
+            font-family: 'Amiri', serif;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .aqeedah-section p {
+            color: var(--gold);
+            font-family: 'Amiri', serif;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        .aqeedah-section .verse {
+            font-size: 1.3rem;
+            color: var(--gold);
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(201, 168, 76, 0.1);
+            border-radius: 10px;
+            line-height: 2;
+            text-align: center;
+        }
+        .aqeedah-section .hadith {
+            font-size: 1.2rem;
+            color: rgba(201, 168, 76, 0.9);
+            margin: 15px 0;
+            padding: 15px;
+            background: rgba(201, 168, 76, 0.05);
+            border-radius: 10px;
+            line-height: 1.8;
+            border-right: 4px solid var(--gold);
+        }
+        .aqeedah-section .points {
+            background: rgba(201, 168, 76, 0.1);
+            border: 1px solid var(--gold);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        .aqeedah-section .points h3 {
+            color: #FFD700;
+            margin-bottom: 15px;
+            font-family: 'Amiri', serif;
+        }
+        .aqeedah-section .points ul {
+            color: var(--gold);
+            font-family: 'Amiri', serif;
+            line-height: 1.8;
+            margin-right: 20px;
+        }
+        .aqeedah-section .points li {
+            margin-bottom: 10px;
+        }
+        .aqeedah-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .aqeedah-card {
+            background: rgba(26, 92, 42, 0.1);
+            border: 2px solid var(--gold);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .aqeedah-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(201, 168, 76, 0.3);
+        }
+        .aqeedah-card .icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        .aqeedah-card h3 {
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-family: 'Amiri', serif;
+        }
+        .aqeedah-card p {
+            color: var(--gold);
+            font-family: 'Amiri', serif;
+            line-height: 1.8;
+        }
+        @media (max-width: 768px) {
+            .aqeedah-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="islamic-background"></div>
+    
+    <div class="aqeedah-container">
+        <a href="../index.html" class="back-link">← العودة للرئيسية</a>
+        
+        <div class="aqeedah-header">
+            <h1>العقيدة الإسلامية</h1>
+            <p class="subtitle">أركان الإيمان وأصول الدين</p>
+        </div>
+
+        <div class="aqeedah-section">
+            <h2>🕌 أركان الإيمان الستة</h2>
+            <p>
+                الإيمان في الإسلام يقوم على ستة أركان أساسية، يجب على كل مسلم الإيمان بها بقلبه ولسانه وجوارحه.
+            </p>
+            <div class="verse">
+                ﴿آمَنَ الرَّسُولُ بِمَا أُنزِلَ إِلَيْهِ مِن رَّبِّهِ وَالْمُؤْمِنُونَ ۚ كُلٌّ آمَنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِّن رُّسُلِهِ ۚ وَقَالُوا سَمِعْنَا وَأَطَعْنَا ۖ غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ﴾
+            </div>
+            <div class="aqeedah-grid">
+                <div class="aqeedah-card">
+                    <div class="icon">🌟</div>
+                    <h3>الإيمان بالله</h3>
+                    <p>الإيمان بوجود الله ووحدانيته وأسمائه وصفاته</p>
+                </div>
+                <div class="aqeedah-card">
+                    <div class="icon">👼</div>
+                    <h3>الإيمان بالملائكة</h3>
+                    <p>الإيمان بوجود الملائكة وعبادتهم لله</p>
+                </div>
+                <div class="aqeedah-card">
+                    <div class="icon">📚</div>
+                    <h3>الإيمان بالكتب</h3>
+                    <p>الإيمان بجميع الكتب السماوية المنزلة من الله</p>
+                </div>
+                <div class="aqeedah-card">
+                    <div class="icon">💌</div>
+                    <h3>الإيمان بالرسل</h3>
+                    <p>الإيمان بجميع الأنبياء والمرسلين من أولهم لآخرهم</p>
+                </div>
+                <div class="aqeedah-card">
+                    <div class="icon">⏳</div>
+                    <h3>الإيمان باليوم الآخر</h3>
+                    <p>الإيمان بالبعث والحساب والجنة والنار</p>
+                </div>
+                <div class="aqeedah-card">
+                    <div class="icon">🎲</div>
+                    <h3>الإيمان بالقدر</h3>
+                    <p>الإيمان بأن كل شيء بقضاء الله وقدره</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="aqeedah-section">
+            <h2>📖 أركان الإسلام الخمسة</h2>
+            <p>
+                الإسلام يبني على خمسة أركان أساسية، هي عماد الدين وقوامه.
+            </p>
+            <div class="hadith">
+                قال رسول الله ﷺ: "بُني الإسلام على خمس: شهادة أن لا إله إلا الله وأن محمداً رسول الله، وإقام الصلاة، وإيتاء الزكاة، وحج البيت، وصوم رمضان."
+            </div>
+            <div class="aqeedah-grid">
+                <div class="aqeedah-card">
+                    <div class="icon">🕋</div>
+                    <h3>الشهادتان</h3>
+                    <p>شهادة أن لا إله إلا الله وأن محمداً رسول الله</p>
+                </div>
+                <div class="aqeedah-card">
+                    <div class="icon">🙏</div>
+                    <h3>الصلاة</h3>
+                    <p>إقام الصلاة المفروضة في أوقاتها</p>
+                </div>
+                <div class="aqeedah-card">
+                    <div class="icon">💰</div>
+                    <h3>الزكاة</h3>
+                    <p>إخراج الزكاة المفروضة على المال</p>
+                </div>
+                <div class="aqeedah-card">
+                    <div class="icon">🌙</div>
+                    <h3>الصيام</h3>
+                    <p>صوم شهر رمضان المبارك</p>
+                </div>
+                <div class="aqeedah-card">
+                    <div class="icon">🐪</div>
+                    <h3>الحج</h3>
+                    <p>حج بيت الله الحرام لمن استطاع إليه سبيلاً</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="aqeedah-section">
+            <h2>💎 التوحيد</h2>
+            <p>
+                التوحيد هو أساس الدين الإسلامي، وهو إفراد الله بالعبادة والربوبية والأسماء والصفات.
+            </p>
+            <div class="verse">
+                ﴿قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ﴾
+            </div>
+            <div class="points">
+                <h3>أنواع التوحيد</h3>
+                <ul>
+                    <li><strong>توحيد الربوبية:</strong> الإيمان بأن الله وحده الخالق والرازق والمحيي والمميت</li>
+                    <li><strong>توحيد الألوهية:</strong> إفراد الله بالعبادة كالدعاء والاستغاثة والذبح</li>
+                    <li><strong>توحيد الأسماء والصفات:</strong> الإيمان بجميع أسماء الله وصفاته الواردة في القرآن والسنة</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="aqeedah-section">
+            <h2>⚖️ العدل الإلهي</h2>
+            <p>
+                الله عادل في حكمه، لا يظلم أحداً، وكل إنسان يحاسب على ما عمل.
+            </p>
+            <div class="verse">
+                ﴿وَنَضَعُ الْمَوَازِينَ الْقِسْطَ لِيَوْمِ الْقِيَامَةِ فَلَا تُظْلَمُ نَفْسٌ شَيْئًا ۖ وَإِن كَانَ مِثْقَالَ حَبَّةٍ مِّنْ خَرْدَلٍ أَتَيْنَا بِهَا ۗ وَكَفَىٰ بِنَا حَاسِبِينَ﴾
+            </div>
+            <div class="points">
+                <h3>أحكام العدل الإلهي</h3>
+                <ul>
+                    <li>الله لا يظلم أحداً ولو بمثقال ذرة</li>
+                    <li>كل إنسان يحاسب على ما قدم وأخر</li>
+                    <li>الأعمال بالنيات، والنية أساس الحساب</li>
+                    <li>الله يغفر الذنوب لمن تاب وأناب</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="aqeedah-section">
+            <h2>🌟 الإيمان بالقدر</h2>
+            <p>
+                الإيمان بالقدر يعني الإيمان بأن الله علم كل شيء وكتبه في اللوح المحفوظ، وأن ما شاء الله كان وما لم يشأ لم يكن.
+            </p>
+            <div class="hadith">
+                قال رسول الله ﷺ: "الإيمان أن تؤمن بالله وملائكته وكتبه ورسله واليوم الآخر وتؤمن بالقدر خيره وشره."
+            </div>
+            <div class="points">
+                <h3>مراتب الإيمان بالقدر</h3>
+                <ul>
+                    <li><strong>العلم:</strong> الإيمان بأن الله علم كل شيء في الأزل</li>
+                    <li><strong>الكتابة:</strong> الإيمان بأن الله كتب المقادير في اللوح المحفوظ</li>
+                    <li><strong>المشيئة:</strong> الإيمان بأن ما شاء الله كان وما لم يشأ لم يكن</li>
+                    <li><strong>الخلق:</strong> الإيمان بأن الله خلق كل شيء</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="aqeedah-section">
+            <h2>📜 أهمية العقيدة</h2>
+            <p>
+                العقيدة الإسلامية هي الأساس الذي يقوم عليه الدين، وهي الضمانة لصحة الأعمال وقبولها عند الله.
+            </p>
+            <div class="points">
+                <h3>فوائد صحة العقيدة</h3>
+                <ul>
+                    <li>تحقيق التوحيد الخالص لله</li>
+                    <li>الاطمئنان القلبي والسكينة النفسية</li>
+                    <li>صحة الأعمال وقبولها عند الله</li>
+                    <li>الثبات في وجه الشبهات والفتن</li>
+                    <li>الفوز بالجنة والنجاة من النار</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سيرة النبي محمد ﷺ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .biography-container {
+            padding: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+            min-height: 100vh;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+        .back-link:hover {
+            color: #D4AF37;
+            text-decoration: underline;
+        }
+        .biography-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .biography-header h1 {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-family: 'Amiri', serif;
+        }
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            right: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--gold);
+            transform: translateX(50%);
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 40px;
+            width: 50%;
+            padding: 20px;
+        }
+        .timeline-item:nth-child(odd) {
+            right: 0;
+            padding-left: 40px;
+        }
+        .timeline-item:nth-child(even) {
+            right: 50%;
+            padding-right: 40px;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--gold);
+            border-radius: 50%;
+            top: 30px;
+        }
+        .timeline-item:nth-child(odd)::before {
+            right: -10px;
+        }
+        .timeline-item:nth-child(even)::before {
+            left: -10px;
+        }
+        .timeline-content {
+            background: linear-gradient(135deg, rgba(26, 92, 42, 0.2) 0%, rgba(201, 168, 76, 0.1) 100%);
+            border: 2px solid var(--gold);
+            border-radius: 15px;
+            padding: 25px;
+        }
+        .timeline-content h3 {
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-family: 'Amiri', serif;
+            font-size: 1.4rem;
+        }
+        .timeline-content .year {
+            color: #FFD700;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            font-family: 'Amiri', serif;
+        }
+        .timeline-content p {
+            color: var(--gold);
+            font-family: 'Amiri', serif;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        .timeline-content .lessons {
+            background: rgba(201, 168, 76, 0.1);
+            border: 1px solid var(--gold);
+            border-radius: 10px;
+            padding: 15px;
+        }
+        .timeline-content .lessons h4 {
+            color: #FFD700;
+            margin-bottom: 10px;
+            font-family: 'Amiri', serif;
+        }
+        .timeline-content .lessons ul {
+            color: var(--gold);
+            font-family: 'Amiri', serif;
+            margin-right: 20px;
+        }
+        .timeline-content .lessons li {
+            margin-bottom: 8px;
+        }
+        .introduction {
+            background: linear-gradient(135deg, rgba(26, 92, 42, 0.3) 0%, rgba(201, 168, 76, 0.2) 100%);
+            border: 3px solid var(--gold);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        .introduction h2 {
+            color: var(--gold);
+            margin-bottom: 20px;
+            font-family: 'Amiri', serif;
+        }
+        .introduction p {
+            color: var(--gold);
+            font-family: 'Amiri', serif;
+            line-height: 1.8;
+            font-size: 1.2rem;
+        }
+        .characteristics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .characteristic-card {
+            background: rgba(26, 92, 42, 0.1);
+            border: 2px solid var(--gold);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+        }
+        .characteristic-card h3 {
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-family: 'Amiri', serif;
+        }
+        .characteristic-card p {
+            color: var(--gold);
+            font-family: 'Amiri', serif;
+            line-height: 1.8;
+        }
+        @media (max-width: 768px) {
+            .timeline::before {
+                right: 20px;
+            }
+            .timeline-item {
+                width: 100%;
+                padding-right: 50px;
+                padding-left: 20px;
+            }
+            .timeline-item:nth-child(odd) {
+                right: 0;
+                padding-left: 20px;
+                padding-right: 50px;
+            }
+            .timeline-item:nth-child(even) {
+                right: 0;
+            }
+            .timeline-item::before {
+                right: 10px !important;
+                left: auto !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="islamic-background"></div>
+    
+    <div class="biography-container">
+        <a href="../index.html" class="back-link">← العودة للرئيسية</a>
+        
+        <div class="biography-header">
+            <h1>سيرة النبي محمد ﷺ</h1>
+            <p class="subtitle">رحلة النور والهداية</p>
+        </div>
+
+        <div class="introduction">
+            <h2>نبذة عن النبي ﷺ</h2>
+            <p>
+                محمد بن عبد الله بن عبد المطلب بن هاشم، خاتم الأنبياء والمرسلين، المولود في مكة المكرمة عام 570م، 
+                المبعوث بالرسالة الخاتمة، الذي أرسله الله رحمة للعالمين، وأتم به الدين، وأكمل به النعمة.
+            </p>
+        </div>
+
+        <div class="characteristics">
+            <div class="characteristic-card">
+                <h3>الصدق والأمانة</h3>
+                <p>كان يُعرف قبل البعثة بالصادق الأمين، لم يُعرف عنه كذب قط.</p>
+            </div>
+            <div class="characteristic-card">
+                <h3>الحلم والرحمة</h3>
+                <p>كان أرحم الناس بالخلق، يعفو ويصفح عمن أساء إليه.</p>
+            </div>
+            <div class="characteristic-card">
+                <h3>الشجاعة</h3>
+                <p>كان أشجع الناس، لا يفر في المعارك، ويقود جيشه من الأمام.</p>
+            </div>
+            <div class="characteristic-card">
+                <h3>العدل</h3>
+                <p>كان عادلاً في حكمه، لا يفرق بين قوي وضعيف، غني وفقير.</p>
+            </div>
+            <div class="characteristic-card">
+                <h3>التواضع</h3>
+                <p>كان متواضعاً مع أصحابه، يجلس مع الفقراء، ويخدم أهله.</p>
+            </div>
+            <div class="characteristic-card">
+                <h3>الزهد</h3>
+                <p>كان زاهداً في الدنيا، لا يهتم بمتاعها، ويرفض المال والجاه.</p>
+            </div>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>المولد النبوي</h3>
+                    <div class="year">570م - عام الفيل</div>
+                    <p>
+                        وُلد النبي محمد ﷺ في مكة المكرمة في عام الفيل، في قبيلة قريش، من أسرة هاشمية، 
+                        يتيم الأب، توفيت أمه وهو في سن السادسة، وكفله جده عبد المطلب ثم عمه أبو طالب.
+                    </p>
+                    <div class="lessons">
+                        <h4>الدروس المستفادة</h4>
+                        <ul>
+                            <li>اليتيم له منزلة عالية في الإسلام</li>
+                            <li>رعاية الأقارب واجب ديني واجتماعي</li>
+                            <li>الله يختار لرسله أفضل البيئات</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>البعثة النبوية</h3>
+                    <div class="year">610م - سن الأربعين</div>
+                    <p>
+                        نزل الوحي على النبي ﷺ في غار حراء، حيث جاءه جبريل عليه السلام بالوحي الأول: 
+                        "اقرأ باسم ربك الذي خلق"، فبدأت الدعوة الإسلامية سراً ثم جهراً.
+                    </p>
+                    <div class="lessons">
+                        <h4>الدروس المستفادة</h4>
+                        <ul>
+                            <li>العزلة للعبادة والتفكر سنة نبوية</li>
+                            <li>التعليم يبدأ بـ"اقرأ"</li>
+                            <li>الدعوة تبدأ بالأقربين ثم تتوسع</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>الهجرة إلى المدينة</h3>
+                    <div class="year">622م</div>
+                    <p>
+                        بعد اشتداد الأذى من قريش، أمر الله النبي ﷺ بالهجرة إلى المدينة المنورة، 
+                        حيث أسس أول دولة إسلامية، ووحّد القبائل المتناحرة تحت راية الإسلام.
+                    </p>
+                    <div class="lessons">
+                        <h4>الدروس المستفادة</h4>
+                        <ul>
+                            <li>التضحية في سبيل العقيدة</li>
+                            <li>الوحدة قوة، والفرقة ضعف</li>
+                            <li>التخطيط والتدبير من سنن النبي ﷺ</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>غزوة بدر الكبرى</h3>
+                    <div class="year">624م - رمضان</div>
+                    <p>
+                        أول غزوة كبرى للمسلمين، انتصر فيها المسلمون رغم قلة عددهم وعدتهم، 
+                        بنصر من الله وتأييد، وكانت بداية عزة الإسلام وقوته.
+                    </p>
+                    <div class="lessons">
+                        <h4>الدروس المستفادة</h4>
+                        <ul>
+                            <li>النصر من الله وحده، لا بالعدة والعدد</li>
+                            <li>الثقة بالله والصبر مفتاح النصر</li>
+                            <li>التخطيط العسكري من سنن النبي ﷺ</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>فتح مكة</h3>
+                    <div class="year">630م - رمضان</div>
+                    <p>
+                        فتح الله مكة للنبي ﷺ وأصحابه، ودخلها فاتحاً بلا قتال، 
+                        وعفا عن أهلها الذين أخرجوه من بلده، قائلاً: "اذهبوا فأنتم الطلقاء".
+                    </p>
+                    <div class="lessons">
+                        <h4>الدروس المستفادة</h4>
+                        <ul>
+                            <li>العفو عند المقدرة من أعلى درجات الإيمان</li>
+                            <li>السماحة والرحمة حتى مع الأعداء</li>
+                            <li>النصر الحقيقي هو نصر العقيدة لا الأرض</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>حجة الوداع</h3>
+                    <div class="year">632م - ذو الحجة</div>
+                    <p>
+                        حج النبي ﷺ حجة الوداع، وألقى خطبته الجامعة التي أوصى فيها المسلمين 
+                        بالتمسك بالقرآن والسنة، وأعلن إكمال الدين وإتمام النعمة.
+                    </p>
+                    <div class="lessons">
+                        <h4>الدروس المستفادة</h4>
+                        <ul>
+                            <li>القرآن والسنة مصدرا التشريع</li>
+                            <li>المساواة بين الناس في الحقوق والواجبات</li>
+                            <li>الوصية بالنساء والأيتام والضعفاء</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>الوفاة النبوية</h3>
+                    <div class="year">632م - 12 ربيع الأول</div>
+                    <p>
+                        توفي النبي ﷺ في المدينة المنورة، ودفن في حجرة عائشة رضي الله عنها، 
+                        تاركاً الأمة على المحجة البيضاء، والدين الكامل.
+                    </p>
+                    <div class="lessons">
+                        <h4>الدروس المستفادة</h4>
+                        <ul>
+                            <li>الموت حق على كل إنسان</li>
+                            <li>الاستعداد للآخرة بالعمل الصالح</li>
+                            <li>التمسك بالسنة بعد وفاة النبي ﷺ</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="introduction">
+            <h2>خلاصة</h2>
+            <p>
+                كانت حياة النبي محمد ﷺ نموذجاً كاملاً للإنسان المسلم، في عبادته، وأخلاقه، 
+                ومعاملته، وحكمه، وجهاده. ترك لنا القرآن والسنة، ليكونا نوراً وهداية 
+                إلى يوم القيامة.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

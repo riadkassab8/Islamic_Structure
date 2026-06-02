@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أسماء الله الحسنى</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/theme.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../src/theme.js"></script>
+    <style>
+        .asma-container {
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            min-height: 100vh;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+        .back-link:hover {
+            color: #D4AF37;
+            text-decoration: underline;
+        }
+        .asma-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .asma-header h1 {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-family: 'Amiri', serif;
+        }
+        .stats-bar {
+            background: rgba(26, 92, 42, 0.2);
+            border: 2px solid var(--gold);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .stats-bar h3 {
+            color: var(--gold);
+            margin-bottom: 10px;
+            font-family: 'Amiri', serif;
+        }
+        .stats-bar .progress {
+            font-size: 1.5rem;
+            color: var(--gold);
+            font-family: 'Amiri', serif;
+        }
+        .progress-bar {
+            width: 100%;
+            max-width: 300px;
+            height: 10px;
+            background: rgba(26, 92, 42, 0.3);
+            border-radius: 5px;
+            margin: 10px auto;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--gold) 0%, #D4AF37 100%);
+            transition: width 0.3s ease;
+            border-radius: 5px;
+        }
+        .search-bar {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .search-bar input {
+            background: rgba(26, 92, 42, 0.2);
+            border: 2px solid var(--gold);
+            border-radius: 10px;
+            padding: 12px 20px;
+            color: var(--gold);
+            font-size: 1.1rem;
+            font-family: 'Amiri', serif;
+            width: 100%;
+            max-width: 400px;
+        }
+        .search-bar input:focus {
+            outline: none;
+            border-color: #D4AF37;
+        }
+        .today-name {
+            background: linear-gradient(135deg, rgba(26, 92, 42, 0.4) 0%, rgba(201, 168, 76, 0.3) 100%);
+            border: 3px solid var(--gold);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .today-name h2 {
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-family: 'Amiri', serif;
+        }
+        .today-name .name {
+            font-family: 'Scheherazade New', serif;
+            font-size: 48px;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+        .names-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .name-card {
+            background: linear-gradient(135deg, rgba(26, 92, 42, 0.2) 0%, rgba(201, 168, 76, 0.1) 100%);
+            border: 2px solid var(--gold);
+            border-radius: 15px;
+            padding: 20px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            perspective: 1000px;
+        }
+        .name-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(201, 168, 76, 0.3);
+        }
+        .name-card.memorized {
+            border-color: #4CAF50;
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.2) 0%, rgba(76, 175, 80, 0.1) 100%);
+        }
+        .number-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 35px;
+            height: 35px;
+            background: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0a0a0a;
+            font-weight: bold;
+            font-size: 0.9rem;
+            font-family: 'Amiri', serif;
+        }
+        .name-card .arabic {
+            font-family: 'Scheherazade New', serif;
+            font-size: 28px;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+        .name-card .transliteration {
+            font-size: 0.9rem;
+            color: rgba(201, 168, 76, 0.8);
+            margin-bottom: 10px;
+            font-family: 'Amiri', serif;
+        }
+        .name-card .meaning {
+            font-size: 0.95rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-family: 'Amiri', serif;
+        }
+        .name-card .actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        .name-card .action-btn {
+            background: rgba(201, 168, 76, 0.2);
+            border: 1px solid var(--gold);
+            border-radius: 8px;
+            padding: 5px 10px;
+            color: var(--gold);
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-family: 'Amiri', serif;
+            transition: all 0.3s ease;
+        }
+        .name-card .action-btn:hover {
+            background: rgba(201, 168, 76, 0.4);
+        }
+        .name-card .action-btn.memorized {
+            background: rgba(76, 175, 80, 0.2);
+            border-color: #4CAF50;
+            color: #4CAF50;
+        }
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+        .modal.show {
+            display: flex;
+        }
+        .modal-content {
+            background: rgba(10, 10, 10, 0.95);
+            border: 3px solid var(--gold);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .modal-content h2 {
+            color: var(--gold);
+            text-align: center;
+            margin-bottom: 20px;
+            font-family: 'Amiri', serif;
+        }
+        .modal-content .name {
+            font-family: 'Scheherazade New', serif;
+            font-size: 48px;
+            color: var(--gold);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .modal-content .section {
+            margin-bottom: 20px;
+        }
+        .modal-content .section h3 {
+            color: var(--gold);
+            margin-bottom: 10px;
+            font-family: 'Amiri', serif;
+        }
+        .modal-content .section p {
+            color: var(--gold);
+            font-family: 'Amiri', serif;
+            line-height: 1.8;
+        }
+        .modal-content .close-btn {
+            background: rgba(201, 168, 76, 0.2);
+            border: 2px solid var(--gold);
+            border-radius: 10px;
+            padding: 10px 20px;
+            color: var(--gold);
+            cursor: pointer;
+            font-family: 'Amiri', serif;
+            margin-top: 20px;
+            width: 100%;
+        }
+        .share-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .share-btn {
+            background: rgba(201, 168, 76, 0.2);
+            border: 2px solid var(--gold);
+            border-radius: 10px;
+            padding: 10px 20px;
+            color: var(--gold);
+            cursor: pointer;
+            font-family: 'Amiri', serif;
+            transition: all 0.3s ease;
+            flex: 1;
+            min-width: 120px;
+            text-align: center;
+        }
+        .share-btn:hover {
+            background: rgba(201, 168, 76, 0.4);
+        }
+        @media (max-width: 1024px) {
+            .names-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 768px) {
+            .names-grid {
+                grid-template-columns: 1fr;
+            }
+            .today-name .name {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="islamic-background"></div>
+    
+    <div class="asma-container">
+        <a href="../index.html" class="back-link">← العودة للرئيسية</a>
+        
+        <div class="asma-header">
+            <h1>أسماء الله الحسنى</h1>
+            <p class="subtitle">تعرف على أسماء الله الحسنى وادعُ بها</p>
+        </div>
+
+        <div class="stats-bar">
+            <h3>عدد الأسماء المحفوظة</h3>
+            <div class="progress"><span id="memorizedCount">0</span>/99</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <div class="today-name">
+            <h2>اسم اليوم</h2>
+            <div class="name" id="todayName">--</div>
+            <p id="todayMeaning" style="color: var(--gold); font-family: 'Amiri', serif;">--</p>
+        </div>
+
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="ابحث في الأسماء..." oninput="searchNames()">
+        </div>
+
+        <div class="names-grid" id="namesGrid">
+            <!-- Names will be dynamically added -->
+        </div>
+    </div>
+
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <h2 id="modalTitle">--</h2>
+            <div class="name" id="modalName">--</div>
+            
+            <div class="section">
+                <h3>المعنى</h3>
+                <p id="modalMeaning">--</p>
+            </div>
+            
+            <div class="section">
+                <h3>الدعاء</h3>
+                <p id="modalDua">--</p>
+            </div>
+            
+            <div class="section">
+                <h3>المرجع القرآني</h3>
+                <p id="modalReference">--</p>
+            </div>
+            
+            <div class="share-buttons">
+                <button class="share-btn" onclick="shareName('twitter')">تويتر</button>
+                <button class="share-btn" onclick="shareName('facebook')">فيسبوك</button>
+                <button class="share-btn" onclick="shareName('whatsapp')">واتساب</button>
+                <button class="share-btn" onclick="shareName('copy')">نسخ</button>
+            </div>
+            
+            <button class="close-btn" onclick="closeModal()">إغلاق</button>
+        </div>
+    </div>
+
+    <script>
+        // 99 Names of Allah
+        const namesOfAllah = [
+            { number: 1, arabic: "الرَّحْمَنُ", transliteration: "Ar-Rahman", meaning: "الرحمن الواسع الرحمة للخلق أجمعين", dua: "يا رحمن ارحمني برحمتك الواسعة", reference: "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ" },
+            { number: 2, arabic: "الرَّحِيمُ", transliteration: "Ar-Raheem", meaning: "الرحيم بعباده المؤمنين", dua: "يا رحيم ارحمني برحمتك", reference: "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ" },
+            { number: 3, arabic: "الْمَلِكُ", transliteration: "Al-Malik", meaning: "المالك لكل شيء", dua: "يا مالك الملك مكنني في الجنة", reference: "فَتَعَالَى اللَّهُ الْمَلِكُ الْحَقُّ" },
+            { number: 4, arabic: "الْقُدُّوسُ", transliteration: "Al-Quddus", meaning: "المقدس المنزه عن العيوب والنقائص", dua: "يا قدوس طهر قلبي", reference: "هُوَ اللَّهُ الْخَالِقُ الْبَارِئُ الْمُصَوِّرُ لَهُ الْأَسْمَاءُ الْحُسْنَى" },
+            { number: 5, arabic: "السَّلَامُ", transliteration: "As-Salam", meaning: "السلام من كل عيب ونقص", dua: "يا سلام أدم علينا السلام", reference: "اللَّهُ الصَّمَدُ" },
+            { number: 6, arabic: "الْمُؤْمِنُ", transliteration: "Al-Mu'min", meaning: "المؤمن لعباده بما وعدهم", dua: "يا مؤمن آمنني من عذابك", reference: "هُوَ اللَّهُ الَّذِي لَا إِلَهَ إِلَّا هُوَ عَالِمُ الْغَيْبِ وَالشَّهَادَةِ" },
+            { number: 7, arabic: "الْمُهَيْمِنُ", transliteration: "Al-Muhaymin", meaning: "المهيمن على عباده بأفعاله", dua: "يا مهيمن احفظني من كل سوء", reference: "اللَّهُ الصَّمَدُ" },
+            { number: 8, arabic: "الْعَزِيزُ", transliteration: "Al-Aziz", meaning: "العزيز الذي لا يغلب", dua: "يا عزيز أعزني بطاعتك", reference: "وَلَهُ الْعِزَّةُ وَلِرَسُولِهِ" },
+            { number: 9, arabic: "الْجَبَّارُ", transliteration: "Al-Jabbar", meaning: "الجبار الذي يجبرBroken hearts", dua: "يا جبار اجبر كسري", reference: "هُوَ اللَّهُ الْخَالِقُ الْبَارِئُ" },
+            { number: 10, arabic: "الْمُتَكَبِّرُ", transliteration: "Al-Mutakabbir", meaning: "المتكبر على كل شيء", dua: "يا متكبر كبرني بطاعتك", reference: "فَتَعَالَى اللَّهُ الْمَلِكُ الْحَقُّ" },
+            { number: 11, arabic: "الْخَالِقُ", transliteration: "Al-Khaliq", meaning: "الخالق لكل شيء", dua: "يا خالق خلق لي قلباً سليماً", reference: "هُوَ اللَّهُ الْخَالِقُ الْبَارِئُ الْمُصَوِّرُ" },
+            { number: 12, arabic: "الْبَارِئُ", transliteration: "Al-Bari", meaning: "البارئ الذي خلق الخلق بقدرته", dua: "يا بارئ برأني من كل داء", reference: "هُوَ اللَّهُ الْخَالِقُ الْبَارِئُ الْمُصَوِّرُ" },
+            { number: 13, arabic: "الْمُصَوِّرُ", transliteration: "Al-Musawwir", meaning: "المصور لصور الخلق", dua: "يا مصور صورني في أحسن صورة", reference: "هُوَ اللَّهُ الْخَالِقُ الْبَارِئُ الْمُصَوِّرُ" },
+            { number: 14, arabic: "الْغَفَّارُ", transliteration: "Al-Ghaffar", meaning: "الغفار للذنوب", dua: "يا غفار اغفر لي ذنوبي", reference: "إِنَّهُ كَانَ لَا يَؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ" },
+            { number: 15, arabic: "الْقَهَّارُ", transliteration: "Al-Qahhar", meaning: "القاهر لكل شيء", dua: "يا قهار قهر لي نفسي", reference: "يَوْمَ هُمْ بَارِزُونَ لَا يَخْفَى مِنْهُمْ شَيْءٌ" },
+            { number: 16, arabic: "الْوَهَّابُ", transliteration: "Al-Wahhab", meaning: "الوهاب الذي يعطي بلا حساب", dua: "يا وهاب وهب لي حكماً حسناً", reference: "رَبَّنَا لَا تُزِغْ قُلُوبَنَا" },
+            { number: 17, arabic: "الرَّزَّاقُ", transliteration: "Ar-Razzaq", meaning: "الرزاق لعباده", dua: "يا رزاق ارزقني حلالاً طيباً", reference: "إِنَّ اللَّهَ هُوَ الرَّزَّاقُ ذُو الْقُوَّةِ الْمَتِينُ" },
+            { number: 18, arabic: "الْفَتَّاحُ", transliteration: "Al-Fattah", meaning: "الفتاح الذي يفتح أبواب الرحمة", dua: "يا فتاح افتح لي أبواب الخير", reference: "رَبَّنَا افْتَحْ بَيْنَنَا وَبَيْنَ قَوْمِنَا" },
+            { number: 19, arabic: "الْعَلِيمُ", transliteration: "Al-Alim", meaning: "العليم بكل شيء", dua: "يا عليم علمني ما ينفعني", reference: "وَهُوَ الْعَلِيمُ الْحَكِيمُ" },
+            { number: 20, arabic: "الْقَابِضُ", transliteration: "Al-Qabid", meaning: "القابض الذي يقبض الرزق", dua: "يا قابض بسط لي في رزقي", reference: "اللَّهُ يَبْسُطُ الرِّزْقَ لِمَنْ يَشَاءُ" },
+            { number: 21, arabic: "الْبَاسِطُ", transliteration: "Al-Basit", meaning: "الباسط الذي يبسط الرزق", dua: "يا باسط بسط لي في رزقي", reference: "اللَّهُ يَبْسُطُ الرِّزْقَ لِمَنْ يَشَاءُ" },
+            { number: 22, arabic: "الْخَافِضُ", transliteration: "Al-Khafid", meaning: "الخافض الذي يخفض المتكبرين", dua: "يا خافض خفضني بالتواضع", reference: "وَاخْفِضْ جَنَاحَكَ لِمَنِ اتَّبَعَكَ" },
+            { number: 23, arabic: "الرَّافِعُ", transliteration: "Ar-Rafi", meaning: "الرافع الذي يرفع المؤمنين", dua: "يا رافع ارفعني درجات", reference: "يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنْكُمْ" },
+            { number: 24, arabic: "الْمُعِزُ", transliteration: "Al-Mu'izz", meaning: "المعز الذي يعز من يشاء", dua: "يا معز أعزني بطاعتك", reference: "تُعِزُّ مَنْ تَشَاءُ" },
+            { number: 25, arabic: "الْمُذِلُّ", transliteration: "Al-Mudhill", meaning: "المذل الذي يذل من يشاء", dua: "يا مذل لا تذلني", reference: "وَتُذِلُّ مَنْ تَشَاءُ" },
+            { number: 26, arabic: "السَّمِيعُ", transliteration: "As-Sami", meaning: "السميع لكل شيء", dua: "يا سميع اسمع دعائي", reference: "إِنَّهُ هُوَ السَّمِيعُ الْعَلِيمُ" },
+            { number: 27, arabic: "الْبَصِيرُ", transliteration: "Al-Basir", meaning: "البصير بكل شيء", dua: "يا بصير ارني الحق حقاً", reference: "إِنَّهُ هُوَ السَّمِيعُ الْبَصِيرُ" },
+            { number: 28, arabic: "الْحَكَمُ", transliteration: "Al-Hakam", meaning: "الحكم الذي يحكم بين عباده", dua: "يا حكم احكم بيني وبين نفسي", reference: "وَهُوَ خَيْرُ الْحَاكِمِينَ" },
+            { number: 29, arabic: "الْعَدْلُ", transliteration: "Al-Adl", meaning: "العدل في حكمه", dua: "يا عدل عدل في حكمي", reference: "وَمَا رَبُّكَ بِظَلَّامٍ لِلْمَغْمُودِينَ" },
+            { number: 30, arabic: "اللَّطِيفُ", transliteration: "Al-Latif", meaning: "اللطيف بعباده", dua: "يا لطيف لطف بي في أموري", reference: "لَا يُسَبِّحُهُ شَيْءٌ مِنْ شَيْئِهِ" },
+            { number: 31, arabic: "الْخَبِيرُ", transliteration: "Al-Khabir", meaning: "الخبير بأحوال عباده", dua: "يا خبير خبرني بما ينفعني", reference: "إِنَّهُ بِهِمْ خَبِيرٌ بَصِيرٌ" },
+            { number: 32, arabic: "الْحَلِيمُ", transliteration: "Al-Halim", meaning: "الحليم الذي لا يعجل بالعقوبة", dua: "يا حليم احلم عليّ", reference: "وَكَانَ اللَّهُ غَفُورًا رَحِيمًا" },
+            { number: 33, arabic: "الْعَظِيمُ", transliteration: "Al-Azim", meaning: "العظيم في صفاته", dua: "يا عظيم عظمني بطاعتك", reference: "وَهُوَ الْعَلِيُّ الْعَظِيمُ" },
+            { number: 34, arabic: "الْغَفُورُ", transliteration: "Al-Ghafur", meaning: "الغفور للذنوب", dua: "يا غفور اغفر لي", reference: "إِنَّ اللَّهَ غَفُورٌ رَحِيمٌ" },
+            { number: 35, arabic: "الشَّكُورُ", transliteration: "Ash-Shakur", meaning: "الشكور الذي يشكر عباده", dua: "يا شكور اجعلني من الشاكرين", reference: "إِنَّهُ كَانَ شَكُورًا" },
+            { number: 36, arabic: "الْعَلِيُّ", transliteration: "Al-Ali", meaning: "العلي فوق كل شيء", dua: "يا علي أعلي درجاتي", reference: "وَهُوَ الْعَلِيُّ الْعَظِيمُ" },
+            { number: 37, arabic: "الْكَبِيرُ", transliteration: "Al-Kabir", meaning: "الكبير في صفاته", dua: "يا كبير كبر في عيني", reference: "وَهُوَ الْعَلِيُّ الْكَبِيرُ" },
+            { number: 38, arabic: "الْحَفِيظُ", transliteration: "Al-Hafiz", meaning: "الحافظ لكل شيء", dua: "يا حفظ احفظني من كل سوء", reference: "وَرَبُّكَ عَلَى كُلِّ شَيْءٍ حَفِيظٌ" },
+            { number: 39, arabic: "الْمُقِيتُ", transliteration: "Al-Muqit", meaning: "المقيت الذي يرزق عباده", dua: "يا مقيت أقتن لي رزقاً حلالاً", reference: "وَكَانَ اللَّهُ عَلَى كُلِّ شَيْءٍ مُقِيتًا" },
+            { number: 40, arabic: "الْحَسِيبُ", transliteration: "Al-Hasib", meaning: "الحسيب الذي يحاسب عباده", dua: "يا حسيب حاسبني حساباً يسيراً", reference: "وَكَفَى بِاللَّهِ حَسِيبًا" },
+            { number: 41, arabic: "الْجَلِيلُ", transliteration: "Al-Jalil", meaning: "الجليل في صفاته", dua: "يا جليل جملني بحسن الخلق", reference: "رَبُّ الْعَرْشِ الْكَرِيمِ" },
+            { number: 42, arabic: "الْكَرِيمُ", transliteration: "Al-Karim", meaning: "الكريم الذي يعطي بلا حساب", dua: "يا كريم كرمني بطاعتك", reference: "رَبُّ الْعَرْشِ الْكَرِيمِ" },
+            { number: 43, arabic: "الرَّقِيبُ", transliteration: "Ar-Raqib", meaning: "الرقيب الذي يراقب عباده", dua: "يا رقيب راقبني في أحوالي", reference: "إِنَّ اللَّهَ كَانَ عَلَيْكُمْ رَقِيبًا" },
+            { number: 44, arabic: "الْمُجِيبُ", transliteration: "Al-Mujib", meaning: "المجيب لدعاء عباده", dua: "يا مجيب أجب دعائي", reference: "إِنَّ رَبِّي قَرِيبٌ مُجِيبٌ" },
+            { number: 45, arabic: "الْوَاسِعُ", transliteration: "Al-Wasi", meaning: "الواسع في رحمته وعلمه", dua: "يا واسع وسع لي في رزقي", reference: "وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ" },
+            { number: 46, arabic: "الْحَكِيمُ", transliteration: "Al-Hakim", meaning: "الحكيم في حكمه", dua: "يا حكيم علمني الحكمة", reference: "وَهُوَ الْعَلِيمُ الْحَكِيمُ" },
+            { number: 47, arabic: "الْوَدُودُ", transliteration: "Al-Wadud", meaning: "الودود الذي يحب عباده", dua: "يا ودود اجعلني من المحبين", reference: "إِنَّهُ هُوَ الْوَدُودُ" },
+            { number: 48, arabic: "الْمَجِيدُ", transliteration: "Al-Majid", meaning: "المجيد في صفاته", dua: "يا مجيد مجدني بطاعتك", reference: "ذُو الْعَرْشِ الْمَجِيدُ" },
+            { number: 49, arabic: "الْبَاعِثُ", transliteration: "Al-Ba'ith", meaning: "الباعث للخلق يوم القيامة", dua: "يا باعث ابعثني مع الصالحين", reference: "إِنَّ الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ" },
+            { number: 50, arabic: "الشَّهِيدُ", transliteration: "Ash-Shahid", meaning: "الشهيد على كل شيء", dua: "يا شهيد اشهد لي بالخير", reference: "وَكَفَى بِاللَّهِ شَهِيدًا" },
+            { number: 51, arabic: "الْحَقُّ", transliteration: "Al-Haqq", meaning: "الحق في ذاته وصفاته", dua: "يا حق حقق لي الحق", reference: "ذَلِكَ بِأَنَّ اللَّهَ هُوَ الْحَقُّ" },
+            { number: 52, arabic: "الْوَكِيلُ", transliteration: "Al-Wakil", meaning: "الوكيل الذي يتولى أمور عباده", dua: "يا وكيل توكل عليك", reference: "وَتَوَكَّلْ عَلَى اللَّهِ" },
+            { number: 53, arabic: "الْقَوِيُّ", transliteration: "Al-Qawiyy", meaning: "القوي في قدرته", dua: "يا قوي قوني على طاعتك", reference: "إِنَّ اللَّهَ هُوَ الرَّزَّاقُ ذُو الْقُوَّةِ" },
+            { number: 54, arabic: "الْمَتِينُ", transliteration: "Al-Matin", meaning: "المتين في قوته", dua: "يا متين متني على طاعتك", reference: "ذُو الْقُوَّةِ الْمَتِينُ" },
+            { number: 55, arabic: "الْوَلِيُّ", transliteration: "Al-Wali", meaning: "الولي الذي يتولى عباده", dua: "يا ولي تولني بحفظك", reference: "اللَّهُ وَلِيُّ الَّذِينَ آمَنُوا" },
+            { number: 56, arabic: "الْحَمِيدُ", transliteration: "Al-Hamid", meaning: "الحامد الذي يستحق الحمد", dua: "يا حميد اجعلني من الحامدين", reference: "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ" },
+            { number: 57, arabic: "الْمُحْصِي", transliteration: "Al-Muhsi", meaning: "المحصي لأعمال عباده", dua: "يا محصي أحصني في الصالحين", reference: "لِيَجْزِيَ اللَّهُ الصَّادِقِينَ" },
+            { number: 58, arabic: "الْمُبْدِئُ", transliteration: "Al-Mubdi", meaning: "المبدئ الذي يبدأ الخلق", dua: "يا مبدئ ابدأ لي خيراً", reference: "إِنَّهُ هُوَ يُبْدِئُ وَيُعِيدُ" },
+            { number: 59, arabic: "الْمُعِيدُ", transliteration: "Al-Mu'id", meaning: "المعيد الذي يعيد الخلق", dua: "يا معد أعد لي ما فاتني من الخير", reference: "إِنَّهُ هُوَ يُبْدِئُ وَيُعِيدُ" },
+            { number: 60, arabic: "الْمُحْيِي", transliteration: "Al-Muhyi", meaning: "المحيي الذي يحيي الموتى", dua: "يا محيي أحي قلبي", reference: "يُخْرِجُ الْحَيَّ مِنَ الْمَيِّتِ" },
+            { number: 61, arabic: "الْمُمِيتُ", transliteration: "Al-Mumit", meaning: "المميت الذي يميت الخلق", dua: "يا مميت أمت نفسي في طاعتك", reference: "يُخْرِجُ الْمَيِّتَ مِنَ الْحَيِّ" },
+            { number: 62, arabic: "الْحَيُّ", transliteration: "Al-Hayy", meaning: "الحي الذي لا يموت", dua: "يا حي أحي قلبي", reference: "اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ" },
+            { number: 63, arabic: "الْقَيُّومُ", transliteration: "Al-Qayyum", meaning: "القيوم الذي يقوم بكل شيء", dua: "يا قيوم قم بأموري", reference: "اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ" },
+            { number: 64, arabic: "الْوَاجِدُ", transliteration: "Al-Wajid", meaning: "الواجد الذي يجد ما يريد", dua: "يا واجد اجدني في رحمتك", reference: "وَجَدَكَ فَأَغْنَاكَ" },
+            { number: 65, arabic: "الْمَاجِدُ", transliteration: "Al-Majid", meaning: "الماجد في صفاته", dua: "يا ماجد مجدني بطاعتك", reference: "ذُو الْعَرْشِ الْمَجِيدُ" },
+            { number: 66, arabic: "الْوَاحِدُ", transliteration: "Al-Wahid", meaning: "الواحد في ذاته وصفاته", dua: "يا واحد وحدني في طاعتك", reference: "قُلْ هُوَ اللَّهُ أَحَدٌ" },
+            { number: 67, arabic: "الصَّمَدُ", transliteration: "As-Samad", meaning: "الصمد الذي يصمد إليه الخلق", dua: "يا صمد صمد إليك", reference: "اللَّهُ الصَّمَدُ" },
+            { number: 68, arabic: "الْقَادِرُ", transliteration: "Al-Qadir", meaning: "القادر على كل شيء", dua: "يا قادر قدرني على الخير", reference: "إِنَّ اللَّهَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ" },
+            { number: 69, arabic: "الْمُقْتَدِرُ", transliteration: "Al-Muqtadir", meaning: "المقتدر الذي يقدر على كل شيء", dua: "يا مقتدر قدرني على الخير", reference: "فِي مَقْعَدِ صِدْقٍ عِنْدَ مَلِيكٍ مُقْتَدِرٍ" },
+            { number: 70, arabic: "الْمُقَدِّمُ", transliteration: "Al-Muqaddim", meaning: "المقدم من يشاء", dua: "يا مقدم قدمني في الخير", reference: "وَيُقَدِّمُ مَنْ يَشَاءُ" },
+            { number: 71, arabic: "الْمُؤَخِّرُ", transliteration: "Al-Mu'akhkhir", meaning: "المؤخر من يشاء", dua: "يا مؤخر أخر عني الشر", reference: "وَيُؤَخِّرُ مَنْ يَشَاءُ" },
+            { number: 72, arabic: "الْأَوَّلُ", transliteration: "Al-Awwal", meaning: "الأول الذي ليس قبله شيء", dua: "يا أول اجعلني من الأولين", reference: "هُوَ الْأَوَّلُ وَالْآخِرُ" },
+            { number: 73, arabic: "الْآخِرُ", transliteration: "Al-Akhir", meaning: "الآخر الذي ليس بعده شيء", dua: "يا آخر اجعلني من الآخرين", reference: "هُوَ الْأَوَّلُ وَالْآخِرُ" },
+            { number: 74, arabic: "الظَّاهِرُ", transliteration: "Az-Zahir", meaning: "الظاهر في آياته", dua: "يا ظاهر ظهر لي الحق", reference: "هُوَ الْأَوَّلُ وَالْآخِرُ وَالظَّاهِرُ وَالْبَاطِنُ" },
+            { number: 75, arabic: "الْبَاطِنُ", transliteration: "Al-Batin", meaning: "الباطن في علمه", dua: "يا باطن أسر لي الخير", reference: "هُوَ الْأَوَّلُ وَالْآخِرُ وَالظَّاهِرُ وَالْبَاطِنُ" },
+            { number: 76, arabic: "الْوَالِي", transliteration: "Al-Wali", meaning: "الوالي الذي يتولى أمور عباده", dua: "ذا ولي تولني بحفظك", reference: "اللَّهُ وَلِيُّ الَّذِينَ آمَنُوا" },
+            { number: 77, arabic: "الْمُتَعَالِي", transliteration: "Al-Muta'ali", meaning: "المتعالي عن كل نقص", dua: "يا متعال علّني بطاعتك", reference: "الْعَلِيُّ الْعَظِيمُ" },
+            { number: 78, arabic: "الْبَرُّ", transliteration: "Al-Barr", meaning: "البر الذي يطعم عباده", dua: "يا بر بارك لي في رزقي", reference: "إِنَّهُ كَانَ بِكُلِّ شَيْءٍ بَرًّا" },
+            { number: 79, arabic: "التَّوَّابُ", transliteration: "At-Tawwab", meaning: "التواب الذي يتوب على عباده", dua: "يا تائب تب عليّ", reference: "إِنَّ اللَّهَ يُحِبُّ التَّوَّابِينَ" },
+            { number: 80, arabic: "الْمُنْتَقِمُ", transliteration: "Al-Muntaqim", meaning: "المنتقم من أعدائه", dua: "يا منتقم انتقم من أعدائي", reference: "إِنَّا مِنَ الْمُجْرِمِينَ مُنْتَقِمُونَ" },
+            { number: 81, arabic: "الْعَفُوُّ", transliteration: "Al-Afuw", meaning: "العفو الذي يعفو عن الذنوب", dua: "يا عفو اعف عني", reference: "إِنَّ اللَّهَ لَعَفُوٌّ غَفُورٌ" },
+            { number: 82, arabic: "الرَّءُوفُ", transliteration: "Ar-Ra'uf", meaning: "الرؤوف بعباده", dua: "يا رؤوف ارأف بي", reference: "إِنَّ اللَّهَ بِالنَّاسِ لَرَءُوفٌ رَحِيمٌ" },
+            { number: 83, arabic: "مَالِكُ الْمُلْكِ", transliteration: "Malik-ul-Mulk", meaning: "مالك الملك كله", dua: "يا مالك الملك مكنني في الجنة", reference: "مَالِكِ يَوْمِ الدِّينِ" },
+            { number: 84, arabic: "ذُو الْجَلَالِ وَالْإِكْرَامِ", transliteration: "Dhul-Jalali wal-Ikram", meaning: "ذي الجلال والإكرام", dua: "يا ذا الجلال والإكرام أكرمني", reference: "ذُو الْجَلَالِ وَالْإِكْرَامِ" },
+            { number: 85, arabic: "الْمُقْسِطُ", transliteration: "Al-Muqsit", meaning: "المقسط في حكمه", dua: "يا مقسط اقسط لي في حكمي", reference: "وَإِنَّ اللَّهَ لَهُوَ الْمُقْسِطُ" },
+            { number: 86, arabic: "الْجَامِعُ", transliteration: "Al-Jami", meaning: "الجامع لكل شيء", dua: "يا جامع اجمع لي الخير", reference: "إِنَّ رَبَّكَ يَجْمَعُ النَّاسَ" },
+            { number: 87, arabic: "الْغَنِيُّ", transliteration: "Al-Ghani", meaning: "الغني عن كل شيء", dua: "يا غني أغنني بحلالك عن حرامك", reference: "وَاللَّهُ الْغَنِيُّ وَأَنْتُمُ الْفُقَرَاءُ" },
+            { number: 88, arabic: "الْمُغْنِي", transliteration: "Al-Mughni", meaning: "المغني لعباده", dua: "يا مغن أغنني بحلالك", reference: "وَأَغْنَاكُمْ مِنْ بَعْدِ فَقْرٍ" },
+            { number: 89, arabic: "الْمَانِعُ", transliteration: "Al-Mani", meaning: "المانع لما يشاء", dua: "يا مانع امنع عني كل سوء", reference: "قُلْ أَعُوذُ بِرَبِّ النَّاسِ" },
+            { number: 90, arabic: "الضَّارُّ", transliteration: "Ad-Darr", meaning: "الضار لمن يشاء", dua: "يا ضار لا تضرني", reference: "النَّاصِرُ" },
+            { number: 91, arabic: "النَّافِعُ", transliteration: "An-Nafi", meaning: "النافع لمن يشاء", dua: "يا نافع نفعني", reference: "النَّاصِرُ" },
+            { number: 92, arabic: "النُّورُ", transliteration: "An-Nur", meaning: "النور الذي يضيء للخلق", dua: "يا نور أنر لي دربي", reference: "اللَّهُ نُورُ السَّمَاوَاتِ وَالْأَرْضِ" },
+            { number: 93, arabic: "الْهَادِي", transliteration: "Al-Hadi", meaning: "الهادي إلى الصراط المستقيم", dua: "يا هادي اهدني سواء السبيل", reference: "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ" },
+            { number: 94, arabic: "الْبَدِيعُ", transliteration: "Al-Badi", meaning: "البديع في خلقه", dua: "يا بديع ابتدع لي خيراً", reference: "بَدِيعُ السَّمَاوَاتِ وَالْأَرْضِ" },
+            { number: 95, arabic: "الْبَاقِي", transliteration: "Al-Baqi", meaning: "الباقي الذي لا يفنى", dua: "يا باقي أبق لي حسناتي", reference: "كُلُّ شَيْءٍ هَالِكٌ إِلَّا وَجْهَهُ" },
+            { number: 96, arabic: "الْوَارِثُ", transliteration: "Al-Warith", meaning: "الوارث لكل شيء", dosage: "يا وارث ورثني الجنة", reference: "وَنَحْنُ نَرِثُ الْأَرْضَ" },
+            { number: 97, arabic: "الرَّشِيدُ", transliteration: "Ar-Rashid", meaning: "الرشيد في حكمه", dua: "يا رشيد ارشدني", reference: "وَمَا رَبُّكَ بِغَافِلٍ عَمَّا تَعْمَلُونَ" },
+            { number: 98, arabic: "الصَّبُورُ", transliteration: "As-Sabur", meaning: "الصبور على عباده", dua: "يا صبور صبرني على طاعتك", reference: "إِنَّ اللَّهَ صَبُورٌ" },
+            { number: 99, arabic: "الْمَلِكُ", transliteration: "Al-Malik", meaning: "الملك الحقيقي", dua: "يا مالك مكنني في الجنة", reference: "مَالِكِ يَوْمِ الدِّينِ" }
+        ];
+
+        let memorizedNames = JSON.parse(localStorage.getItem('memorizedNames')) || [];
+
+        // Initialize
+        window.onload = function() {
+            renderNames(namesOfAllah);
+            showTodayName();
+            updateStats();
+        };
+
+        // Render names
+        function renderNames(names) {
+            const grid = document.getElementById('namesGrid');
+            grid.innerHTML = '';
+            
+            names.forEach(name => {
+                const card = document.createElement('div');
+                card.className = 'name-card';
+                if (memorizedNames.includes(name.number)) {
+                    card.classList.add('memorized');
+                }
+                
+                card.innerHTML = `
+                    <div class="number-badge">${name.number}</div>
+                    <div class="arabic">${name.arabic}</div>
+                    <div class="transliteration">${name.transliteration}</div>
+                    <div class="meaning">${name.meaning}</div>
+                    <div class="actions">
+                        <button class="action-btn" onclick="showDetails(${name.number})">التفاصيل</button>
+                        <button class="action-btn ${memorizedNames.includes(name.number) ? 'memorized' : ''}" onclick="toggleMemorize(${name.number})">
+                            ${memorizedNames.includes(name.number) ? '✓ محفوظ' : 'حفظ'}
+                        </button>
+                    </div>
+                `;
+                
+                card.onclick = (e) => {
+                    if (!e.target.classList.contains('action-btn')) {
+                        showDetails(name.number);
+                    }
+                };
+                
+                grid.appendChild(card);
+            });
+        }
+
+        // Show today's name
+        function showTodayName() {
+            const dayOfYear = Math.floor((new Date() - new Date(new Date().getFullYear(), 0, 0)) / (1000 * 60 * 60 * 24));
+            const todayIndex = (dayOfYear - 1) % 99;
+            const todayName = namesOfAllah[todayIndex];
+            
+            document.getElementById('todayName').textContent = todayName.arabic;
+            document.getElementById('todayMeaning').textContent = todayName.meaning;
+        }
+
+        // Search names
+        function searchNames() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = namesOfAllah.filter(name => 
+                name.arabic.includes(query) ||
+                name.transliteration.toLowerCase().includes(query) ||
+                name.meaning.includes(query)
+            );
+            renderNames(filtered);
+        }
+
+        // Show details
+        function showDetails(number) {
+            const name = namesOfAllah.find(n => n.number === number);
+            if (!name) return;
+            
+            document.getElementById('modalTitle').textContent = `الاسم ${name.number}`;
+            document.getElementById('modalName').textContent = name.arabic;
+            document.getElementById('modalMeaning').textContent = name.meaning;
+            document.getElementById('modalDua').textContent = name.dua;
+            document.getElementById('modalReference').textContent = name.reference;
+            
+            document.getElementById('modal').classList.add('show');
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('modal').classList.remove('show');
+        }
+
+        // Toggle memorize
+        function toggleMemorize(number) {
+            const index = memorizedNames.indexOf(number);
+            if (index > -1) {
+                memorizedNames.splice(index, 1);
+            } else {
+                memorizedNames.push(number);
+            }
+            
+            localStorage.setItem('memorizedNames', JSON.stringify(memorizedNames));
+            renderNames(namesOfAllah);
+            updateStats();
+        }
+
+        // Update stats
+        function updateStats() {
+            const count = memorizedNames.length;
+            const percentage = (count / 99) * 100;
+            
+            document.getElementById('memorizedCount').textContent = count;
+            document.getElementById('progressFill').style.width = `${percentage}%`;
+        }
+
+        // Close modal on outside click
+        document.getElementById('modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Close modal on escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Share name
+        function shareName(platform) {
+            const name = document.getElementById('modalName').textContent;
+            const meaning = document.getElementById('modalMeaning').textContent;
+            const dua = document.getElementById('modalDua').textContent;
+            
+            const shareText = `اسم من أسماء الله الحسنى: ${name}\nالمعنى: ${meaning}\nالدعاء: ${dua}`;
+            
+            if (platform === 'twitter') {
+                window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`, '_blank');
+            } else if (platform === 'facebook') {
+                window.open(`https://www.facebook.com/sharer/sharer.php?quote=${encodeURIComponent(shareText)}`, '_blank');
+            } else if (platform === 'whatsapp') {
+                window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, '_blank');
+            } else if (platform === 'copy') {
+                navigator.clipboard.writeText(shareText).then(() => {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'تم نسخ النص بنجاح',
+                        toast: true,
+                        position: 'top-end',
+                        showConfirmButton: false,
+                        timer: 2000,
+                        timerProgressBar: true,
+                        background: '#0f180f',
+                        color: '#d4c5a0'
+                    });
+                });
+            }
+        }
+    </script>
+</body>
+</html>

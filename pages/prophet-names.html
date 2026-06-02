@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اسماء الانبياء</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .names-section {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .names-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .names-header h1 {
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+        .prophet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        .prophet-card {
+            background: rgba(26, 92, 42, 0.1);
+            border: 2px solid var(--gold);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .prophet-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(201, 168, 76, 0.3);
+        }
+        .prophet-card .name {
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+        .prophet-card .title {
+            font-size: 1rem;
+            color: rgba(201, 168, 76, 0.7);
+            margin-bottom: 15px;
+        }
+        .prophet-card .description {
+            font-size: 0.95rem;
+            color: rgba(201, 168, 76, 0.6);
+            line-height: 1.6;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 30px;
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+            z-index: 1000;
+            position: relative;
+            cursor: pointer;
+        }
+        .back-link:hover {
+            color: #D4AF37;
+            text-decoration: underline;
+        }
+        .special-card {
+            background: rgba(201, 168, 76, 0.15);
+            border: 3px solid var(--gold);
+        }
+    </style>
+</head>
+<body>
+    <div class="islamic-background"></div>
+    
+    <div class="names-section">
+        <a href="../index.html" class="back-link">← العودة للرئيسية</a>
+        
+        <div class="names-header">
+            <h1>اسماء الانبياء</h1>
+            <p class="subtitle">تعرف على أنبياء الله ورسله الكرام</p>
+        </div>
+
+        <div class="story-card" style="margin-bottom: 40px;">
+            <h2 style="color: var(--gold); text-align: center;">عدد الأنبياء والرسل</h2>
+            <p class="lesson" style="text-align: center;">
+                ذكر الله في القرآن أن عدد الأنبياء والرسل كثير، واختلف العلماء في عددهم. أرجح الأقوال أن عدد الأنبياء 124 ألف نبي، وعدد الرسل منهم 313 رسولاً.
+            </p>
+            <div class="verse" style="text-align: center;">
+                ﴿وَرُسُلًا قَدْ فَصَلْنَاهُم مِّن قَبْلِ وَرُسُلًا لَّمْ نَقْصُصْهُمْ عَلَيْكَ ۗ وَكَلَّمَ اللَّهُ مُوسَىٰ تَكْلِيمًا﴾
+            </div>
+        </div>
+
+        <div class="prophet-grid">
+            <div class="prophet-card special-card">
+                <div class="name">محمد ﷺ</div>
+                <div class="title">خاتم الأنبياء والمرسلين</div>
+                <div class="description">أُرسل للبشرية كافة، نزل عليه القرآن، ختم الله به النبوة</div>
+            </div>
+
+            <div class="prophet-card">
+                <div class="name">آدم عليه السلام</div>
+                <div class="title">أول البشر</div>
+                <div class="description">أبو البشر، خُلق من طين، أسكن الله الجنة هو وزوجته</div>
+            </div>
+
+            <div class="prophet-card">
+                <div class="name">إدريس عليه السلام</div>
+                <div class="title">أول من خط بالقلم</div>
+                <div class="description">رفعه الله مكاناً علياً، كان نبياً ورسولاً</div>
+            </div>
+
+            <div class="prophet-card">
+                <div class="name">نوح عليه السلام</div>
+                <div class="title">أول الرسل</div>
+                <div class="description">دعا قومه 950 سنة، بنى السفينة، أنجاه الله من الطوفان</div>
+            </div>
+
+            <div class="prophet-card">
+                <div class="name">هود عليه السلام</div>
+                <div class="title">إلى عاد</div>
+                <div class="description">أُرسل إلى قوم عاد في اليمن، دعاهم لعبادة الله</div>
+            </div>
+
+            <div class="prophet-card">
+                <div class="name">صالح عليه السلام</div>
+                <div class="title">إلى ثمود</div>
+                <div class="description">أُرسل إلى قوم ثمود، أظهر لهم معجزة الناقة</div>
+            </div>
+
+            <div class="prophet-card">
+                <div class="name">إبراهيم عليه السلام</div>
+                <div class="title">أبي الأنبياء</div>
+                <div class="description">باني الكعبة، أُلقي في النار فجعلها الله برداً وسلاماً</div>
+            </div>
+
+            <div class="prophet-card">
+                <div class="name">لوط عليه السلام</div>
+                <div class="title">إلى قوم سدوم</div>
+                <div class="description">دعا قومه للتوبة من الفاحشة، أنجاه الله وأهله</div>
+            </div>
+
+            <div class="prophet-card">
+                <div class="name">إسماعيل عليه السلام</div>
+                <div class="title">ابن إبراهيم</div>
+                <div class="description">ذبيح الله، ساعد أباه في بناء الكعبة</div>
+            </div>
+
+            <div class="prophet-card">
+                <div class="name">إسحاق عليه السلام</div>
+                <div class="title">ابن إبراهيم</div>
+                <div class="description">وُلد لكبر سارة، من ذريته يعقوب ويوسف</div>
+            </div>
+
+            <div class="prophet-card">
+                <div class="name">يعقوب عليه السلام</div>
+                <div class="title">إسرائيل</div>
+                <div class="description">أب يوسف وإخوته، عاش حياة مليئة بالابتلاء والصبر</div>
+            </div>
+
+            <div class="prophet-card">
+                <div class="name">يوسف عليه السلام</div>
+                <div class="title">صاحب الحسن</div>
+                <div class="description">أُلقي في الجب، صبر على الظلم، أصبح وزيراً في مصر</div>
+            </div>
+
+            <div class="prophet-card">
+                <div class="name">أيوب عليه السلام</div>
+                <div class="title">صاحب الصبر</div>
+                <div class="description">ابتُلي في ماله وولده وصحته، صبر فشفاه الله</div>
+            </div>
+
+            <div class="prophet-card">
+                <div class="name">شعيب عليه السلام</div>
+                <div class="title">خطيب الأنبياء</div>
+                <div class="description">أُرسل إلى مدين، دعا قومه للعدل في المعاملات</div>
+            </div>
+
+            <div class="prophet-card">
+                <div class="name">موسى عليه السلام</div>
+                <div class="title">كليم الله</div>
+                <div class="description">كلمه الله، أنجى بني إسرائيل من فرعون</div>
+            </div>
+
+            <div class="prophet-card">
+                <div class="name">هارون عليه السلام</div>
+                <div class="title">أخو موسى</div>
+                <div class="description">ساعده في دعوة فرعون، كان وزيراً له</div>
+            </div>
+
+            <div class="prophet-card">
+                <div class="name">داود عليه السلام</div>
+                <div class="title">ملك إسرائيل</div>
+                <div class="description">أُعطي ملكاً وحكمة، زبور، وآتاه الله علماً</div>
+            </div>
+
+            <div class="prophet-card">
+                <div class="name">سليمان عليه السلام</div>
+                <div class="title">ابن داود</div>
+                <div class="description">ملك عظيم، سخر له الله الريح والجن والطير</div>
+            </div>
+
+            <div class="prophet-card">
+                <div class="name">إلياس عليه السلام</div>
+                <div class="title">إلى بني إسرائيل</div>
+                <div class="description">دعا قومه لعبادة الله، رفعه الله إلى السماء</div>
+            </div>
+
+            <div class="prophet-card">
+                <div class="name">اليسع عليه السلام</div>
+                <div class="title">خليفة إلياس</div>
+                <div class="description">ورث علم إلياس، أُرسل إلى بني إسرائيل</div>
+            </div>
+
+            <div class="prophet-card">
+                <div class="name">يونس عليه السلام</div>
+                <div class="title">صاحب الحوت</div>
+                <div class="description">ابتلعه الحوت، دعا قومه للتوبة، نجاه الله</div>
+            </div>
+
+            <div class="prophet-card">
+                <div class="name">زكريا عليه السلام</div>
+                <div class="title">أب يحيى</div>
+                <div class="description">كفل مريم، دعا الله بولد فوهب له يحيى</div>
+            </div>
+
+            <div class="prophet-card">
+                <div class="name">يحيى عليه السلام</div>
+                <div class="title">ابن زكريا</div>
+                <div class="description">وُلد لكبر أبويه، كان تقياً زاهداً</div>
+            </div>
+
+            <div class="prophet-card">
+                <div class="name">عيسى عليه السلام</div>
+                <div class="title">روح الله</div>
+                <div class="description">خُلق بكلمة كن، أُعطي معجزات كثيرة، رفعه الله</div>
+            </div>
+        </div>
+
+        <div style="margin-top: 50px; text-align: center;">
+            <p style="color: rgba(201, 168, 76, 0.7);">
+                المصادر: <a href="https://quran.com" target="_blank" style="color: var(--gold);">القرآن الكريم</a> | 
+                <a href="https://islamqa.info" target="_blank" style="color: var(--gold);">IslamQA</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

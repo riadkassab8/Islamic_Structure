@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>القرآن والأذكار</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/theme.css">
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="../manifest.json">
+
+    <!-- Theme Manager -->
+    <script src="../src/theme.js"></script>
+
+    <style>
+        :root {
+            --bg-main: #0a0f0a;
+            --bg-card: #0f180f;
+            --bg-card-hover: #121a12;
+            --bg-icon: #0a150a;
+            --color-gold: #c9a84c;
+            --color-gold-dim: #c9a84c55;
+            --color-gold-faint: #c9a84c08;
+            --color-border: #1e2e1e;
+            --color-border-hover: #2a3d2a;
+            --color-text: #d4c5a0;
+            --color-text-muted: #4a5e4a;
+            --color-section-label: #3a4e3a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg-main);
+            font-family: Cairo, sans-serif;
+            min-height: 100vh;
+            direction: rtl;
+        }
+
+        /* Salah Bar */
+        #salah-bar {
+            background: #0a150a;
+            color: #c9a84c;
+            text-align: center;
+            padding: 10px;
+            font-family: Amiri;
+            font-size: 1rem;
+            border-bottom: 1px solid #c9a84c33;
+            transition: opacity 0.8s ease;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 2rem 1rem 1.5rem;
+        }
+
+        .ornament-line {
+            color: var(--color-gold);
+            letter-spacing: 8px;
+            opacity: 0.6;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header h1 {
+            font-family: Amiri;
+            font-size: 2.2rem;
+            color: var(--color-gold);
+            margin: 0.5rem 0;
+        }
+
+        header p {
+            color: #6b7c6b;
+            font-size: 0.9rem;
+            font-family: Cairo;
+        }
+
+        /* Decorative Divider */
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 1.5rem auto;
+            max-width: 400px;
+        }
+
+        .divider-line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #c9a84c44, transparent);
+        }
+
+        .divider-diamond {
+            width: 8px;
+            height: 8px;
+            background: var(--color-gold);
+            transform: rotate(45deg);
+            margin: 0 1rem;
+        }
+
+        /* Section Labels */
+        .section-label {
+            text-align: center;
+            color: var(--color-section-label);
+            font-size: 0.75rem;
+            letter-spacing: 4px;
+            margin: 1.8rem 0 1.2rem;
+            font-family: Cairo, sans-serif;
+            text-transform: uppercase;
+        }
+
+        /* Card Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Card */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: 16px;
+            padding: 1.4rem 1rem 1.2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at top center, var(--color-gold-faint), transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .card:hover {
+            border-color: var(--color-gold-dim);
+            transform: translateY(-3px);
+            background: var(--bg-card-hover);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        /* Card Icon */
+        .card-icon {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 0.8rem;
+            background: var(--bg-icon);
+            border: 1px solid var(--color-border-hover);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        /* Card Title */
+        .card-title {
+            font-family: Amiri;
+            font-size: 1rem;
+            color: var(--color-text);
+            margin-bottom: 0.3rem;
+        }
+
+        /* Card Subtitle */
+        .card-subtitle {
+            font-size: 0.72rem;
+            color: var(--color-text-muted);
+            font-family: Cairo;
+        }
+
+        /* Badge */
+        .badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #c9a84c22;
+            color: #c9a84c;
+            font-size: 10px;
+            padding: 2px 8px;
+            border-radius: 20px;
+            border: 1px solid #c9a84c33;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            color: #3a4e3a;
+            font-size: 0.8rem;
+            padding: 1.5rem;
+            font-family: Cairo;
+            margin-top: 2rem;
+        }
+
+        /* Developer Section */
+        .developer-section {
+            max-width: 700px;
+            margin: 3rem auto 2rem;
+            padding: 0 1.5rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .developer-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .developer-card {
+            background: rgba(15, 24, 15, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(201, 168, 76, 0.15);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .developer-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at top center, rgba(201, 168, 76, 0.06), transparent 60%);
+            pointer-events: none;
+        }
+
+        .developer-card:hover {
+            border-color: rgba(201, 168, 76, 0.3);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(201, 168, 76, 0.1);
+        }
+
+        .developer-title {
+            font-family: Amiri;
+            font-size: 1.4rem;
+            color: var(--color-gold);
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .developer-description {
+            font-family: Cairo;
+            font-size: 0.95rem;
+            color: var(--color-text-muted);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .developer-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, rgba(201, 168, 76, 0.15), rgba(201, 168, 76, 0.08));
+            border: 1px solid rgba(201, 168, 76, 0.3);
+            color: var(--color-gold);
+            padding: 14px 32px;
+            border-radius: 12px;
+            font-family: Cairo;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .developer-btn:hover {
+            background: linear-gradient(135deg, rgba(201, 168, 76, 0.25), rgba(201, 168, 76, 0.15));
+            border-color: rgba(201, 168, 76, 0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(201, 168, 76, 0.2);
+        }
+
+        .developer-btn-icon {
+            font-size: 1.1rem;
+        }
+
+        .developer-btn-external {
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+
+        .developer-subtext {
+            font-family: Cairo;
+            font-size: 0.8rem;
+            color: rgba(201, 168, 76, 0.5);
+            margin-top: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .developer-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 2rem auto 1.5rem;
+            max-width: 300px;
+        }
+
+        .developer-divider-line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(201, 168, 76, 0.3), transparent);
+        }
+
+        .developer-divider-star {
+            width: 6px;
+            height: 6px;
+            background: var(--color-gold);
+            transform: rotate(45deg);
+            margin: 0 1rem;
+            opacity: 0.6;
+        }
+
+        /* Main Loader */
+        .main-loader {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #060A06;
+            direction: rtl;
+            font-family: 'Amiri', serif;
+        }
+
+        .loader-bg {
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,168,76,0.08) 0%, transparent 70%),
+                radial-gradient(ellipse 60% 40% at 20% 100%, rgba(26,92,42,0.15) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 40% at 80% 100%, rgba(26,92,42,0.1) 0%, transparent 60%);
+        }
+
+        .loader-particles {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: rgba(201,168,76,0.6);
+            border-radius: 50%;
+            animation: floatParticle linear infinite;
+        }
+
+        @keyframes floatParticle {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-20px) scale(1); opacity: 0; }
+        }
+
+        .loader-content {
+            position: relative;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            padding: 40px;
+            max-width: 600px;
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .loader-bismillah {
+            font-family: 'Scheherazade New', serif;
+            font-size: 2.2rem;
+            color: #C9A84C;
+            text-shadow: 0 0 30px rgba(201,168,76,0.4);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { text-shadow: 0 0 20px rgba(201,168,76,0.3); }
+            50% { text-shadow: 0 0 50px rgba(201,168,76,0.7); }
+        }
+
+        .loader-divider {
+            width: 200px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #C9A84C, transparent);
+        }
+
+        .loader-ayah {
+            font-family: 'Scheherazade New', serif;
+            font-size: 1.6rem;
+            color: rgba(201,168,76,0.9);
+            line-height: 2;
+            animation: fadeInUp 1.2s ease 0.3s both;
+        }
+
+        .loader-ayah-ref {
+            font-size: 0.95rem;
+            color: rgba(201,168,76,0.5);
+            animation: fadeInUp 1.2s ease 0.5s both;
+        }
+
+        .loader-salah {
+            font-size: 1.3rem;
+            color: rgba(201,168,76,0.85);
+            animation: fadeInUp 1.2s ease 0.7s both;
+        }
+
+        .loader-dua {
+            font-size: 1rem;
+            color: rgba(201,168,76,0.5);
+            font-style: italic;
+            animation: fadeInUp 1.2s ease 0.9s both;
+        }
+
+        .loader-bar-wrapper {
+            width: 280px;
+            height: 3px;
+            background: rgba(201,168,76,0.15);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .loader-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #8B6914, #C9A84C, #F0D080, #C9A84C);
+            background-size: 200% 100%;
+            border-radius: 10px;
+            animation: loadProgress 2.5s ease forwards, shimmer 1.5s linear infinite;
+        }
+
+        @keyframes loadProgress {
+            0% { width: 0%; }
+            60% { width: 80%; }
+            100% { width: 100%; }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .loader-hint {
+            font-size: 0.85rem;
+            color: rgba(201,168,76,0.35);
+            letter-spacing: 2px;
+            animation: fadeInUp 1.2s ease 1.1s both;
+        }
+
+        .main-loader.fade-out {
+            animation: loaderFadeOut 0.8s ease forwards;
+        }
+
+        @keyframes loaderFadeOut {
+            to { opacity: 0; pointer-events: none; }
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.75rem;
+            }
+            header h1 {
+                font-size: 1.7rem;
+            }
+            .card {
+                padding: 1rem 0.75rem;
+            }
+            .card-icon {
+                width: 46px;
+                height: 46px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Loader -->
+    <div class="main-loader" id="mainLoader">
+        <div class="loader-bg"></div>
+        <div class="loader-particles" id="particles"></div>
+        
+        <div class="loader-content">
+            <div class="loader-bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+            
+            <div class="loader-divider"></div>
+            
+            <div class="loader-ayah">
+                ﴿ إِنَّ هَٰذَا الْقُرْآنَ يَهْدِي لِلَّتِي هِيَ أَقْوَمُ ﴾
+            </div>
+            <div class="loader-ayah-ref">سورة الإسراء - الآية ٩</div>
+            
+            <div class="loader-divider"></div>
+            
+            <div class="loader-salah">
+                اللهم صلِّ وسلم على نبينا محمد ﷺ
+            </div>
+            
+            <div class="loader-dua">
+                اللهم اجعل هذا الموقع نوراً وهدايةً لكل من زاره
+            </div>
+
+            <div class="loader-bar-wrapper">
+                <div class="loader-bar" id="loaderBar"></div>
+            </div>
+            
+            <div class="loader-hint">جاري تحميل الموقع...</div>
+        </div>
+    </div>
+
+    <!-- Salah Bar -->
+    <div id="salah-bar">اللهم صلِّ وسلم على نبينا محمد ﷺ</div>
+
+    <!-- Header -->
+    <header>
+        <div class="ornament-line">✦ ✦ ✦</div>
+        <h1>القرآن والأذكار</h1>
+        <p>موقع إسلامي شامل</p>
+    </header>
+
+    <!-- Decorative Divider -->
+    <div class="divider">
+        <div class="divider-line"></div>
+        <div class="divider-diamond"></div>
+        <div class="divider-line"></div>
+    </div>
+
+    <!-- Section 1: الأساسيات -->
+    <div class="section-label">★ الأساسيات</div>
+    <div class="grid">
+        <a href="quran-reader.html" class="card">
+            <div class="card-icon">📖</div>
+            <div class="card-title">القرآن الكريم</div>
+            <div class="card-subtitle">قراءة سلسة بواجهة فاخرة</div>
+        </a>
+        <a href="duas.html" class="card">
+            <div class="card-icon">🤲</div>
+            <div class="card-title">الأدعية</div>
+            <div class="card-subtitle">أدعية من القرآن والسنة</div>
+        </a>
+        <a href="athkar.html" class="card">
+            <div class="card-icon">📿</div>
+            <div class="card-title">الأذكار</div>
+            <div class="card-subtitle">أذكار الصباح والمساء</div>
+        </a>
+        <a href="prayer.html" class="card">
+            <div class="card-icon">🕌</div>
+            <div class="card-title">الصلاة</div>
+            <div class="card-subtitle">دليل الصلاة</div>
+        </a>
+        <a href="tasbih.html" class="card">
+            <div class="badge">مباشر</div>
+            <div class="card-icon">📱</div>
+            <div class="card-title">السبحة الإلكترونية</div>
+            <div class="card-subtitle">ذكر متجدد</div>
+        </a>
+        <a href="qibla.html" class="card">
+            <div class="card-icon">🧭</div>
+            <div class="card-title">القبلة</div>
+            <div class="card-subtitle">اتجاه القبلة</div>
+        </a>
+    </div>
+
+    <!-- Section 2: علم وثقافة -->
+    <div class="section-label">★ علم وثقافة</div>
+    <div class="grid">
+        <a href="asma-allah.html" class="card">
+            <div class="card-icon">💛</div>
+            <div class="card-title">أسماء الله الحسنى</div>
+            <div class="card-subtitle">٩٩ اسم مع المعاني</div>
+        </a>
+        <a href="calendar.html" class="card">
+            <div class="card-icon">📅</div>
+            <div class="card-title">التقويم الهجري</div>
+            <div class="card-subtitle">تحويل التواريخ</div>
+        </a>
+        <a href="zakat.html" class="card">
+            <div class="card-icon">💰</div>
+            <div class="card-title">حاسبة الزكاة</div>
+            <div class="card-subtitle">احسب زكاتك بدقة</div>
+        </a>
+        <a href="nawawi-40.html" class="card">
+            <div class="card-icon">📚</div>
+            <div class="card-title">الأربعون النووية</div>
+            <div class="card-subtitle">أحاديث مختارة</div>
+        </a>
+        <a href="prophet-biography.html" class="card">
+            <div class="card-icon">🌙</div>
+            <div class="card-title">سيرة النبي ﷺ</div>
+            <div class="card-subtitle">السيرة النبوية الشريفة</div>
+        </a>
+        <a href="prophet-stories.html" class="card">
+            <div class="card-icon">⭐</div>
+            <div class="card-title">الأنبياء الكرام</div>
+            <div class="card-subtitle">قصص وعبر وأحداث</div>
+        </a>
+    </div>
+
+    <!-- Section 3: تطوير الذات -->
+    <div class="section-label">★ تطوير الذات</div>
+    <div class="grid">
+        <a href="routine-tracker.html" class="card">
+            <div class="card-icon">✅</div>
+            <div class="card-title">متتبع الروتين</div>
+            <div class="card-subtitle">تتبع عباداتك اليومية</div>
+        </a>
+        <a href="aqeedah.html" class="card">
+            <div class="card-icon">🕊️</div>
+            <div class="card-title">العقيدة</div>
+            <div class="card-subtitle">أركان الإيمان</div>
+        </a>
+        <a href="islamic-art.html" class="card">
+            <div class="card-icon">🎨</div>
+            <div class="card-title">الفن الإسلامي</div>
+            <div class="card-subtitle">معرض الزخارف</div>
+        </a>
+    </div>
+
+    <!-- Closing Divider -->
+    <div class="divider">
+        <div class="divider-line"></div>
+        <div class="divider-diamond"></div>
+        <div class="divider-line"></div>
+    </div>
+
+    <!-- Developer Section -->
+    <div class="developer-section" id="developerSection">
+        <div class="developer-card">
+            <div class="developer-title">✨ تم تطوير هذا الموقع بواسطة</div>
+            <div class="developer-description">
+                إذا كنت ترغب في الاطلاع على المزيد من المشاريع وأعمال تطوير الويب الحديثة، يمكنك زيارة الملف الشخصي الخاص بالمطور.
+            </div>
+            <a href="https://new-portfolio-site-h2gw.vercel.app/" target="_blank" rel="noopener noreferrer" class="developer-btn">
+                <span class="developer-btn-icon">👨‍💻</span>
+                <span>Profile</span>
+                <span class="developer-btn-external">↗</span>
+            </a>
+            <div class="developer-subtext">لمزيد من الأعمال والتصاميم الاحترافية</div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">متنساش تدعيلي 🤍</footer>
+
+    <script>
+        // Check if this is the first load in this session
+        const hasShownLoader = sessionStorage.getItem('loaderShown');
+
+        if (!hasShownLoader) {
+            // First load - show loader and create particles
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 25; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.style.cssText = `
+                    left: ${Math.random() * 100}%;
+                    width: ${Math.random() * 3 + 1}px;
+                    height: ${Math.random() * 3 + 1}px;
+                    animation-duration: ${Math.random() * 8 + 6}s;
+                    animation-delay: ${Math.random() * 5}s;
+                    opacity: ${Math.random() * 0.6 + 0.2};
+                `;
+                particlesContainer.appendChild(p);
+            }
+
+            // Hide loader after 3s and mark as shown
+            setTimeout(() => {
+                const loader = document.getElementById('mainLoader');
+                loader.classList.add('fade-out');
+                setTimeout(() => {
+                    loader.remove();
+                    sessionStorage.setItem('loaderShown', 'true');
+                }, 800);
+            }, 3000);
+        } else {
+            // Not first load - immediately remove loader
+            const loader = document.getElementById('mainLoader');
+            if (loader) {
+                loader.remove();
+            }
+        }
+
+        // Fade out salah bar after 5 seconds
+        setTimeout(() => {
+            document.getElementById('salah-bar').style.opacity = '0';
+            setTimeout(() => document.getElementById('salah-bar').style.display = 'none', 800);
+        }, 5000);
+
+        // Developer section fade-up animation on scroll
+        const developerSection = document.getElementById('developerSection');
+        if (developerSection) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+            observer.observe(developerSection);
+        }
+    </script>
+    <script src="../js/theme.js"></script>
+</body>
+</html>

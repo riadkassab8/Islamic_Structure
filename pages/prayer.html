@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الصلاة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        .prayer-section {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .prayer-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .prayer-header h1 {
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+        .prayer-times {
+            background: rgba(26, 92, 42, 0.15);
+            border: 2px solid var(--gold);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+        .prayer-times h2 {
+            color: var(--gold);
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+        .prayer-times-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+        }
+        .prayer-time-card {
+            background: rgba(201, 168, 76, 0.1);
+            border: 2px solid var(--gold);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .prayer-time-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(201, 168, 76, 0.3);
+        }
+        .prayer-time-card.active {
+            background: rgba(201, 168, 76, 0.3);
+            box-shadow: 0 0 20px rgba(201, 168, 76, 0.5);
+        }
+        .prayer-time-card h3 {
+            color: var(--gold);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        .prayer-time-card .time {
+            color: rgba(201, 168, 76, 0.9);
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        .prayer-time-card .countdown {
+            color: rgba(201, 168, 76, 0.6);
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+        .location-input {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .location-input input {
+            background: rgba(26, 92, 42, 0.2);
+            border: 2px solid var(--gold);
+            border-radius: 10px;
+            padding: 15px 20px;
+            color: var(--gold);
+            font-size: 1.1rem;
+            font-family: 'Amiri', serif;
+            width: 300px;
+        }
+        .location-input button {
+            background: rgba(201, 168, 76, 0.2);
+            border: 2px solid var(--gold);
+            border-radius: 10px;
+            padding: 15px 25px;
+            color: var(--gold);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            font-family: 'Amiri', serif;
+            margin-right: 10px;
+        }
+        .location-input button:hover {
+            background: rgba(201, 168, 76, 0.4);
+        }
+        .prayer-card {
+            background: rgba(26, 92, 42, 0.1);
+            border: 2px solid var(--gold);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .prayer-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(201, 168, 76, 0.3);
+        }
+        .prayer-card h2 {
+            color: var(--gold);
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        .prayer-card .verse {
+            font-size: 1.4rem;
+            color: var(--gold);
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(201, 168, 76, 0.1);
+            border-radius: 10px;
+            line-height: 2;
+        }
+        .prayer-card .content {
+            color: rgba(201, 168, 76, 0.8);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        .prayer-card .content ul {
+            list-style: none;
+            padding: 0;
+        }
+        .prayer-card .content li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+        }
+        .prayer-card .content li:last-child {
+            border-bottom: none;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 30px;
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+            z-index: 1000;
+            position: relative;
+            cursor: pointer;
+        }
+        .back-link:hover {
+            color: #D4AF37;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="islamic-background"></div>
+    
+    <div class="prayer-section">
+        <a href="../index.html" class="back-link">← العودة للرئيسية</a>
+        
+        <div class="prayer-header">
+            <h1>الصلاة</h1>
+            <p class="subtitle">عماد الدين وأول ما يحاسب عليه العبد</p>
+        </div>
+
+        <div class="prayer-times">
+            <h2>مواقيت الصلاة</h2>
+            
+            <div class="location-input">
+                <input type="text" id="cityInput" placeholder="أدخل اسم المدينة (مثال: القاهرة)">
+                <button onclick="getPrayerTimes()">احسب المواقيت</button>
+                <button onclick="getCurrentLocation()">📍 موقعي الحالي</button>
+            </div>
+
+            <div class="prayer-times-grid" id="prayerTimesGrid">
+                <div class="prayer-time-card">
+                    <h3>الفجر</h3>
+                    <div class="time" id="fajrTime">--:--</div>
+                    <div class="countdown" id="fajrCountdown"></div>
+                </div>
+                <div class="prayer-time-card">
+                    <h3>الشروق</h3>
+                    <div class="time" id="sunriseTime">--:--</div>
+                    <div class="countdown" id="sunriseCountdown"></div>
+                </div>
+                <div class="prayer-time-card">
+                    <h3>الظهر</h3>
+                    <div class="time" id="dhuhrTime">--:--</div>
+                    <div class="countdown" id="dhuhrCountdown"></div>
+                </div>
+                <div class="prayer-time-card">
+                    <h3>العصر</h3>
+                    <div class="time" id="asrTime">--:--</div>
+                    <div class="countdown" id="asrCountdown"></div>
+                </div>
+                <div class="prayer-time-card">
+                    <h3>المغرب</h3>
+                    <div class="time" id="maghribTime">--:--</div>
+                    <div class="countdown" id="maghribCountdown"></div>
+                </div>
+                <div class="prayer-time-card">
+                    <h3>العشاء</h3>
+                    <div class="time" id="ishaTime">--:--</div>
+                    <div class="countdown" id="ishaCountdown"></div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 30px; color: rgba(201, 168, 76, 0.7);">
+                <p id="currentDate"></p>
+                <p id="nextPrayer"></p>
+            </div>
+        </div>
+
+        <div class="prayer-card">
+            <h2>أهمية الصلاة</h2>
+            <div class="verse">
+                ﴿إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَّوْقُوتًا﴾
+            </div>
+            <div class="content">
+                <p>الصلاة هي الركن الثاني من أركان الإسلام، وهي عماد الدين وأول ما يحاسب عليه العبد يوم القيامة. وهي صلة بين العبد وربه، تُكفر السيئات وتُنير القلب.</p>
+            </div>
+        </div>
+
+        <div class="prayer-card">
+            <h2>الصلوات المفروضة</h2>
+            <div class="content">
+                <ul>
+                    <li><strong>الفجر:</strong> ركعتان، وقتها من طلوع الفجر الصادق حتى طلوع الشمس</li>
+                    <li><strong>الظهر:</strong> أربع ركعات، وقتها من زوال الشمس حتى دخول وقت العصر</li>
+                    <li><strong>العصر:</strong> أربع ركعات، وقتها من دخول وقتها حتى غروب الشمس</li>
+                    <li><strong>المغرب:</strong> ثلاث ركعات، وقتها من غروب الشمس حتى مغيب الشفق الأحمر</li>
+                    <li><strong>العشاء:</strong> أربع ركعات، وقتها من مغيب الشفق حتى منتصف الليل</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="prayer-card">
+            <h2>شروط الصلاة</h2>
+            <div class="content">
+                <ul>
+                    <li>الإسلام</li>
+                    <li>العقل</li>
+                    <li>التمييز</li>
+                    <li>رفع الحدث</li>
+                    <li>إزالة النجاسة</li>
+                    <li>ستر العورة</li>
+                    <li>دخول الوقت</li>
+                    <li>استقبال القبلة</li>
+                    <li>النية</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="prayer-card">
+            <h2>أركان الصلاة</h2>
+            <div class="content">
+                <ul>
+                    <li>القيام مع القدرة</li>
+                    <li>تكبيرة الإحرام</li>
+                    <li>قراءة الفاتحة</li>
+                    <li>الركوع والطمأنينة فيه</li>
+                    <li>الرفع من الركوع والطمأنينة</li>
+                    <li>السجود والطمأنينة فيه</li>
+                    <li>الجلوس بين السجدتين والطمأنينة</li>
+                    <li>الطمأنينة في جميع الأركان</li>
+                    <li>التشهد الأخير</li>
+                    <li>الصلاة على النبي ﷺ</li>
+                    <li>التسليم</li>
+                    <li>الترتيب</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="prayer-card">
+            <h2>فضل الصلاة</h2>
+            <div class="verse">
+                ﴿وَأَقِمِ الصَّلَاةَ لِذِكْرِي﴾
+            </div>
+            <div class="content">
+                <ul>
+                    <li>تكفر السيئات</li>
+                    <li>تنهى عن الفحشاء والمنكر</li>
+                    <li>تُنير القلب وتشرح الصدر</li>
+                    <li>تجلب الرزق والبركة</li>
+                    <li>تُقرب العبد من ربه</li>
+                    <li>سبب لرضا الله ومحبته</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="prayer-card">
+            <h2>الصلاة في المسجد</h2>
+            <div class="verse">
+                ﴿إِنَّمَا يَعْمُرُ مَسَاجِدَ اللَّهِ مَنْ آمَنَ بِاللَّهِ وَالْيَوْمِ الْآخِرِ﴾
+            </div>
+            <div class="content">
+                <p>صلاة الجماعة في المسجد لها فضل عظيم، وأجرها يضاعف عن صلاة الفرد بسبع وعشرين درجة. والمسجد بيت الله، وأحب البقاع إليه.</p>
+            </div>
+        </div>
+
+        <div class="prayer-card">
+            <h2>صلاة الجمعة</h2>
+            <div class="verse">
+                ﴿يَا أَيُّهَا الَّذِينَ آمَنُوا إِذَا نُودِيَ لِلصَّلَاةِ مِن يَوْمِ الْجُمُعَةِ فَاسْعَوْا إِلَىٰ ذِكْرِ اللَّهِ وَذَرُوا الْبَيْعَ﴾
+            </div>
+            <div class="content">
+                <ul>
+                    <li>صلاة الجمعة فرض عين على كل مسلم بالغ عاقل</li>
+                    <li>وقتها من زوال الشمس حتى دخول وقت العصر</li>
+                    <li>تشمل خطبتين قبل الصلاة</li>
+                    <li>من شروطها حضور أربعين رجلاً</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="prayer-card">
+            <h2>صلاة الجماعة</h2>
+            <div class="verse">
+                ﴿وَإِذَا كُنتَ فِيهِمْ فَأَقَمْتَ لَهُمُ الصَّلَاةَ فَلْتَقُمْ طَائِفَةٌ مِّنْهُم مَّعَكَ﴾
+            </div>
+            <div class="content">
+                <ul>
+                    <li>فضل صلاة الجماعة 27 ضعف صلاة الفرد</li>
+                    <li>تُكفر السيئات وتُجمع المسلمين</li>
+                    <li>من تركها بلا عذر يُعتبر منافق</li>
+                    <li>الإمام يُسأل عن إمامته قبل المأمومين</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="prayer-card">
+            <h2>سنن الصلاة</h2>
+            <div class="content">
+                <ul>
+                    <li>الوضوء قبل الصلاة</li>
+                    <li>الاستقبال للقبلة</li>
+                    <li>التكبير تكبيرة الإحرام</li>
+                    <li>قراءة الفاتحة في كل ركعة</li>
+                    <li>التشهد والصلاة على النبي ﷺ</li>
+                    <li>التسليم</li>
+                    <li>الذكر بعد الصلاة</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="prayer-card">
+            <h2>أوقات النهي عن الصلاة</h2>
+            <div class="content">
+                <ul>
+                    <li>بعد صلاة الفجر حتى طلوع الشمس</li>
+                    <li>عند طلوع الشمس حتى ترتفع قيد رمح</li>
+                    <li>بعد صلاة العصر حتى غروب الشمس</li>
+                    <li>عند غروب الشمس حتى تذهب حمرتها</li>
+                </ul>
+            </div>
+        </div>
+
+        <div style="margin-top: 50px; text-align: center;">
+            <p style="color: rgba(201, 168, 76, 0.7);">
+                المصادر: <a href="https://quran.com" target="_blank" style="color: var(--gold);">القرآن الكريم</a> | 
+                <a href="https://islamqa.info" target="_blank" style="color: var(--gold);">IslamQA</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        let prayerTimes = null;
+        let countdownInterval = null;
+
+        // Get prayer times by city
+        async function getPrayerTimes() {
+            const city = document.getElementById('cityInput').value;
+            if (!city) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'الرجاء إدخال اسم المدينة',
+                    background: '#0f180f',
+                    color: '#d4c5a0',
+                    confirmButtonColor: '#c9a84c'
+                });
+                return;
+            }
+
+            try {
+                // Get coordinates from city name using geocoding API
+                const geoResponse = await fetch(`https://api.aladhan.com/v1/city/cities?country=EG&city=${city}`);
+                const geoData = await geoResponse.json();
+
+                if (!geoData.data || geoData.data.length === 0) {
+                    // Try with a different approach
+                    const response = await fetch(`https://api.aladhan.com/v1/timingsByCity?city=${city}&country=Egypt&method=2`);
+                    const data = await response.json();
+
+                    if (data.code === 200) {
+                        displayPrayerTimes(data.data);
+                    } else {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'لم يتم العثور على المدينة. الرجاء المحاولة مرة أخرى.',
+                            background: '#0f180f',
+                            color: '#d4c5a0',
+                            confirmButtonColor: '#c9a84c'
+                        });
+                    }
+                } else {
+                    const cityData = geoData.data[0];
+                    const response = await fetch(`https://api.aladhan.com/v1/timingsByCity?city=${cityData.city}&country=${cityData.country}&method=2`);
+                    const data = await response.json();
+
+                    if (data.code === 200) {
+                        displayPrayerTimes(data.data);
+                    }
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                Swal.fire({
+                    icon: 'error',
+                    title: 'حدث خطأ في جلب المواقيت. الرجاء المحاولة مرة أخرى.',
+                    background: '#0f180f',
+                    color: '#d4c5a0',
+                    confirmButtonColor: '#c9a84c'
+                });
+            }
+        }
+
+        // Get current location
+        function getCurrentLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    async (position) => {
+                        const lat = position.coords.latitude;
+                        const lon = position.coords.longitude;
+
+                        try {
+                            const response = await fetch(`https://api.aladhan.com/v1/timings?latitude=${lat}&longitude=${lon}&method=2`);
+                            const data = await response.json();
+
+                            if (data.code === 200) {
+                                displayPrayerTimes(data.data);
+                            }
+                        } catch (error) {
+                            console.error('Error:', error);
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'حدث خطأ في جلب المواقيت.',
+                                background: '#0f180f',
+                                color: '#d4c5a0',
+                                confirmButtonColor: '#c9a84c'
+                            });
+                        }
+                    },
+                    (error) => {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'لم يتمكن من الحصول على موقعك. الرجاء إدخال اسم المدينة يدوياً.',
+                            background: '#0f180f',
+                            color: '#d4c5a0',
+                            confirmButtonColor: '#c9a84c'
+                        });
+                    }
+                );
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'المتصفح لا يدعم تحديد الموقع الجغرافي.',
+                    background: '#0f180f',
+                    color: '#d4c5a0',
+                    confirmButtonColor: '#c9a84c'
+                });
+            }
+        }
+
+        // Display prayer times
+        function displayPrayerTimes(data) {
+            prayerTimes = data.timings;
+            const date = data.date;
+            
+            // Update date display
+            const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('currentDate').textContent = `${date.readable} - ${date.gregorian.day} ${date.gregorian.month.en} ${date.gregorian.year}`;
+            
+            // Update prayer times
+            document.getElementById('fajrTime').textContent = prayerTimes.Fajr;
+            document.getElementById('sunriseTime').textContent = prayerTimes.Sunrise;
+            document.getElementById('dhuhrTime').textContent = prayerTimes.Dhuhr;
+            document.getElementById('asrTime').textContent = prayerTimes.Asr;
+            document.getElementById('maghribTime').textContent = prayerTimes.Maghrib;
+            document.getElementById('ishaTime').textContent = prayerTimes.Isha;
+            
+            // Clear existing countdown interval
+            if (countdownInterval) {
+                clearInterval(countdownInterval);
+            }
+            
+            // Start countdown
+            updateCountdown();
+            countdownInterval = setInterval(updateCountdown, 60000); // Update every minute
+        }
+
+        // Update countdown to next prayer
+        function updateCountdown() {
+            if (!prayerTimes) return;
+            
+            const now = new Date();
+            const prayers = [
+                { name: 'الفجر', time: prayerTimes.Fajr },
+                { name: 'الشروق', time: prayerTimes.Sunrise },
+                { name: 'الظهر', time: prayerTimes.Dhuhr },
+                { name: 'العصر', time: prayerTimes.Asr },
+                { name: 'المغرب', time: prayerTimes.Maghrib },
+                { name: 'العشاء', time: prayerTimes.Isha }
+            ];
+            
+            let nextPrayer = null;
+            let minDiff = Infinity;
+            
+            prayers.forEach(prayer => {
+                const [hours, minutes] = prayer.time.split(':');
+                const prayerTime = new Date();
+                prayerTime.setHours(parseInt(hours), parseInt(minutes), 0, 0);
+                
+                // If prayer time has passed today, consider tomorrow
+                if (prayerTime < now) {
+                    prayerTime.setDate(prayerTime.getDate() + 1);
+                }
+                
+                const diff = prayerTime - now;
+                if (diff < minDiff) {
+                    minDiff = diff;
+                    nextPrayer = prayer;
+                }
+            });
+            
+            if (nextPrayer) {
+                const hours = Math.floor(minDiff / (1000 * 60 * 60));
+                const minutes = Math.floor((minDiff % (1000 * 60 * 60)) / (1000 * 60));
+                
+                document.getElementById('nextPrayer').textContent = `الصلاة القادمة: ${nextPrayer.name} - بعد ${hours} ساعة و ${minutes} دقيقة`;
+                
+                // Highlight current prayer
+                document.querySelectorAll('.prayer-time-card').forEach(card => {
+                    card.classList.remove('active');
+                });
+                
+                // Find and highlight the next prayer card
+                const prayerNames = ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'];
+                const nextPrayerIndex = prayers.findIndex(p => p.name === nextPrayer.name);
+                if (nextPrayerIndex >= 0) {
+                    const cards = document.querySelectorAll('.prayer-time-card');
+                    cards[nextPrayerIndex].classList.add('active');
+                }
+            }
+        }
+
+        // Load default city on page load
+        window.onload = function() {
+            document.getElementById('cityInput').value = 'القاهرة';
+            getPrayerTimes();
+        };
+    </script>
+</body>
+</html>

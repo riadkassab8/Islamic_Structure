@@ -1,0 +1,534 @@
+/* ========== AZKAR PAGE STYLES ========== */
+.azkar-section {
+    padding: 60px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+}
+
+/* ========== FAVORITES TOGGLE ========== */
+.favorites-toggle {
+    position: fixed;
+    top: 80px;
+    left: 20px;
+    z-index: 9998;
+    background: var(--bg-card);
+    border: 2px solid var(--border-color);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.favorites-toggle:hover {
+    background: var(--gold);
+    transform: scale(1.1);
+}
+
+.favorites-toggle:active {
+    transform: scale(0.95);
+}
+
+.favorites-icon {
+    font-size: 1.5rem;
+}
+
+.favorites-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: var(--gold);
+    color: var(--bg-primary);
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ========== MODAL ========== */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 10000;
+    overflow-y: auto;
+}
+
+.modal.show {
+    display: block;
+}
+
+.modal-content {
+    background: var(--bg-primary);
+    border: 2px solid var(--border-color);
+    border-radius: 15px;
+    max-width: 800px;
+    margin: 50px auto;
+    max-height: 80vh;
+    overflow: hidden;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 30px;
+    background: var(--bg-secondary);
+    border-bottom: 2px solid var(--border-color);
+}
+
+.modal-header h2 {
+    color: var(--gold);
+    margin: 0;
+    font-family: 'Amiri', serif;
+}
+
+.modal-close {
+    background: var(--bg-card);
+    border: 2px solid var(--border-color);
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: var(--text-primary);
+    transition: all 0.3s ease;
+}
+
+.modal-close:hover {
+    background: var(--gold);
+    color: var(--bg-primary);
+}
+
+.modal-body {
+    padding: 30px;
+    max-height: calc(80vh - 80px);
+    overflow-y: auto;
+}
+
+.favorites-empty-modal {
+    text-align: center;
+    padding: 50px 20px;
+    color: var(--text-secondary);
+}
+
+.favorites-empty-modal .favorites-empty-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+}
+
+.azkar-section {
+    padding: 60px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.azkar-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.azkar-header h1 {
+    font-size: 3rem;
+    color: var(--gold);
+    margin-bottom: 20px;
+    font-family: 'Amiri', serif;
+}
+
+.azkar-header .subtitle {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    font-family: 'Amiri', serif;
+}
+
+/* ========== CATEGORY ACCORDION ========== */
+.azkar-category {
+    margin-bottom: 30px;
+    background: var(--bg-card);
+    border: 2px solid var(--border-color);
+    border-radius: 15px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.azkar-category:hover {
+    border-color: var(--gold);
+}
+
+.category-header {
+    padding: 20px 30px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg-secondary);
+    transition: all 0.3s ease;
+}
+
+.category-header:hover {
+    background: rgba(201, 168, 76, 0.15);
+}
+
+.category-header h2 {
+    color: var(--gold);
+    font-size: 1.8rem;
+    margin: 0;
+    font-family: 'Amiri', serif;
+}
+
+.category-header .category-description {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-top: 5px;
+}
+
+.category-toggle {
+    font-size: 1.5rem;
+    color: var(--gold);
+    transition: transform 0.3s ease;
+}
+
+.category-toggle.expanded {
+    transform: rotate(180deg);
+}
+
+.category-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease;
+}
+
+.category-content.expanded {
+    max-height: 10000px;
+}
+
+/* ========== DHIKR CARD ========== */
+.dhikr-card {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 15px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.dhikr-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(201, 168, 76, 0.15);
+}
+
+.dhikr-card.favorite {
+    border-color: var(--gold);
+    background: rgba(201, 168, 76, 0.05);
+}
+
+.dhikr-card .arabic {
+    font-size: 1.8rem;
+    color: var(--text-primary);
+    margin-bottom: 15px;
+    line-height: 2;
+    font-family: 'Scheherazade New', serif;
+}
+
+.dhikr-card .translation {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    margin-bottom: 15px;
+    line-height: 1.8;
+}
+
+.dhikr-card .source {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+    font-style: italic;
+}
+
+.dhikr-card .virtue {
+    font-size: 0.9rem;
+    color: var(--gold);
+    margin-bottom: 15px;
+    padding: 10px;
+    background: var(--bg-secondary);
+    border-radius: 8px;
+    border-left: 3px solid var(--gold);
+}
+
+/* ========== DHIKR ACTIONS ========== */
+.dhikr-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border-subtle);
+}
+
+.dhikr-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.dhikr-btn {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 8px 12px;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+    font-family: 'Amiri', serif;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.dhikr-btn:hover {
+    background: var(--gold);
+    color: var(--bg-primary);
+    transform: translateY(-2px);
+}
+
+.dhikr-btn.favorite-btn.active {
+    background: var(--gold);
+    color: var(--bg-primary);
+}
+
+/* ========== COUNTER ========== */
+.dhikr-counter {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.counter-display {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--gold);
+    min-width: 60px;
+    text-align: center;
+    font-family: 'Amiri', serif;
+}
+
+.counter-display.completed {
+    color: #4CAF50;
+}
+
+.counter-btn {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: var(--bg-secondary);
+    border: 2px solid var(--border-color);
+    color: var(--text-primary);
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.counter-btn:hover {
+    background: var(--gold);
+    color: var(--bg-primary);
+    transform: scale(1.1);
+}
+
+.counter-btn:active {
+    transform: scale(0.95);
+}
+
+.counter-reset {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+    text-decoration: underline;
+    transition: color 0.3s ease;
+}
+
+.counter-reset:hover {
+    color: var(--gold);
+}
+
+/* ========== FAVORITES SECTION ========== */
+.favorites-section {
+    margin-top: 50px;
+    padding: 30px;
+    background: var(--bg-card);
+    border: 2px solid var(--border-color);
+    border-radius: 15px;
+}
+
+.favorites-section h2 {
+    color: var(--gold);
+    font-size: 2rem;
+    margin-bottom: 25px;
+    text-align: center;
+    font-family: 'Amiri', serif;
+}
+
+.favorites-empty {
+    text-align: center;
+    color: var(--text-secondary);
+    padding: 40px;
+}
+
+.favorites-empty-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+/* ========== TOAST NOTIFICATION ========== */
+.toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--bg-card);
+    border: 2px solid var(--gold);
+    border-radius: 10px;
+    padding: 15px 25px;
+    color: var(--text-primary);
+    z-index: 10000;
+    opacity: 0;
+    transition: all 0.3s ease;
+    font-family: 'Amiri', serif;
+}
+
+.toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+}
+
+.toast.success {
+    border-color: #4CAF50;
+}
+
+.toast.error {
+    border-color: #f44336;
+}
+
+/* ========== LIGHT MODE ADJUSTMENTS ========== */
+body.light-mode .dhikr-card {
+    background: #FFFDF7;
+    border-color: rgba(184, 144, 60, 0.2);
+}
+
+body.light-mode .dhikr-card:hover {
+    border-color: #B8903C;
+}
+
+body.light-mode .dhikr-card.favorite {
+    background: rgba(184, 144, 60, 0.08);
+}
+
+body.light-mode .category-header {
+    background: rgba(184, 144, 60, 0.08);
+}
+
+body.light-mode .category-header:hover {
+    background: rgba(184, 144, 60, 0.15);
+}
+
+body.light-mode .dhikr-btn {
+    background: rgba(184, 144, 60, 0.1);
+    border-color: #B8903C;
+    color: #2B1E08;
+}
+
+body.light-mode .dhikr-btn:hover {
+    background: #B8903C;
+    color: #FFFDF7;
+}
+
+body.light-mode .counter-btn {
+    background: rgba(184, 144, 60, 0.1);
+    border-color: #B8903C;
+    color: #2B1E08;
+}
+
+body.light-mode .counter-btn:hover {
+    background: #B8903C;
+    color: #FFFDF7;
+}
+
+body.light-mode .favorites-toggle {
+    background: rgba(184, 144, 60, 0.1);
+    border-color: #B8903C;
+}
+
+body.light-mode .favorites-toggle:hover {
+    background: #B8903C;
+}
+
+body.light-mode .favorites-count {
+    background: #B8903C;
+    color: #FFFDF7;
+}
+
+body.light-mode .modal-content {
+    background: #FFFDF7;
+    border-color: #B8903C;
+}
+
+body.light-mode .modal-header {
+    background: rgba(184, 144, 60, 0.1);
+}
+
+body.light-mode .modal-close {
+    background: rgba(184, 144, 60, 0.1);
+    border-color: #B8903C;
+    color: #2B1E08;
+}
+
+body.light-mode .modal-close:hover {
+    background: #B8903C;
+    color: #FFFDF7;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+    .azkar-header h1 {
+        font-size: 2rem;
+    }
+
+    .category-header h2 {
+        font-size: 1.4rem;
+    }
+
+    .dhikr-card .arabic {
+        font-size: 1.5rem;
+    }
+
+    .dhikr-actions {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .dhikr-buttons {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .dhikr-counter {
+        width: 100%;
+        justify-content: center;
+    }
+}

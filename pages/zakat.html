@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حاسبة الزكاة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .zakat-container {
+            padding: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+            min-height: 100vh;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+        .back-link:hover {
+            color: #D4AF37;
+            text-decoration: underline;
+        }
+        .zakat-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .zakat-header h1 {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-family: 'Amiri', serif;
+        }
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            background: rgba(26, 92, 42, 0.2);
+            border: 2px solid var(--gold);
+            border-radius: 10px;
+            padding: 12px 25px;
+            color: var(--gold);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            font-family: 'Amiri', serif;
+            flex: 1;
+            min-width: 150px;
+        }
+        .tab-btn:hover {
+            background: rgba(201, 168, 76, 0.2);
+        }
+        .tab-btn.active {
+            background: rgba(201, 168, 76, 0.4);
+            border-color: #D4AF37;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            color: var(--gold);
+            margin-bottom: 8px;
+            font-family: 'Amiri', serif;
+            font-size: 1.1rem;
+        }
+        .form-group input, .form-group select {
+            background: rgba(26, 92, 42, 0.2);
+            border: 2px solid var(--gold);
+            border-radius: 10px;
+            padding: 12px 15px;
+            color: var(--gold);
+            font-size: 1rem;
+            font-family: 'Amiri', serif;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #D4AF37;
+        }
+        .calculate-btn {
+            background: rgba(201, 168, 76, 0.3);
+            border: 2px solid var(--gold);
+            border-radius: 10px;
+            padding: 15px 30px;
+            color: var(--gold);
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-family: 'Amiri', serif;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+        .calculate-btn:hover {
+            background: rgba(201, 168, 76, 0.5);
+        }
+        .result-box {
+            background: rgba(26, 92, 42, 0.15);
+            border: 3px solid var(--gold);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+            text-align: center;
+        }
+        .result-box h3 {
+            color: var(--gold);
+            margin-bottom: 20px;
+            font-family: 'Amiri', serif;
+        }
+        .result-box .amount {
+            font-size: 2.5rem;
+            color: var(--gold);
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-family: 'Amiri', serif;
+        }
+        .result-box .status {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            font-family: 'Amiri', serif;
+        }
+        .result-box .status.success {
+            color: #4CAF50;
+        }
+        .result-box .status.error {
+            color: #ff6b6b;
+        }
+        .result-box .explanation {
+            color: rgba(201, 168, 76, 0.8);
+            font-family: 'Amiri', serif;
+            line-height: 1.8;
+        }
+        .info-section {
+            background: rgba(26, 92, 42, 0.1);
+            border: 2px solid var(--gold);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        .info-section h3 {
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-family: 'Amiri', serif;
+        }
+        .info-section p {
+            color: var(--gold);
+            font-family: 'Amiri', serif;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+        .info-section ul {
+            color: var(--gold);
+            font-family: 'Amiri', serif;
+            line-height: 1.8;
+            margin-right: 20px;
+        }
+        @media (max-width: 768px) {
+            .tabs {
+                flex-direction: column;
+            }
+            .tab-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="islamic-background"></div>
+    
+    <div class="zakat-container">
+        <a href="../index.html" class="back-link">← العودة للرئيسية</a>
+        
+        <div class="zakat-header">
+            <h1>حاسبة الزكاة</h1>
+            <p class="subtitle">احسب زكاتك بدقة ويسر</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('money')">زكاة المال</button>
+            <button class="tab-btn" onclick="showTab('gold')">زكاة الذهب والفضة</button>
+            <button class="tab-btn" onclick="showTab('trade')">زكاة التجارة</button>
+            <button class="tab-btn" onclick="showTab('fitr')">زكاة الفطر</button>
+        </div>
+
+        <!-- زكاة المال -->
+        <div class="tab-content active" id="money">
+            <div class="form-group">
+                <label>المبلغ المدخر (بالعملة المحلية)</label>
+                <input type="number" id="moneyAmount" placeholder="أدخل المبلغ" min="0">
+            </div>
+            <div class="form-group">
+                <label>العملة</label>
+                <select id="currency">
+                    <option value="EGP">جنيه مصري (EGP)</option>
+                    <option value="SAR">ريال سعودي (SAR)</option>
+                    <option value="USD">دولار أمريكي (USD)</option>
+                    <option value="EUR">يورو (EUR)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>هل مر على المبلغ حول قمري كامل؟</label>
+                <select id="moneyHawl">
+                    <option value="yes">نعم</option>
+                    <option value="no">لا</option>
+                </select>
+            </div>
+            <button class="calculate-btn" onclick="calculateMoneyZakat()">احسب الزكاة</button>
+            <div class="result-box" id="moneyResult" style="display: none;"></div>
+        </div>
+
+        <!-- زكاة الذهب والفضة -->
+        <div class="tab-content" id="gold">
+            <div class="form-group">
+                <label>وزن الذهب (جرام)</label>
+                <input type="number" id="goldWeight" placeholder="أدخل الوزن" min="0">
+            </div>
+            <div class="form-group">
+                <label>العيار</label>
+                <select id="goldKarat">
+                    <option value="24">24 عيار (ذهب خالص)</option>
+                    <option value="21">21 عيار</option>
+                    <option value="18">18 عيار</option>
+                    <option value="14">14 عيار</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>سعر الذهب الحالي (لكل جرام)</label>
+                <input type="number" id="goldPrice" placeholder="سيتم جلب السعر تلقائياً" min="0">
+            </div>
+            <button class="calculate-btn" onclick="calculateGoldZakat()">احسب الزكاة</button>
+            <div class="result-box" id="goldResult" style="display: none;"></div>
+        </div>
+
+        <!-- زكاة التجارة -->
+        <div class="tab-content" id="trade">
+            <div class="form-group">
+                <label>قيمة المخزون (بضائع)</label>
+                <input type="number" id="inventoryValue" placeholder="أدخل القيمة" min="0">
+            </div>
+            <div class="form-group">
+                <label>قيمة الذمم المدينة لك</label>
+                <input type="number" id="receivables" placeholder="أدخل القيمة" min="0">
+            </div>
+            <div class="form-group">
+                <label>النقد المتوفر</label>
+                <input type="number" id="cash" placeholder="أدخل القيمة" min="0">
+            </div>
+            <div class="form-group">
+                <label>الديون عليك</label>
+                <input type="number" id="debts" placeholder="أدخل القيمة" min="0">
+            </div>
+            <div class="form-group">
+                <label>هل مر على المال حول قمري كامل؟</label>
+                <select id="tradeHawl">
+                    <option value="yes">نعم</option>
+                    <option value="no">لا</option>
+                </select>
+            </div>
+            <button class="calculate-btn" onclick="calculateTradeZakat()">احسب الزكاة</button>
+            <div class="result-box" id="tradeResult" style="display: none;"></div>
+        </div>
+
+        <!-- زكاة الفطر -->
+        <div class="tab-content" id="fitr">
+            <div class="form-group">
+                <label>عدد أفراد الأسرة</label>
+                <input type="number" id="familyMembers" placeholder="أدخل العدد" min="1" value="1">
+            </div>
+            <div class="form-group">
+                <label>قيمة زكاة الفطر للفرد (بالعملة المحلية)</label>
+                <input type="number" id="fitrAmount" placeholder="سيتم حسابها تلقائياً" min="0">
+            </div>
+            <div class="form-group">
+                <label>العملة</label>
+                <select id="fitrCurrency">
+                    <option value="EGP">جنيه مصري (EGP)</option>
+                    <option value="SAR">ريال سعودي (SAR)</option>
+                    <option value="USD">دولار أمريكي (USD)</option>
+                </select>
+            </div>
+            <button class="calculate-btn" onclick="calculateFitrZakat()">احسب الزكاة</button>
+            <div class="result-box" id="fitrResult" style="display: none;"></div>
+        </div>
+
+        <div class="info-section">
+            <h3>شروط وجوب الزكاة</h3>
+            <p>تجب الزكاة إذا توفرت الشروط التالية:</p>
+            <ul>
+                <li>الإسلام</li>
+                <li>الحرية</li>
+                <li>ملك النصاب</li>
+                <li>تمام الحول (سنة قمرية كاملة) لزكاة المال والتجارة</li>
+                <li>الزيادة على الحاجة الأصلية</li>
+            </ul>
+        </div>
+
+        <div class="info-section">
+            <h3>مصارف الزكاة</h3>
+            <p>مصارف الزكاة ثمانية أصناف كما ذكرها الله تعالى في القرآن:</p>
+            <ul>
+                <li>الفقراء</li>
+                <li>المساكين</li>
+                <li>العاملون عليها</li>
+                <li>المؤلفة قلوبهم</li>
+                <li>في الرقاب</li>
+                <li>الغارمون</li>
+                <li>في سبيل الله</li>
+                <li>ابن السبيل</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Nisab values (85g of gold)
+        const NISAB_GOLD_GRAMS = 85;
+        const GOLD_PRICE_PER_GRAM = {
+            EGP: 3500,
+            SAR: 250,
+            USD: 65,
+            EUR: 60
+        };
+
+        // Show tab
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            document.getElementById(tabId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Calculate money zakat
+        function calculateMoneyZakat() {
+            const amount = parseFloat(document.getElementById('moneyAmount').value);
+            const currency = document.getElementById('currency').value;
+            const hawl = document.getElementById('moneyHawl').value;
+            
+            if (!amount || amount < 0) {
+                showResult('moneyResult', 'الرجاء إدخال مبلغ صحيح', 'error');
+                return;
+            }
+            
+            const nisab = NISAB_GOLD_GRAMS * GOLD_PRICE_PER_GRAM[currency];
+            const zakatDue = (amount * 0.025).toFixed(2);
+            
+            let status, explanation;
+            
+            if (hawl === 'no') {
+                status = 'لا تجب عليك الزكاة';
+                explanation = 'لم يمر على المبلغ حول قمري كامل. الزكاة تجب بعد مرور سنة قمرية كاملة على المال.';
+            } else if (amount < nisab) {
+                status = 'لا تجب عليك الزكاة';
+                explanation = `المبلغ (${amount} ${currency}) أقل من النصاب (${nisab.toFixed(0)} ${currency}). النصاب هو قيمة 85 جرام ذهب.`;
+            } else {
+                status = 'تجب عليك الزكاة';
+                explanation = `المبلغ (${amount} ${currency}) يزيد عن النصاب (${nisab.toFixed(0)} ${currency}). الزكاة هي 2.5% من المبلغ.`;
+            }
+            
+            showResult('moneyResult', `${zakatDue} ${currency}`, status === 'تجب عليك الزكاة' ? 'success' : 'error', status, explanation);
+        }
+
+        // Calculate gold zakat
+        function calculateGoldZakat() {
+            const weight = parseFloat(document.getElementById('goldWeight').value);
+            const karat = parseInt(document.getElementById('goldKarat').value);
+            let price = parseFloat(document.getElementById('goldPrice').value);
+            
+            if (!weight || weight < 0) {
+                showResult('goldResult', 'الرجاء إدخال وزن صحيح', 'error');
+                return;
+            }
+            
+            // Auto-fetch gold price if not provided
+            if (!price) {
+                price = GOLD_PRICE_PER_GRAM['EGP'];
+                document.getElementById('goldPrice').value = price;
+            }
+            
+            // Calculate pure gold weight
+            const pureWeight = (weight * karat) / 24;
+            const totalValue = pureWeight * price;
+            const nisabValue = NISAB_GOLD_GRAMS * price;
+            const zakatDue = (pureWeight * 0.025).toFixed(2);
+            
+            let status, explanation;
+            
+            if (pureWeight < NISAB_GOLD_GRAMS) {
+                status = 'لا تجب عليك الزكاة';
+                explanation = `وزن الذهب الخالص (${pureWeight.toFixed(2)} جرام) أقل من النصاب (${NISAB_GOLD_GRAMS} جرام).`;
+            } else {
+                status = 'تجب عليك الزكاة';
+                explanation = `وزن الذهب الخالص (${pureWeight.toFixed(2)} جرام) يزيد عن النصاب (${NISAB_GOLD_GRAMS} جرام). الزكاة هي 2.5% من الذهب الخالص.`;
+            }
+            
+            showResult('goldResult', `${zakatDue} جرام`, status === 'تجب عليك الزكاة' ? 'success' : 'error', status, explanation);
+        }
+
+        // Calculate trade zakat
+        function calculateTradeZakat() {
+            const inventory = parseFloat(document.getElementById('inventoryValue').value) || 0;
+            const receivables = parseFloat(document.getElementById('receivables').value) || 0;
+            const cash = parseFloat(document.getElementById('cash').value) || 0;
+            const debts = parseFloat(document.getElementById('debts').value) || 0;
+            const hawl = document.getElementById('tradeHawl').value;
+            
+            const totalAssets = inventory + receivables + cash;
+            const netAssets = totalAssets - debts;
+            const zakatDue = (netAssets * 0.025).toFixed(2);
+            
+            let status, explanation;
+            
+            if (hawl === 'no') {
+                status = 'لا تجب عليك الزكاة';
+                explanation = 'لم يمر على المال حول قمري كامل.';
+            } else if (netAssets <= 0) {
+                status = 'لا تجب عليك الزكاة';
+                explanation = 'صافي الأصول غير موجب.';
+            } else {
+                status = 'تجب عليك الزكاة';
+                explanation = `صافي الأصول (${netAssets.toFixed(2)}) يخضع للزكاة بنسبة 2.5%.`;
+            }
+            
+            showResult('tradeResult', zakatDue, status === 'تجب عليك الزكاة' ? 'success' : 'error', status, explanation);
+        }
+
+        // Calculate Fitr zakat
+        function calculateFitrZakat() {
+            const members = parseInt(document.getElementById('familyMembers').value) || 1;
+            let amount = parseFloat(document.getElementById('fitrAmount').value);
+            const currency = document.getElementById('fitrCurrency').value;
+            
+            // Auto-calculate fitr amount if not provided
+            if (!amount) {
+                amount = GOLD_PRICE_PER_GRAM[currency] * 0.5;
+                document.getElementById('fitrAmount').value = amount.toFixed(2);
+            }
+            
+            const total = (amount * members).toFixed(2);
+            
+            showResult('fitrResult', `${total} ${currency}`, 'success', 'تجب عليك زكاة الفطر', `زكاة الفطر للفرد: ${amount} ${currency}. عدد أفراد الأسرة: ${members}. المجموع: ${total} ${currency}.`);
+        }
+
+        // Show result
+        function showResult(elementId, amount, statusClass, status, explanation) {
+            const resultBox = document.getElementById(elementId);
+            resultBox.style.display = 'block';
+            resultBox.innerHTML = `
+                <h3>النتيجة</h3>
+                <div class="amount">${amount}</div>
+                <div class="status ${statusClass}">${status}</div>
+                <div class="explanation">${explanation}</div>
+            `;
+        }
+    </script>
+</body>
+</html>

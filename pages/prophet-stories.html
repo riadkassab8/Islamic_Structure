@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قصص الانبياء</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .stories-section {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .stories-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .stories-header h1 {
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+        .story-card {
+            background: rgba(26, 92, 42, 0.1);
+            border: 2px solid var(--gold);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        .story-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(201, 168, 76, 0.3);
+        }
+        .story-card h2 {
+            color: var(--gold);
+            font-size: 2rem;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .story-card h2::after {
+            content: '+';
+            font-size: 1.5rem;
+        }
+        .story-card.open h2::after {
+            content: '-';
+        }
+        .story-card .verse {
+            font-size: 1.3rem;
+            color: var(--gold);
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(201, 168, 76, 0.1);
+            border-radius: 10px;
+            line-height: 2;
+        }
+        .story-card .lesson {
+            color: rgba(201, 168, 76, 0.8);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        .story-card .story-details {
+            display: none;
+            margin-top: 20px;
+        }
+        .story-card.open .story-details {
+            display: block;
+        }
+        .story-card .story-details p {
+            color: var(--gold);
+            font-family: 'Amiri', serif;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        .story-card .story-details .lessons-list {
+            background: rgba(201, 168, 76, 0.1);
+            border: 1px solid var(--gold);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+        .story-card .story-details .lessons-list h4 {
+            color: #FFD700;
+            margin-bottom: 10px;
+            font-family: 'Amiri', serif;
+        }
+        .story-card .story-details .lessons-list ul {
+            color: var(--gold);
+            font-family: 'Amiri', serif;
+            margin-right: 20px;
+        }
+        .story-card .story-details .lessons-list li {
+            margin-bottom: 8px;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 30px;
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+            z-index: 1000;
+            position: relative;
+            cursor: pointer;
+        }
+        .back-link:hover {
+            color: #D4AF37;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="islamic-background"></div>
+    
+    <div class="stories-section">
+        <a href="../index.html" class="back-link">← العودة للرئيسية</a>
+        
+        <div class="stories-header">
+            <h1>قصص الانبياء</h1>
+            <p class="subtitle">عبر وحكم من حياة الأنبياء والمرسلين</p>
+        </div>
+
+        <div class="story-card" onclick="toggleStory(this)">
+            <h2>قصة نبي الله يوسف عليه السلام</h2>
+            <p class="lesson">
+                قصة يوسف عليه السلام من أجمل القصص القرآنية، تروي رحلة الصبر والثقة بالله.
+            </p>
+            <div class="story-details">
+                <p>
+                    بدأت قصة يوسف عليه السلام برؤيا رآها، حيث رأى أحد عشر كوكباً والشمس والقمر ساجدة له. حسده إخوته فألقوه في الجب، ثم أنجاه الله من الغرق، وبيع كعبد في مصر.
+                </p>
+                <p>
+                    في مصر، اتهمته امرأة العزيز بالفاحشة فسجن ظلماً، لكنه ظل صابراً راضياً بقضاء الله. في السجن، فسر رؤيا الملك، فأصبح وزيراً في مصر.
+                </p>
+                <p>
+                    بعد سنوات، جاء إخوته لمصر يطلبون الطعام، فتعرف عليهم وعفا عنهم، وجمع شمل أهله.
+                </p>
+                <div class="verse">
+                    ﴿إِنَّهُ مَن يَتَّقِ وَيَصْبِرْ فَإِنَّ اللَّهَ لَا يُضِيعُ أَجْرَ الْمُحْسِنِينَ﴾
+                </div>
+                <div class="lessons-list">
+                    <h4>الدروس المستفادة</h4>
+                    <ul>
+                        <li>الصبر على البلاء يأتي بالفرج</li>
+                        <li>الثقة بالله في كل الأحوال</li>
+                        <li>العفو عند المقدرة من أعظم درجات الإيمان</li>
+                        <li>الحسد يأكل الحسنات كما تأكل النار الحطب</li>
+                        <li>الرؤيا الصالحة من الله</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="story-card" onclick="toggleStory(this)">
+            <h2>قصة نبي الله موسى عليه السلام</h2>
+            <p class="lesson">
+                وُلد موسى في زمن فرعون الطاغية، أنجاه الله من القتل، تربى في قصر فرعون، ثم هاجر إلى مدين، وعاد نبياً ليحرر بني إسرائيل من العبودية.
+            </p>
+            <div class="story-details">
+                <p>
+                    وُلد موسى عليه السلام في زمن فرعون الذي كان يقتل كل مولود ذكر من بني إسرائيل. أمرت أمه بإلقائه في النيل، فالتقطته آل فرعون وربته في قصرهم.
+                </p>
+                <p>
+                    كبر موسى في قصر فرعون، لكنه ظل على فطرته الإسلامية. اضطر للهجرة إلى مدين بعد أن قتل رجلاً بالخطأ، حيث تزوج وعمل لسنوات.
+                </p>
+                <p>
+                    كلمه الله في الوادي المقدس، وأرسله إلى فرعون. أجرى الله على يده معجزات عظيمة: العصا التي تتحول إلى ثعبان، واليد البيضاء، وانشقاق البحر.
+                </p>
+                <div class="verse">
+                    ﴿وَلَمَّا تَوَجَّهَ تِلْقَاءَ مَدْيَنَ قَالَ عَسَىٰ رَبِّي أَن يَهْدِيَنِي سَوَاءَ السَّبِيلِ﴾
+                </div>
+                <div class="lessons-list">
+                    <h4>الدروس المستفادة</h4>
+                    <ul>
+                        <li>الله يهدي من يتوجه إليه بقلب سليم</li>
+                        <li>الحق ينتصر في النهاية مهما طال الزمن</li>
+                        <li>التوبة والاستغفار يغفران الذنوب</li>
+                        <li>الصبر على الابتلاء يأتي بالفرج</li>
+                        <li>الإيمان بالقضاء والقدر</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="story-card" onclick="toggleStory(this)">
+            <h2>قصة نبي الله إبراهيم عليه السلام</h2>
+            <p class="lesson">
+                أبي الأنبياء، دعا قومه لعبادة الله الواحد، أُلقي في النار فجعلها الله برداً وسلاماً، وابتُلي بذبح ابنه فصبر وامتثل.
+            </p>
+            <div class="story-details">
+                <p>ولد إبراهيم عليه السلام في أرض بابل، دعا قومه لعبادة الله الواحد وترك الأصنام. كسر الأصنام بيده، فأرادوا حرقه بالنار.</p>
+                <p>ألقوه في النار فجعلها الله برداً وسلاماً عليه. هاجر إلى الشام، وبنى الكعبة مع ابنه إسماعيل.</p>
+                <p>ابتلاه الله بذبح ابنه إسماعيل، فصبر وامتثل لأمر الله، ففداه الله بذبح عظيم. جعله الله إماماً للناس.</p>
+                <div class="verse">
+                    ﴿وَإِذِ ابْتَلَىٰ إِبْرَاهِيمَ رَبُّهُ بِكَلِمَاتٍ فَأَتَمَّهُنَّ ۖ قَالَ إِنِّي جَاعِلُكَ لِلنَّاسِ إِمَامًا﴾
+                </div>
+                <div class="lessons-list">
+                    <h4>الدروس المستفادة</h4>
+                    <ul>
+                        <li>الابتلاء طريق للرفعة</li>
+                        <li>الامتثال لأمر الله يأتي بالأجر العظيم</li>
+                        <li>التوحيد أساس الدين</li>
+                        <li>الصبر على الابتلاء من أعظم درجات الإيمان</li>
+                        <li>بناء البيت الحرام عبادة عظيمة</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="story-card" onclick="toggleStory(this)">
+            <h2>قصة نبي الله محمد ﷺ</h2>
+            <p class="lesson">
+                خاتم الأنبياء والمرسلين، نُشر الإسلام في جزيرة العرب رغم الاضطهام، هاجر إلى المدينة، وفتح مكة، وأكمل الدين.
+            </p>
+            <div class="story-details">
+                <p>ولد النبي محمد ﷺ في مكة المكرمة عام الفيل، يتيماً من الأب. نشأ في بيت عربي كريم، عُرف بالصادق الأمين قبل البعثة.</p>
+                <p>بعثه الله بالرسالة الخاتمة في سن الأربعين، دعا قومه للإسلام فاضطهدوه. هاجر إلى المدينة المنورة حيث أسس أول دولة إسلامية.</p>
+                <p>غزا مكة وفتحها، وأتم الله به الدين. توفي في المدينة ودفن فيها، تاركاً الأمة على المحجة البيضاء.</p>
+                <div class="verse">
+                    ﴿وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِّلْعَالَمِينَ﴾
+                </div>
+                <div class="lessons-list">
+                    <h4>الدروس المستفادة</h4>
+                    <ul>
+                        <li>الرحمة بالخلق من صفات الأنبياء</li>
+                        <li>الصبر على الدعوة والبلاء</li>
+                        <li>الثقة بنصر الله</li>
+                        <li>الهجرة في سبيل الله عبادة عظيمة</li>
+                        <li>الإخلاص في العمل</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="story-card" onclick="toggleStory(this)">
+            <h2>قصة نبي الله أيوب عليه السلام</h2>
+            <p class="lesson">
+                ابتلاه الله بفقد المال والولد والصحة، لكنه ظل شاكراً صابراً، فشفاه الله وأعاد إليه كل ما فقد مضاعفاً.
+            </p>
+            <div class="story-details">
+                <p>كان أيوب عليه السلام غنياً كثير المال والولد، ابتلاه الله بفقد كل ذلك، ثم أصيب بمرض شديد في جسده.</p>
+                <p>ظل أيوب صابراً شاكراً لله، لم ييأس ولم يشكُ، بل دعا الله أن يشفيه. استجاب الله دعاءه وشفاه وأعاد إليه ماله وولده.</p>
+                <p>أثنى الله عليه في القرآن لصبره وشكره، وجعله قدوة للصابرين.</p>
+                <div class="verse">
+                    ﴿إِنَّا وَجَدْنَاهُ صَابِرًا ۚ نِّعْمَ الْعَبْدُ إِنَّهُ أَوَّابٌ﴾
+                </div>
+                <div class="lessons-list">
+                    <h4>الدروس المستفادة</h4>
+                    <ul>
+                        <li>الصبر والشكر في البلاء من أعظم درجات الإيمان</li>
+                        <li>الدعاء سلاح المؤمن</li>
+                        <li>الابتلاء تمحيص للإيمان</li>
+                        <li>الله يرحم من يرحم عباده</li>
+                        <li>الشكر في النعم والابتلاء</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="story-card" onclick="toggleStory(this)">
+            <h2>قصة نبي الله داود عليه السلام</h2>
+            <p class="lesson">
+                من أعظم ملوك بني إسرائيل، أُعطي ملكاً وحكمة وزبوراً، كان يصوم يوماً ويفطر يوماً، وكان يختم القرآن كل ليلة.
+            </p>
+            <div class="story-details">
+                <p>كان داود عليه السلام ملكاً نبياً، آتاه الله الحكمة وفصل الخطاب، وأنزل عليه الزبور. كان يصوم يوماً ويفطر يوماً، ويقوم نصف الليل.</p>
+                <p>كان يختم القرآن كل ليلة، وكان يأتيه الطير والجن والوحوش فيسبحن معه. كان عادلاً في حكمه، يتواضع لله.</p>
+                <p>ابتلاه الله بالفتنة فتاب وتاب الله عليه، وجعله خليفة في الأرض.</p>
+                <div class="verse">
+                    ﴿وَدَاوُودَ وَعِيسَىٰ وَإِسْمَاعِيلَ وَإِلْيَاسَ وَيُونُسَ وَلُوطًا ۚ وَكُلًّا فَضَّلْنَا عَلَى الْعَالَمِينَ﴾
+                </div>
+                <div class="lessons-list">
+                    <h4>الدروس المستفادة</h4>
+                    <ul>
+                        <li>التواضع والعبادة</li>
+                        <li>الشكر على نعم الله</li>
+                        <li>العدل في الحكم</li>
+                        <li>التوبة من الذنوب</li>
+                        <li>الذكر والعبادة المستمرة</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="story-card" onclick="toggleStory(this)">
+            <h2>قصة نبي الله سليمان عليه السلام</h2>
+            <p class="lesson">
+                ورث ملك أبيه داود، سخر الله له الريح والجن والطير، كان ملكاً عظيماً حكيماً يفهم لغة الطير والحيوانات.
+            </p>
+            <div class="story-details">
+                <p>ورث سليمان ملك أبيه داود، آتاه الله ملكاً عظيماً وحكمة. سخر الله له الريح تجري بأمره، والجن والطير والحيوانات.</p>
+                <p>كان يفهم لغة الطير والحيوانات، وكان عادلاً في حكمه. حكم على امرأة بلقيس بالحق فأسلمت هي وقومها.</p>
+                <p>كان شاكراً لله على نعمه، لم يغتر بالملك والسلطان، بل ظل عبداً لله.</p>
+                <div class="verse">
+                    ﴿وَلِسُلَيْمَانَ الرِّيحَ عَاصِفَةً تَجْرِي بِأَمْرِهِ إِلَى الْأَرْضِ الَّتِي بَارَكْنَا فِيهَا﴾
+                </div>
+                <div class="lessons-list">
+                    <h4>الدروس المستفادة</h4>
+                    <ul>
+                        <li>الحكمة والعدل في الحكم</li>
+                        <li>الشكر على نعم الله</li>
+                        <li>عدم الغرور بالسلطان</li>
+                        <li>استخدام النعم في طاعة الله</li>
+                        <li>العدل مع الجميع</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="story-card" onclick="toggleStory(this)">
+            <h2>قصة نبي الله نوح عليه السلام</h2>
+            <p class="lesson">
+                دعا قومه 950 سنة للتوحيد، بنى السفينة بأمر الله، أنجى الله المؤمنين وأغرق الكافرين بالطوفان.
+            </p>
+            <div class="story-details">
+                <p>دعا نوح عليه السلام قومه للتوحيد 950 سنة، لكنهم كفروا وأعرضوا. أمره الله ببناء السفينة، فبنى رغم سخرية قومه.</p>
+                <p>حمل في السفينة من كل زوجين اثنين، والمؤمنين من أهله. أغرق الله الكافرين بالطوفان وأنجى المؤمنين.</p>
+                <p>كان نوح أول الرسل بعد آدم، وصبر على دعوة قومه رغم الطول والسخرية.</p>
+                <div class="verse">
+                    ﴿وَلَقَدْ أَرْسَلْنَا نُوحًا إِلَىٰ قَوْمِهِ فَلَبِثَ فِيهِمْ أَلْفَ سَنَةٍ إِلَّا خَمْسِينَ عَامًا﴾
+                </div>
+                <div class="lessons-list">
+                    <h4>الدروس المستفادة</h4>
+                    <ul>
+                        <li>الصبر على الدعوة</li>
+                        <li>الثقة بنصر الله</li>
+                        <li>الامتثال لأمر الله رغم السخرية</li>
+                        <li>الإيمان بالقضاء والقدر</li>
+                        <li>الاستعداد للآخرة</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="story-card" onclick="toggleStory(this)">
+            <h2>قصة نبي الله لوط عليه السلام</h2>
+            <p class="lesson">
+                أُرسل إلى قوم سدوم الذين كانوا يأتون الفاحشة، دعاهم للتوبة فرفضوا، فأهلكهم الله وأنجى لوطاً وأهله.
+            </p>
+            <div class="story-details">
+                <p>أرسل لوط عليه السلام إلى قوم سدوم الذين كانوا يأتون الفاحشة الذكرية، دعاهم للتوبة فرفضوا واستمروا في ضلالهم.</p>
+                <p>أمره الله بالخروج من المدينة مع أهله المؤمنين قبل نزول العذاب. أمسك الملائكة بيد زوجته الكافرة فأهلكت مع قومها.</p>
+                <p>أمطر الله عليهم حجارة من سجيل، وجعل عاليها سافلها، وأنجى لوطاً وأهله.</p>
+                <div class="verse">
+                    ﴿إِنَّا أَرْسَلْنَا لُوطًا إِذَا قَالَ لِقَوْمِهِ أَتَأْتُونَ الْفَاحِشَةَ مَا سَبَقَكُم بِهَا مِنْ أَحَدٍ مِّنَ الْعَالَمِينَ﴾
+                </div>
+                <div class="lessons-list">
+                    <h4>الدروس المستفادة</h4>
+                    <ul>
+                        <li>الأمر بالمعروف والنهي عن المنكر</li>
+                        <li>الابتعاد عن الفاحشة</li>
+                        <li>عاقبة الكفر والمعصية</li>
+                        <li>الصبر على دعوة قومك</li>
+                        <li>الطاعة لله في كل الأحوال</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 50px; text-align: center;">
+            <p style="color: rgba(201, 168, 76, 0.7);">
+                المصادر: <a href="https://quran.com" target="_blank" style="color: var(--gold);">القرآن الكريم</a> | 
+                <a href="https://islamqa.info" target="_blank" style="color: var(--gold);">IslamQA</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function toggleStory(card) {
+            card.classList.toggle('open');
+        }
+    </script>
+</body>
+</html>
