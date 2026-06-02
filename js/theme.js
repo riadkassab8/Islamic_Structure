@@ -16,9 +16,27 @@ function createThemeToggle() {
 }
 
 function toggleTheme() {
-    const isLight = document.body.classList.toggle('light-mode');
-    localStorage.setItem('siteTheme', isLight ? 'light' : 'dark');
-    updateToggleState(isLight);
+    const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', newTheme);
+    localStorage.setItem('siteTheme', newTheme);
+    updateToggleState(newTheme === 'light');
+    
+    // Update mobile menu theme toggle if it exists
+    const mobileThemeToggle = document.getElementById('mobileThemeToggle');
+    if (mobileThemeToggle) {
+        const icon = mobileThemeToggle.querySelector('.mobile-menu-icon');
+        const text = mobileThemeToggle.querySelector('.mobile-menu-text');
+        if (icon && text) {
+            if (newTheme === 'light') {
+                icon.textContent = '☀️';
+                text.textContent = 'الوضع النهاري';
+            } else {
+                icon.textContent = '🌙';
+                text.textContent = 'الوضع الليلي';
+            }
+        }
+    }
 }
 
 function updateToggleState(isLight) {
@@ -28,11 +46,23 @@ function updateToggleState(isLight) {
 }
 
 function initTheme() {
+    // Apply saved theme immediately to prevent flash
+    const saved = localStorage.getItem('siteTheme') || 'dark';
+    document.documentElement.setAttribute('data-theme', saved);
+    
+    // Create toggle button
     createThemeToggle();
-    const saved = localStorage.getItem('siteTheme');
-    const isLight = saved === 'light';
-    if (isLight) document.body.classList.add('light-mode');
-    updateToggleState(isLight);
+    updateToggleState(saved === 'light');
+    
+    // Add no-transition class initially, then remove after a short delay
+    document.body.classList.add('no-transition');
+    setTimeout(() => {
+        document.body.classList.remove('no-transition');
+    }, 50);
 }
 
+// Initialize immediately to prevent FOUC
+initTheme();
+
+// Also run on DOMContentLoaded for safety
 document.addEventListener('DOMContentLoaded', initTheme);

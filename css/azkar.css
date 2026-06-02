@@ -22,7 +22,7 @@
     align-items: center;
     justify-content: center;
     transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    box-shadow: var(--shadow);
 }
 
 .favorites-toggle:hover {
@@ -91,7 +91,7 @@
 }
 
 .modal-header h2 {
-    color: var(--gold);
+    color: var(--text-primary);
     margin: 0;
     font-family: 'Amiri', serif;
 }
